@@ -17,11 +17,22 @@
 - [2026-08 — Dashboard + Shopify Ops (16 capabilities)](#2026-08)
 - [2026-09 — AI Assistants + SEO + DM Dashboard (41 capabilities)](#2026-09)
 - [2026-10 — Conduit + Shopify Fixes + Legal + DM Dashboard (11 capabilities)](#2026-10)
+- [2026-12 — dm-dashboard Promotion Automation (1 capability)](#2026-12)
 - [DATE-UNCLEAR / REVIEW REQUIRED](#date-unclear--review-required)
 - [Duplicate Decisions Log](#duplicate-decisions-log)
 - [October 2026 Capability Coverage](#october-2026-capability-coverage)
 - [Queryability Failures](#queryability-failures)
 - [Summary Counts](#summary-counts)
+
+---
+
+## 2026-12
+
+Total: 1 capability | Staff: piranav
+
+| Date | Capability | File | Status |
+|---|---|---|---|
+| 2026-12-01 | dm-dashboard Promotion Automation — Run-Based Scan | `capability/2026/12/2026-12-01/dm-promotion-automation-run-scan.md` | ACTIVE |
 
 ---
 

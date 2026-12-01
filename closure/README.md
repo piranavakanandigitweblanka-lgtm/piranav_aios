@@ -59,6 +59,46 @@ Or as a table when multiple tasks exist in one session:
 
 ---
 
+### 2026-12-01 — dm-dashboard Promotion Automation Run-Based Scan System
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| DM-PROMO-2026-12-01-001 | Build run-based promotion eligibility scanner for Shopify UK accounts. Replaced old brief/approval workflow. New tables: staff_pages.promotion_runs + promotion_run_skus. 7 endpoints. Frontend rewrite with RunConfigPanel, ResultsTable (type filter, filtered CSV), RunHistoryTab, help panels. 9 bugs fixed and deployed to Contabo. | `backend/app/dashboard_pages/promotion_automation.py`, `promotion_automation_db.py`, `frontend/src/admin/pages/PromotionAutomation.jsx` | `evidence/piranav/dm-promotion-automation-run-based-2026-12-01.md` | `piranv-work` branch — last commit `33dc0c4c` — `websitetecteam-arch/dm-dashboard` | YES | sub_source vs sub_source_id column match PENDING Piranav DB verification. Section A financial scoring BLOCKED Q1–Q7. | Piranav to run SQL: `SELECT DISTINCT sub_source FROM listings.shopify_listings LIMIT 5` and `SELECT DISTINCT sub_source_id FROM order_management.orders LIMIT 5` to verify account filter is correct. Then test VintageLite UK (109) and Electricalsone UK (112) accounts. | PASS |
+
+**Prompt:** `prompts/implementation/dm-promotion-automation-run-based-scan.md`
+**Capability:** `capability/2026/12/2026-12-01/dm-promotion-automation-run-scan.md`
+**Validation:** `validation/piranav/dm-promotion-automation-run-based-2026-12-01.md`
+**Source-map:** `source-map/README.md` — new tables: staff_pages.promotion_runs, staff_pages.promotion_run_skus
+
+---
+
+### 2026-12-01 — LEDSone UK Christmas Sale Unsold Products Report
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| LEDSONE-UK-2026-12-01-001 | Pull all LEDSone UK active Shopify listings that were on sale (compare_price > price) with zero Shopify UK orders in December 2025. 7,994 unsold SKUs across 209 product types. Avg price £21.55, avg discount 20%. Top categories: Pendant Lighting (1,319), Ceiling & Pendant (906), Wall Light (703). Full CSV saved. | `reports/ledsone-uk/ledsone-uk-christmas-sale-unsold-dec2025.csv` | `evidence/piranav/ledsone-uk-christmas-sale-unsold-dec2025.md` | Pending commit — `piranavakanandigitweblanka-lgtm` | YES | NONE | Piranav to review CSV and decide next action (re-price, re-promote, or further analysis by category) | PASS |
+
+**Prompt:** `prompts/discovery/ledsone-uk-sale-unsold-products-dec2025.md`
+**Validation:** `validation/piranav/ledsone-uk-christmas-sale-unsold-dec2025-validation.md`
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/discovery/ledsone-uk-sale-unsold-products-dec2025.md` |
+| 2 | Evidence | DONE — `evidence/piranav/ledsone-uk-christmas-sale-unsold-dec2025.md` |
+| 3 | Capability | N/A — uses existing DB query pattern, no new system capability |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — row added 2026-12-01 |
+| 6 | Validation | DONE — `validation/piranav/ledsone-uk-christmas-sale-unsold-dec2025-validation.md` |
+| 7 | Source-map | N/A — uses existing sources (listings.shopify_listings + order_management.orders) |
+| 8 | Docs | N/A — no new topic area |
+| 9 | Handover | N/A — Piranav reviewing directly |
+| 10 | Reports | DONE — `reports/ledsone-uk/ledsone-uk-christmas-sale-unsold-dec2025.csv` |
+| 11 | Duplicate-risk | N/A — first report of this type, no existing equivalent |
+
+---
+
 ### 2026-11-30 — DM Dashboard: LED Inventory Tab Consolidation
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |

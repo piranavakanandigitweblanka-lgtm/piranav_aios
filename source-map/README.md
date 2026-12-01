@@ -55,6 +55,15 @@ The source map is the single place to look up "where does this file live?"
 
 ---
 
+## dm-dashboard New DB Tables (2026-12-01)
+
+| Table | Schema | DB | Purpose | Git Tracked |
+|---|---|---|---|---|
+| `promotion_runs` | `staff_pages` | App DB (DATABASE_URL) | One row per promotion scan run — account, config, summary counts, measurement status | YES — `promotion_automation_db.py` |
+| `promotion_run_skus` | `staff_pages` | App DB (DATABASE_URL) | One row per SKU per run — decision, velocity, MOS, stock, sales, discount range, worked flag, cooldown | YES — `promotion_automation_db.py` |
+
+---
+
 ## Evidence / Session File Map
 
 | Session Date | Evidence Path | Content | Git Tracked |
