@@ -111,14 +111,44 @@ Properties checked in main account:
 
 ## Q5 — GA4 missing half orders — 1 Oct audit fix
 
-### Finding: NOT DOCUMENTED — no evidence found
+### Finding: SOURCE DOCUMENT IDENTIFIED — GA4 Audit 28 Sep 2026
 
-Searched all evidence files in piranav_aios/ for any GA4 order tracking fix. No matching record found on any date. This fix was either:
-- Performed outside AIOS and not documented
-- Performed by another team member
-- The bot's date reference may be inaccurate
+**Updated:** 2026-12-01
 
-**Bot answer:** Cannot confirm — no record found. Requested clarification from bot.
+The bot's Q5 references the **GA4 Audit report dated 28 Sep 2026** (`C:\Users\PC\Downloads\Ga4 audit.docx`), prepared by Piranavakanan Lingeswaran for property 408110563 (LEDSone neww).
+
+The "1 Oct fix" is the implementation of the recommendations from that audit. The audit identified the root cause of missing/wrong GA4 orders:
+
+#### Root Cause 1 — GA4 Purchase Duplicate (Critical)
+Two sources both sending purchase events to `G-YXN7NVRK1K`:
+- **Google & YouTube App** (app pixel) → sends GA4 purchase ✓
+- **Infinite Google Ads Pixel** (custom pixel via `GTM-KJGF2S5Q`) → also sends GA4 purchase to same property
+
+Result: every order counted **twice** in GA4 property 408110563.
+
+#### Root Cause 2 — Wrong Transaction ID Format (Critical)
+Infinite Google Ads pixel sends `transaction_id = event.clientId` (UUID format, e.g. `00518d73-7927-4e85-97b6-79d13716bba9`) — NOT the Shopify order ID.
+- UUIDs cannot be matched back to Shopify orders
+- Explains why GA4 Data Import had no usable transaction IDs
+- GA4 Explore confirmed: 1,664 purchases in 7 days — all transaction IDs in UUID format
+
+#### Root Cause 3 — Consent Override
+Infinite Google Ads pixel force-sets `analytics_storage: granted` and `ad_storage: granted` for ALL users, overriding cookie consent settings.
+
+#### Recommended Fix (from the 28 Sep audit)
+> Remove `G-YXN7NVRK1K` from the Infinite Google Ads app settings — keep **only** the Google & YouTube App as the sole GA4 purchase sender to property 408110563.
+
+Specific step: Infinite Google Ads app → Settings → GA4 Measurement ID field → **clear/remove `G-YXN7NVRK1K`**
+
+#### Verification Required (not yet confirmed)
+To confirm the 1 Oct fix was applied:
+1. Check Infinite Google Ads app settings → GA4 Measurement ID field — should be **empty**
+2. Check GA4 Explore → Transaction ID dimension — should now show Shopify order numbers (e.g. `#1234`), not UUIDs
+3. Check purchase event count in GA4 — should halve if duplicate was removed
+
+**Bot answer:** Q5 fix = remove `G-YXN7NVRK1K` from Infinite Google Ads app (28 Sep 2026 audit recommendation). Whether it was applied on 1 Oct needs verification in Shopify and GA4.
+
+**Source document:** `docs/ga4/ledsone-uk-ga4-audit-2026-09-28.md` (converted from `C:\Users\PC\Downloads\Ga4 audit.docx`)
 
 ---
 
@@ -130,4 +160,4 @@ Searched all evidence files in piranav_aios/ for any GA4 order tracking fix. No 
 | 2 | vintageinterior referrals | YES issue | CONFIRMED — 944 sessions, own domain, 0 purchases | OK to exclude |
 | 3 | Direct = bots | YES issue | CONFIRMED — 135k sessions, 6s avg, 0.23% CVR | OK to filter |
 | 4 | Property 431077345 | Unknown shop | IDENTIFIED — Besbet Ltd, Besbet UK account | Besbet Ltd |
-| 5 | 1 Oct GA4 order fix | Apply it | NOT FOUND in AIOS records | Requested clarification |
+| 5 | 1 Oct GA4 order fix | Apply it | SOURCE FOUND — 28 Sep 2026 GA4 audit. Fix = remove G-YXN7NVRK1K from Infinite app. Verification pending. | Check Infinite app settings + GA4 transaction IDs |
