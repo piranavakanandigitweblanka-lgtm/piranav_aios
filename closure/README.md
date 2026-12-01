@@ -59,6 +59,60 @@ Or as a table when multiple tasks exist in one session:
 
 ---
 
+### 2026-11-30 — DM Dashboard: LED Inventory Tab Consolidation
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| DM-CONSOLIDATE-2026-11-30-001 | Consolidate LED Inventory from 3 tabs to 2. Merged Listing ID Lookup (Tab 3) into SKU Listings (Tab 1). Removed `SingleSkuListingIdsTab` + `ListingIdsTab`. Added `downloadSampleCsv()` + Bulk CSV section to `ListingsTab`. Reused backend unchanged. 43 tests PASS. | `frontend/src/admin/pages/LedInventory.jsx` | `evidence/piranav/dm-led-inventory-consolidation-2026-11-30.md` | Not committed — awaiting Piranav review | YES | None | Piranav to review and approve, then commit + push to piranv-work, then merge PR | OPEN — awaiting review |
+
+**Prompt:** `prompts/implementation/dm-dashboard-led-inventory-consolidate-sku-listings.md`
+**Validation:** `validation/piranav/dm-led-inventory-consolidation-validation-2026-11-30.md`
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/implementation/dm-dashboard-led-inventory-consolidate-sku-listings.md` |
+| 2 | Evidence | DONE — `evidence/piranav/dm-led-inventory-consolidation-2026-11-30.md` |
+| 3 | Capability | N/A — not a new capability; consolidation of existing |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — row added 2026-11-30 |
+| 6 | Validation | DONE — `validation/piranav/dm-led-inventory-consolidation-validation-2026-11-30.md` |
+| 7 | Source-map | N/A — no new data source |
+| 8 | Docs | N/A — no new topic area |
+| 9 | Handover | N/A — Piranav reviewing directly |
+| 10 | Reports | N/A — no new data export |
+| 11 | Duplicate-risk | N/A — no duplicate file risk |
+
+---
+
+### 2026-11-30 — DM Dashboard: LED Inventory Listing ID Lookup (Tab 3)
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| DM-LISTING-IDS-2026-11-30-001 | Build LED Inventory Tab 3: Listing ID Lookup. Single SKU search + bulk CSV upload. Backend: led_inventory_listing_ids.py + main.py registration. Frontend: LedInventory.jsx — 3 new components. 43 new tests + 47 regression tests all PASS. | `backend/app/dashboard_pages/led_inventory_listing_ids.py`, `backend/tests/test_led_inventory_listing_ids.py`, `frontend/src/admin/pages/LedInventory.jsx` | `evidence/piranav/dm-led-inventory-listing-ids-2026-11-30.md` | Commit `a6e81864` on `piranv-work` — pushed to websitetecteam-arch/dm-dashboard | YES | None | Open PR into main when ready. After merge GitHub Actions deploys automatically. | PASS |
+
+**Prompt:** `prompts/implementation/dm-dashboard-led-inventory-listing-id-lookup.md`
+**Validation:** `validation/piranav/dm-led-inventory-listing-ids-validation-2026-11-30.md`
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/implementation/dm-dashboard-led-inventory-listing-id-lookup.md` |
+| 2 | Evidence | DONE — `evidence/piranav/dm-led-inventory-listing-ids-2026-11-30.md` |
+| 3 | Capability | N/A — tab extends existing LED Inventory capability; not a new system capability |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — row added 2026-11-30 |
+| 6 | Validation | DONE — `validation/piranav/dm-led-inventory-listing-ids-validation-2026-11-30.md` |
+| 7 | Source-map | N/A — no new data source; uses existing listings.shopify_listings and inventory.products |
+| 8 | Docs | N/A — no new topic area |
+| 9 | Handover | N/A — Piranav is continuing this work himself (review + commit) |
+| 10 | Reports | N/A — no new reportable data export |
+| 11 | Duplicate-risk | N/A — new file, no existing equivalent |
+
+---
+
 ### 2026-11-27 — LEDSone FR Google Ads Conversion Tracking Investigation
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
@@ -5060,6 +5114,27 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 8. Docs — N/A
 9. Handover — N/A
 10. Reports — N/A
+11. Duplicate-risk — N/A
+
+---
+
+### 2026-11-30 — LEDSone UK GA4 Tracking Audit — Conversions Bot Q1–Q4 (GA4-AUDIT-2026-11-30-001)
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| GA4-AUDIT-2026-11-30-001 | GA4 tracking audit for ledsone.co.uk — answered Conversions Bot Q1–Q4. Q1: Meta UTM medium wrong (campaign names instead of paid_social) — fix in Meta Ads manager. Q2: vintageinterior.co.uk own domain — 944 sessions, 0 purchases — add to referral exclusion. Q3: Direct traffic bot signals — 135k sessions, 6s avg, 0.23% CVR — enable GA4 bot filter. Q4: Property 431077345 = Besbet Ltd (Besbet UK account). Q5: No record found — clarification requested. | `reports/ledsone-uk/ga4-tracking-audit-conversions-bot-2026-11-30.md` | `evidence/piranav/ledsone-uk-ga4-tracking-audit-conversions-bot-2026-11-30.md` | No code change — analysis only | YES | Q5 fix not found — awaiting bot clarification | Apply 3 fixes: bot filter, referral exclusion, Meta UTM | **PASS** |
+
+**10-folder check (2026-11-30 GA4 Audit):**
+1. Prompt — DONE: `prompts/discovery/ledsone-uk-ga4-tracking-audit-conversions-bot.md`
+2. Evidence — DONE: `evidence/piranav/ledsone-uk-ga4-tracking-audit-conversions-bot-2026-11-30.md`
+3. Capability — N/A: no new system capability created
+4. Closure — DONE: this entry
+5. PROMPT_REGISTER — DONE: row added
+6. Validation — DONE: `validation/piranav/ledsone-uk-ga4-tracking-audit-conversions-bot-validation-2026-11-30.md`
+7. Source-map — N/A: no new data source introduced
+8. Docs — N/A
+9. Handover — N/A
+10. Reports — DONE: `reports/ledsone-uk/ga4-tracking-audit-conversions-bot-2026-11-30.md`
 11. Duplicate-risk — N/A
 
 ---
