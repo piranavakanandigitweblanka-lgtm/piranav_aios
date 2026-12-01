@@ -136,6 +136,68 @@ Or as a table when multiple tasks exist in one session:
 
 ---
 
+### 2026-12-01 — LEDSone UK: Add Shopify Product ID to Sold Dec 2025 Not Sold 2026 CSV
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| LEDSONE-UK-2026-12-01-003 | Shopify Product ID (`sl.item_id`) was missing from `ledsone-uk-sold-dec2025-not-sold-2026.csv`. Re-ran query with product ID column, deduplicated 206 rows → 173 unique rows, overwrote CSV with new 14-column format including Shopify Product ID as column 5. Validation and evidence files updated. | `reports/ledsone-uk/ledsone-uk-sold-dec2025-not-sold-2026.csv` | `evidence/piranav/ledsone-uk-sold-dec2025-not-sold-2026.md` | Pending commit — `piranavakanandigitweblanka-lgtm` | YES | NONE | Piranav to commit all 2026-12-01 session files | PASS |
+
+---
+
+### 2026-12-01 — LEDSone UK: Stock Verification + Warehouse Stock Added to CSV
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| LEDSONE-UK-2026-12-01-004 | Piranav asked to verify stock data accuracy. Confirmed `listings.shopify_listings.quantity` is Shopify-displayed qty (capped, NOT real warehouse). Re-queried using `inventory.physical_product_stock.quantity - reserved_quantity`. Overwrote `ledsone-uk-sold-dec2025-not-sold-2026.csv` with 3 new columns: Warehouse Stock Total, Reserved Qty, Available Stock. 22 products have available_stock > 0 and product_id. | `reports/ledsone-uk/ledsone-uk-sold-dec2025-not-sold-2026.csv` | `evidence/piranav/ledsone-uk-dec2026-campaign-ready-products.md` | Pending commit — `piranavakanandigitweblanka-lgtm` | YES | NONE | See LEDSONE-UK-2026-12-01-005 for consolidated export | PASS |
+
+---
+
+### 2026-12-01 — LEDSone UK: Combo Stock Check + Consolidated Campaign CSV Export
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| LEDSONE-UK-2026-12-01-005 | Piranav asked to check combo product stock. Combo SKUs show 0 in physical_product_stock (stock lives at component level). Used `order_management.order_combo` to get component SKUs per combo → checked each component's stock → MIN(available/qty) > 0 filter. Found 97 unique combo SKUs (117 listing rows) with available stock. Combined with 1 pure single (PHSHF1PBRYB). Wrote consolidated 118-row campaign CSV with 16 columns including Components Stock breakdown. | `reports/ledsone-uk/ledsone-uk-dec2026-campaign-ready-products.csv` | `evidence/piranav/ledsone-uk-dec2026-campaign-ready-products.md` | Pending commit — `piranavakanandigitweblanka-lgtm` | YES | NONE | Piranav to review campaign CSV and commit all 2026-12-01 session files | PASS |
+
+**Prompt:** `prompts/discovery/ledsone-uk-dec2025-sold-campaign-ready-stock-check.md`
+**Validation:** `validation/piranav/ledsone-uk-dec2026-campaign-ready-products-validation.md`
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/discovery/ledsone-uk-dec2025-sold-campaign-ready-stock-check.md` |
+| 2 | Evidence | DONE — `evidence/piranav/ledsone-uk-dec2026-campaign-ready-products.md` |
+| 3 | Capability | N/A — uses existing DB query patterns |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — row added 2026-12-01 |
+| 6 | Validation | DONE — `validation/piranav/ledsone-uk-dec2026-campaign-ready-products-validation.md` |
+| 7 | Source-map | N/A — uses existing sources (inventory.physical_product_stock, order_management.order_combo) |
+| 8 | Docs | N/A — no new topic area |
+| 9 | Handover | N/A — Piranav reviewing directly |
+| 10 | Reports | DONE — `reports/ledsone-uk/ledsone-uk-dec2026-campaign-ready-products.csv` |
+| 11 | Duplicate-risk | N/A — new file, no existing equivalent |
+
+**Prompt:** `prompts/discovery/ledsone-uk-sold-dec2025-not-sold-2026.md` (existing — no new prompt needed)
+**Validation:** `validation/piranav/ledsone-uk-sold-dec2025-not-sold-2026-validation.md` (updated)
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | N/A — existing prompt reused, no new reusable prompt pattern added |
+| 2 | Evidence | DONE — updated `evidence/piranav/ledsone-uk-sold-dec2025-not-sold-2026.md` |
+| 3 | Capability | N/A — no new capability |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | N/A — no new prompt row needed |
+| 6 | Validation | DONE — updated `validation/piranav/ledsone-uk-sold-dec2025-not-sold-2026-validation.md` |
+| 7 | Source-map | N/A — no new data source |
+| 8 | Docs | N/A — no new topic area |
+| 9 | Handover | N/A — Piranav reviewing directly |
+| 10 | Reports | DONE — CSV overwritten with Shopify Product ID column |
+| 11 | Duplicate-risk | N/A — overwrite of existing file, no new duplicate created |
+
+---
+
 ### 2026-11-30 — DM Dashboard: LED Inventory Tab Consolidation
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
