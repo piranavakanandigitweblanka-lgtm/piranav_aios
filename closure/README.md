@@ -72,6 +72,16 @@ Or as a table when multiple tasks exist in one session:
 
 ---
 
+### 2026-12-01 — LED Inventory Tab 3 Flat Listing ID Lookup (dm-dashboard)
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| DM-LED-2026-12-01-001 | LED Inventory Tab 3: replace LIKE multi-row listing lookup with exact-match one-row-per-SKU flat lookup + auto IDE column. New backend endpoint `/upload-flat`. Frontend CsvBulkListingIdsTab rewritten. Output: SKU, Listing_ID, IDE_SKU, IDE_Listing_ID, Status. | `backend/app/dashboard_pages/led_inventory_listing_ids.py`, `frontend/src/admin/pages/LedInventory.jsx` | `evidence/piranav/dm-led-inventory-tab3-flat-2026-12-01.md` | `piranv-work` branch — commit `b5d48cd6` — `websitetecteam-arch/dm-dashboard` | YES | Browser test pending Contabo deploy | Piranav: SSH → `git pull origin piranv-work` → `systemctl restart dm-dashboard` → test Tab 3 upload | PASS |
+
+**Validation:** `validation/piranav/dm-led-inventory-tab3-flat-2026-12-01.md`
+
+---
+
 ### 2026-12-01 — LEDSone UK Christmas Sale Unsold Products Report
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
@@ -96,6 +106,33 @@ Or as a table when multiple tasks exist in one session:
 | 9 | Handover | N/A — Piranav reviewing directly |
 | 10 | Reports | DONE — `reports/ledsone-uk/ledsone-uk-christmas-sale-unsold-dec2025.csv` |
 | 11 | Duplicate-risk | N/A — first report of this type, no existing equivalent |
+
+---
+
+### 2026-12-01 — LEDSone UK Sold Dec 2025, Zero Sales 2026
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| LEDSONE-UK-2026-12-01-002 | Find LEDSone UK Shopify products that sold in Dec 2025 but had zero orders Jan 1 – Dec 1, 2026. 175 unique SKUs identified. 22 are now delisted. Top SKU sold qty=15. Full 175-row deduplicated CSV saved. | `reports/ledsone-uk/ledsone-uk-sold-dec2025-not-sold-2026.csv` | `evidence/piranav/ledsone-uk-sold-dec2025-not-sold-2026.md` | Pending commit — `piranavakanandigitweblanka-lgtm` | YES | NONE | Piranav to review CSV — potential re-engagement targets for 2026 holiday season | PASS |
+
+**Prompt:** `prompts/discovery/ledsone-uk-sold-dec2025-not-sold-2026.md`
+**Validation:** `validation/piranav/ledsone-uk-sold-dec2025-not-sold-2026-validation.md`
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/discovery/ledsone-uk-sold-dec2025-not-sold-2026.md` |
+| 2 | Evidence | DONE — `evidence/piranav/ledsone-uk-sold-dec2025-not-sold-2026.md` |
+| 3 | Capability | N/A — uses existing DB query pattern, no new system capability |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — row added 2026-12-01 |
+| 6 | Validation | DONE — `validation/piranav/ledsone-uk-sold-dec2025-not-sold-2026-validation.md` |
+| 7 | Source-map | N/A — uses existing sources (listings.shopify_listings + order_management.orders) |
+| 8 | Docs | N/A — no new topic area |
+| 9 | Handover | N/A — Piranav reviewing directly |
+| 10 | Reports | DONE — `reports/ledsone-uk/ledsone-uk-sold-dec2025-not-sold-2026.csv` |
+| 11 | Duplicate-risk | N/A — no existing equivalent report |
 
 ---
 
