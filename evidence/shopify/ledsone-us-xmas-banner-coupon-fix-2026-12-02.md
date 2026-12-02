@@ -7,7 +7,7 @@
 ---
 
 ## Task
-Fix typo in Christmas sale coupon code on LEDSone US product page banner.
+Built full Christmas sale banner snippet for LEDSone US product pages (commit `6368927`), then corrected coupon code typo in same session (commit `0877d03`).
 
 ## File Changed
 `shopify_projects/ledsone us/snippets/xmas-sale-banner.liquid`

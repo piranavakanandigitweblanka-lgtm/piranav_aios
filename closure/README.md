@@ -5406,10 +5406,10 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| LEDSONE-US-XMAS-2026-12-02-001 | Fix typo in Christmas sale coupon code — `XMAS15` → `XMAX15` in xmas-sale-banner.liquid. Updated comment, HTML, copy button onclick, aria-label. | `shopify_projects/ledsone us/snippets/xmas-sale-banner.liquid` | `evidence/shopify/ledsone-us-xmas-banner-coupon-fix-2026-12-02.md` | Not pushed — pending Piranav instruction | YES | NONE | Upload via Shopify CLI to LEDSone US theme | PASS |
+| LEDSONE-US-XMAS-2026-12-02-001 | Built full `xmas-sale-banner.liquid` snippet from scratch for LEDSone US product pages. Banner shows Christmas sale with coupon code copy functionality. Two variants: single banner (XMAX15, 15% off all products) and carousel (XMAX15 + XMAXBULB, 20% off $150+ bulbs). Later in session corrected coupon code typo `XMAS15` → `XMAX15` in HTML, copy button onclick, aria-label and comment block. | `shopify_projects/ledsone us/snippets/xmas-sale-banner.liquid` | `evidence/shopify/ledsone-us-xmas-banner-coupon-fix-2026-12-02.md` | Commits `6368927` (build) + `0877d03` (typo fix) — `piranavakanandigitweblanka-lgtm` | YES | NONE | Upload via Shopify CLI to LEDSone US theme | PASS |
 
-**Prompt:** N/A — single-line typo fix, not a reusable prompt pattern
-**Validation:** N/A — visual check: banner shows `XMAX15`, copy button copies `XMAX15`
+**Prompt:** N/A — custom snippet build, check previous session evidence for full prompt
+**Validation:** Visual check: banner shows `XMAX15`, copy button copies `XMAX15`, carousel slides correctly on bulb collection pages
 
 ---
 
