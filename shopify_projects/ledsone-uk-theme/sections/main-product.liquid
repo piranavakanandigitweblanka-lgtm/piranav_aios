@@ -291,7 +291,7 @@
   });
 </script>
  {% comment %} End piranav add the dynamic title and description from the variant meta filed 2025.09.15{% endcomment %}
-  {% render 'offerbaner' %}{% comment %} piranav turn on offer banner {% endcomment %}
+ {% comment %} {% render 'offerbaner' %} piranav turn off offer banner {% endcomment %}
   {% render 'pk-discount-banner' %}
               <!-- Start of Judge.me code -->
         <div style='{{ jm_style }}' class='jdgm-widget jdgm-preview-badge' data-id='{{ product.id }}' data-auto-install='false'>
@@ -1813,16 +1813,97 @@
         "priceCurrency": {{ cart.currency.iso_code | json }},
         "priceValidUntil": "{{ 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d' }}",
         "url": {{ request.origin | append: variant.url | json }},
-        "itemCondition": "https://schema.org/NewCondition"
+        "itemCondition": "https://schema.org/NewCondition",
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "GB",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 30,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+          "refundType": "https://schema.org/FullRefund",
+          "returnPolicyUrl": {{ shop.url | append: '/pages/return-policies' | json }}
+        }
          }{% unless forloop.last %}{{ ',' }}{% endunless %}
     {%- endfor -%}
   ]
 }
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "ProductGroup",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | json }},
+  "url": {{ request.origin | append: product.url | json }},
+  {% if product.featured_image %}
+    "image": {{ product.featured_image | image_url: width: 1920 | prepend: "https:" | json }},
+  {% endif %}
+  "brand": {
+    "@type": "Brand",
+    "name": {{ product.vendor | default: shop.name | json }}
+  },
+  {%- assign pg_rating_value = product.metafields.reviews.rating.value | plus: 0 -%}
+  {%- if pg_rating_value > 0 -%}
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": {{ product.metafields.reviews.rating.value | json }},
+    "reviewCount": {{ product.metafields.reviews.rating_count | default: product.metafields.reviews.count | json }}
+  },
+  {%- endif -%}
+  "variesBy": [
+    {%- assign option_names = product.options -%}
+    {%- for option in option_names -%}
+      {{ option | json }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ],
+  "hasVariant": [
+    {%- for variant in product.variants -%}
+    {
+      "@type": "Product",
+      "name": {{ variant.title | json }},
+      "url": {{ request.origin | append: variant.url | json }},
+      "sku": {{ variant.sku | default: variant.id | json }},
+      {%- if variant.image -%}
+        "image": {{ variant.image | image_url: width: 1920 | prepend: "https:" | json }},
+      {%- elsif product.featured_image -%}
+        "image": {{ product.featured_image | image_url: width: 1920 | prepend: "https:" | json }},
+      {%- endif -%}
+      {%- if variant.barcode != blank -%}
+        {%- assign v_barcode_length = variant.barcode | size -%}
+        {%- if v_barcode_length == 12 -%}"gtin12": {{ variant.barcode | json }},{%- endif -%}
+        {%- if v_barcode_length == 13 -%}"gtin13": {{ variant.barcode | json }},{%- endif -%}
+        {%- if v_barcode_length == 14 -%}"gtin14": {{ variant.barcode | json }},{%- endif -%}
+      {%- endif -%}
+      {%- for option in product.options_with_values -%}
+        {%- assign position = forloop.index -%}
+        {%- assign variant_option_value = variant | default: variant -%}
+        {%- if position == 1 -%}{%- assign v_opt = variant.option1 -%}
+        {%- elsif position == 2 -%}{%- assign v_opt = variant.option2 -%}
+        {%- elsif position == 3 -%}{%- assign v_opt = variant.option3 -%}
+        {%- endif -%}
+        "additionalProperty": {
+          "@type": "PropertyValue",
+          "name": {{ option.name | json }},
+          "value": {{ v_opt | json }}
+        },
+      {%- endfor -%}
+      "offers": {
+        "@type": "Offer",
+        "price": {{ variant.price | divided_by: 100.00 | json }},
+        "priceCurrency": {{ cart.currency.iso_code | json }},
+        "priceValidUntil": "{{ 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d' }}",
+        "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+        "itemCondition": "https://schema.org/NewCondition",
+        "url": {{ request.origin | append: variant.url | json }}
+      }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
 
-
-                                                         
 {% schema %}
 {
   "name": "Product summary",

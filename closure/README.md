@@ -5375,3 +5375,62 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 
 **Prompt:** `prompts/documentation/register-new-repo-in-aios.md`
 **Validation:** `validation/piranav/piranav-work-repo-registered-2026-12-01.md`
+
+---
+
+### 2026-12-02 — LEDSone UK Schema Audit & Fix
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| LEDSONE-UK-SCHEMA-2026-12-02-001 | Full schema audit vs Opace/Google 12-schema checklist. Added ProductGroup+hasVariant to main-product.liquid. Fixed Offer schema in layout-2 (http→https, translation string, priceValidUntil, itemCondition, gtin, MerchantReturnPolicy). Added AggregateRating to layout-2. Added MerchantReturnPolicy to main-product.liquid, matrix.liquid, collection-itemlist-schema.liquid. | `sections/main-product.liquid`, `sections/main-product-layout-2.liquid`, `sections/main-product-matrix.liquid`, `snippets/collection-itemlist-schema.liquid` | `evidence/shopify/ledsone-uk-schema-fix-2026-12-02.md` | Not pushed — pending Piranav instruction | YES | NONE | Upload files via Shopify CLI + run Google Rich Results Test | PASS |
+
+**Prompt:** `prompts/shopify/ledsone-uk-schema-audit-and-fix.md`
+**Validation:** `validation/piranav/ledsone-uk-schema-fix-2026-12-02.md`
+
+**10-folder check:**
+1. Prompt — DONE: `prompts/shopify/ledsone-uk-schema-audit-and-fix.md`
+2. Evidence — DONE: `evidence/shopify/ledsone-uk-schema-fix-2026-12-02.md`
+3. Capability — N/A
+4. Closure — DONE (this entry)
+5. PROMPT_REGISTER — DONE: row added
+6. Validation — DONE: `validation/piranav/ledsone-uk-schema-fix-2026-12-02.md`
+7. Source-map — N/A
+8. Docs — N/A
+9. Handover — N/A
+10. Reports — N/A
+11. Duplicate-risk — N/A
+
+---
+
+### 2026-12-02 — LEDSone US Christmas Banner Coupon Code Fix
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| LEDSONE-US-XMAS-2026-12-02-001 | Fix typo in Christmas sale coupon code — `XMAS15` → `XMAX15` in xmas-sale-banner.liquid. Updated comment, HTML, copy button onclick, aria-label. | `shopify_projects/ledsone us/snippets/xmas-sale-banner.liquid` | `evidence/shopify/ledsone-us-xmas-banner-coupon-fix-2026-12-02.md` | Not pushed — pending Piranav instruction | YES | NONE | Upload via Shopify CLI to LEDSone US theme | PASS |
+
+**Prompt:** N/A — single-line typo fix, not a reusable prompt pattern
+**Validation:** N/A — visual check: banner shows `XMAX15`, copy button copies `XMAX15`
+
+---
+
+### 2026-12-02 — DC VOL Christmas Deals% Badge
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| DCVOL-BADGE-2026-12-02-001 | Add Christmas Deals% badge (top-right, red gradient, rectangle) to product cards for products in the `christmas-home-lighting-electrical-accessories` collection. Badge is independent of existing sale/sold-out badge system. Task assigner: Sajeepan. | `shopify_projects/DC VOL/blocks/_product-card-gallery.liquid` | `evidence/shopify/dcvol-christmas-badge-2026-12-02.md` | Not pushed — pending Piranav instruction | YES | NONE | Upload file via Shopify CLI to DC VOL theme | PASS |
+
+**Prompt:** `prompts/shopify/dcvol-collection-badge-add.md`
+**Validation:** `validation/piranav/dcvol-christmas-badge-2026-12-02.md`
+
+**10-folder check:**
+1. Prompt — DONE: `prompts/shopify/dcvol-collection-badge-add.md`
+2. Evidence — DONE: `evidence/shopify/dcvol-christmas-badge-2026-12-02.md`
+3. Capability — N/A (no new system capability, existing badge pattern extended)
+4. Closure — DONE (this entry)
+5. PROMPT_REGISTER — DONE: row added
+6. Validation — DONE: `validation/piranav/dcvol-christmas-badge-2026-12-02.md`
+7. Source-map — N/A (DC VOL already tracked)
+8. Docs — N/A
+9. Handover — N/A
+10. Reports — N/A
+11. Duplicate-risk — N/A

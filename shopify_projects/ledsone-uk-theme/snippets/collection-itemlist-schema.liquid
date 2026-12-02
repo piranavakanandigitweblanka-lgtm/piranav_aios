@@ -21,7 +21,20 @@
             "@type": "Offer",
             "priceCurrency": "{{ shop.currency }}",
             "price": "{{ product.price | money_without_currency | replace: ',', '' }}",
-            "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"
+            "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}",
+            "priceValidUntil": "{{ 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d' }}",
+            "itemCondition": "https://schema.org/NewCondition",
+            "url": {{ request.origin | append: product.url | json }},
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "GB",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 30,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+              "refundType": "https://schema.org/FullRefund",
+              "returnPolicyUrl": {{ shop.url | append: '/pages/return-policies' | json }}
+            }
           }
         }
       }{% unless forloop.last %},{% endunless %}
@@ -29,3 +42,27 @@
   ]
 }
 </script>
+
+{%- if template contains 'collection' and collection.handle -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "{{ shop.url }}{{ collection.url }}#collection",
+  "url": "{{ shop.url }}{{ collection.url }}",
+  "name": {{ collection.title | json }},
+  "description": {{ collection.description | strip_html | truncate: 300 | json }},
+  "isPartOf": {
+    "@id": "{{ shop.url }}/#website"
+  },
+  "breadcrumb": {
+    "@id": "{{ shop.url }}{{ collection.url }}#breadcrumb"
+  }
+  {%- if collection.products_count > 0 -%}
+  ,"mainEntity": {
+    "@id": "{{ shop.url }}{{ collection.url }}#itemlist"
+  }
+  {%- endif -%}
+}
+</script>
+{%- endif -%}
