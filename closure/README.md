@@ -5434,3 +5434,35 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 9. Handover — N/A
 10. Reports — N/A
 11. Duplicate-risk — N/A
+
+---
+
+## Session: 2026-12-02 — LED Inventory Markets FR/US/DC
+
+| Field | Value |
+|---|---|
+| Req ID | LED-MARKETS-2026-12-02-001 |
+| Task | Add FR, US, DC markets to LED Inventory tool (dm-dashboard). FR uses dual-warehouse (UK + Germany) with separate stock columns. Fix 502 bug in Tab 3 (Listing ID Lookup) caused by missing markets in all 3 SQL maps. |
+| Asset Path | `backend/app/core/market_config.py`, `led_inventory_listings.py`, `led_inventory_stock.py`, `led_inventory_listing_ids.py`, `frontend/src/lib/marketConfig.js`, `frontend/src/admin/pages/LedInventory.jsx` |
+| Evidence Path | `evidence/dm-dashboard/led-inventory-markets-fr-us-dc-2026-12-02.md` |
+| GitHub / Commit | `websitetecteam-arch/dm-dashboard` — `f0d0996a` (feat), `1477e053` (bug fix) |
+| Queryable | YES |
+| Blockers | NONE |
+| Next Step | Test FR dual-stock display in browser; AIOS files need piranav_aios commit |
+| Status | PASS |
+
+**Prompt:** `prompts/dm-dashboard/led-inventory-add-markets.md`
+**Validation:** `validation/piranav/led-inventory-markets-fr-us-dc-2026-12-02.md`
+
+**10-folder check:**
+1. Prompt — DONE: `prompts/dm-dashboard/led-inventory-add-markets.md`
+2. Evidence — DONE: `evidence/dm-dashboard/led-inventory-markets-fr-us-dc-2026-12-02.md`
+3. Capability — N/A (extending existing LED Inventory tool, no new system capability)
+4. Closure — DONE (this entry)
+5. PROMPT_REGISTER — DONE: row added
+6. Validation — DONE: `validation/piranav/led-inventory-markets-fr-us-dc-2026-12-02.md`
+7. Source-map — N/A (dm-dashboard already tracked)
+8. Docs — N/A
+9. Handover — N/A
+10. Reports — N/A
+11. Duplicate-risk — N/A
