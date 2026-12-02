@@ -26,6 +26,7 @@ Claude Code does NOT change files outside `piranav_aios` without Piranav approva
 | `Staff-requirements` (SR-01) | https://github.com/digitalmarketing69140951-sys/Staff-requirements | Separate repo, separate account, deployed to Vercel |
 | `dm-dashboard` | Local only | React 19 + Vite frontend, Python backend. Runs via VS Code Dev Tunnel. NOT on Vercel. |
 | `shopify_projects/` | Via Shopify CLI | 3 active themes: ledsone-uk, ledsone-fr, electricalsone |
+| `Piranav-work/` | https://github.com/ledsone-tech/Piranav-work | Daily work log repo — theme file copies + dm-dashboard notes. Account: `ledsone-tech` |
 
 ---
 
@@ -58,6 +59,7 @@ Each project has its own separate git remote. Never run `git push` from the wron
 | dm-dashboard | `piranav_aios/dm-dashboard/` | `websitetecteam-arch/dm-dashboard` |
 | Staff-requirements (SR-01) | `piranav_aios/Staff-requirements/` | `digitalmarketing69140951-sys/Staff-requirements` |
 | Staff-requirements-02 | `piranav_aios/` (subfolder of main repo) | `piranavakanandigitweblanka-lgtm/piranav_aios` |
+| Piranav-work (work log) | `piranav_aios/Piranav-work/` | `ledsone-tech/Piranav-work` |
 
 **Before any `git push` — confirm which directory you are in and which remote it points to.**
 Run `git remote -v` if unsure. Never push dm-dashboard or Staff-requirements changes from the `piranav_aios` root.
@@ -71,6 +73,7 @@ Before every `git push`, Claude must tell Piranav exactly which GitHub account t
 | dm-dashboard | `piranav_aios/dm-dashboard/` | `websitetecteam-arch` |
 | Staff-requirements (SR-01) | `piranav_aios/Staff-requirements/` | `digitalmarketing69140951-sys` |
 | Shopify themes | Shopify CLI only — no git push | N/A |
+| Piranav-work (work log) | `piranav_aios/Piranav-work/` | `ledsone-tech` |
 
 **Format to use before every push:**
 > "Pushing [project] — select **[account name]** in the GitHub account popup."

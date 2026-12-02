@@ -284,3 +284,4 @@ ACTIVE — first version created 2026-07-01. Recovered from 10 sessions (2026-06
 | 2026-11-26 | `homingmbh-pdp-thumbnail-position-redesign` | implementation | `prompts/shopify/homingmbh-pdp-thumbnail-position-redesign.md` | HOMING-2026-11-26-010 (closure 2026-11-26) | ACTIVE |
 
 | STEP-1-AUDIT | Promotion Automation Step 1 — Full system audit against 48 policy requirements | `prompts/dm-dashboard/promotion-automation-step1-audit.md` | 2026-10-15 |
+| 2026-12-01 | `register-new-repo-in-aios` | documentation | `prompts/documentation/register-new-repo-in-aios.md` | AIOS-REPO-2026-12-01-001 | ACTIVE |

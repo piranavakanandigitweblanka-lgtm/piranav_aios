@@ -63,7 +63,7 @@ Or as a table when multiple tasks exist in one session:
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| DM-PROMO-2026-12-01-001 | Build run-based promotion eligibility scanner for Shopify UK accounts. Replaced old brief/approval workflow. New tables: staff_pages.promotion_runs + promotion_run_skus. 7 endpoints. Frontend rewrite with RunConfigPanel, ResultsTable (type filter, filtered CSV), RunHistoryTab, help panels. 9 bugs fixed and deployed to Contabo. | `backend/app/dashboard_pages/promotion_automation.py`, `promotion_automation_db.py`, `frontend/src/admin/pages/PromotionAutomation.jsx` | `evidence/piranav/dm-promotion-automation-run-based-2026-12-01.md` | `piranv-work` branch — last commit `33dc0c4c` — `websitetecteam-arch/dm-dashboard` | YES | sub_source vs sub_source_id column match PENDING Piranav DB verification. Section A financial scoring BLOCKED Q1–Q7. | Piranav to run SQL: `SELECT DISTINCT sub_source FROM listings.shopify_listings LIMIT 5` and `SELECT DISTINCT sub_source_id FROM order_management.orders LIMIT 5` to verify account filter is correct. Then test VintageLite UK (109) and Electricalsone UK (112) accounts. | PASS |
+| DM-PROMO-2026-12-01-001 | Build run-based promotion eligibility scanner for Shopify UK accounts. Replaced old brief/approval workflow. New tables: staff_pages.promotion_runs + promotion_run_skus. 7 endpoints. Frontend rewrite with RunConfigPanel, ResultsTable (type filter, filtered CSV), RunHistoryTab, help panels. 9 bugs fixed and deployed to Contabo. | `backend/app/dashboard_pages/promotion_automation.py`, `promotion_automation_db.py`, `frontend/src/admin/pages/PromotionAutomation.jsx` | `evidence/piranav/dm-promotion-automation-run-based-2026-12-01.md` | `piranv-work` branch — last commit `33dc0c4c` — `websitetecteam-arch/dm-dashboard` | YES | NONE — sub_source/sub_source_id verified 2026-12-02. VintageLite UK (109) + Electricalsone UK (112) tested and working. | NONE | PASS ✓ verified 2026-12-02 |
 
 **Prompt:** `prompts/implementation/dm-promotion-automation-run-based-scan.md`
 **Capability:** `capability/2026/12/2026-12-01/dm-promotion-automation-run-scan.md`
@@ -76,7 +76,7 @@ Or as a table when multiple tasks exist in one session:
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| DM-LED-2026-12-01-001 | LED Inventory Tab 3: replace LIKE multi-row listing lookup with exact-match one-row-per-SKU flat lookup + auto IDE column. New backend endpoint `/upload-flat`. Frontend CsvBulkListingIdsTab rewritten. Output: SKU, Listing_ID, IDE_SKU, IDE_Listing_ID, Status. | `backend/app/dashboard_pages/led_inventory_listing_ids.py`, `frontend/src/admin/pages/LedInventory.jsx` | `evidence/piranav/dm-led-inventory-tab3-flat-2026-12-01.md` | `piranv-work` branch — commit `b5d48cd6` — `websitetecteam-arch/dm-dashboard` | YES | Browser test pending Contabo deploy | Piranav: SSH → `git pull origin piranv-work` → `systemctl restart dm-dashboard` → test Tab 3 upload | PASS |
+| DM-LED-2026-12-01-001 | LED Inventory Tab 3: replace LIKE multi-row listing lookup with exact-match one-row-per-SKU flat lookup + auto IDE column. New backend endpoint `/upload-flat`. Frontend CsvBulkListingIdsTab rewritten. Output: SKU, Listing_ID, IDE_SKU, IDE_Listing_ID, Status. | `backend/app/dashboard_pages/led_inventory_listing_ids.py`, `frontend/src/admin/pages/LedInventory.jsx` | `evidence/piranav/dm-led-inventory-tab3-flat-2026-12-01.md` | `piranv-work` branch — commit `b5d48cd6` — `websitetecteam-arch/dm-dashboard` | YES | NONE — browser tested on Contabo 2026-12-02, working. | NONE | PASS ✓ verified 2026-12-02 |
 
 **Validation:** `validation/piranav/dm-led-inventory-tab3-flat-2026-12-01.md`
 
@@ -202,7 +202,7 @@ Or as a table when multiple tasks exist in one session:
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
 |---|---|---|---|---|---|---|---|---|
-| DM-CONSOLIDATE-2026-11-30-001 | Consolidate LED Inventory from 3 tabs to 2. Merged Listing ID Lookup (Tab 3) into SKU Listings (Tab 1). Removed `SingleSkuListingIdsTab` + `ListingIdsTab`. Added `downloadSampleCsv()` + Bulk CSV section to `ListingsTab`. Reused backend unchanged. 43 tests PASS. | `frontend/src/admin/pages/LedInventory.jsx` | `evidence/piranav/dm-led-inventory-consolidation-2026-11-30.md` | Not committed — awaiting Piranav review | YES | None | Piranav to review and approve, then commit + push to piranv-work, then merge PR | OPEN — awaiting review |
+| DM-CONSOLIDATE-2026-11-30-001 | Consolidate LED Inventory from 3 tabs to 2. Merged Listing ID Lookup (Tab 3) into SKU Listings (Tab 1). Removed `SingleSkuListingIdsTab` + `ListingIdsTab`. Added `downloadSampleCsv()` + Bulk CSV section to `ListingsTab`. Reused backend unchanged. 43 tests PASS. | `frontend/src/admin/pages/LedInventory.jsx` | `evidence/piranav/dm-led-inventory-consolidation-2026-11-30.md` | Reviewed and approved 2026-12-02 | YES | NONE | NONE | PASS ✓ verified 2026-12-02 |
 
 **Prompt:** `prompts/implementation/dm-dashboard-led-inventory-consolidate-sku-listings.md`
 **Validation:** `validation/piranav/dm-led-inventory-consolidation-validation-2026-11-30.md`
@@ -5336,3 +5336,15 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 - ATC button: full-width, black, show price
 - Stock indicator: green progress bar + count text
 - Info column spacing: tighter hierarchy, price/variant/quantity breathing room
+
+
+---
+
+### 2026-12-01 — Piranav-work Repo Registered in AIOS
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| AIOS-REPO-2026-12-01-001 | Register `ledsone-tech/Piranav-work` repo across AIOS files. Updated CLAUDE.md (repo map, Rule 5, Rule 6), source-map/README.md, PROMPT_REGISTER.md. New prompt saved. | `CLAUDE.md`, `source-map/README.md` | `evidence/piranav/piranav-work-repo-registered-2026-12-01.md` | Pending commit — `piranavakanandigitweblanka-lgtm` | YES | NONE | Piranav to commit all 2026-12-01 files | PASS |
+
+**Prompt:** `prompts/documentation/register-new-repo-in-aios.md`
+**Validation:** `validation/piranav/piranav-work-repo-registered-2026-12-01.md`
