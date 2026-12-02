@@ -59,6 +59,33 @@ Or as a table when multiple tasks exist in one session:
 
 ---
 
+### 2026-12-02 — LEDSone US Christmas Sale Banner Snippet
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| LEDSONE-US-2026-12-02-001 | Build Christmas sale banner snippet for LEDSone US product pages. Single snippet: Banner 1 (XMAS15, 15% off) for all products. Bulb collection products get 2-slide carousel adding Banner 2 (XMAXBULB, 20% off, $150+). Dark gold design. Mobile responsive — inline on all screen sizes. Copy-to-clipboard with feedback. Deployed via Shopify CLI. | `shopify_projects/ledsone us/snippets/xmas-sale-banner.liquid` | `evidence/piranav/ledsone-us-xmas-sale-banner-2026-12-02.md` | Shopify CLI push — no git commit required for Shopify theme files | YES | NONE | NONE | PASS |
+
+**Prompt:** `prompts/shopify/ledsone-us-xmas-sale-banner-snippet.md`
+**Validation:** `validation/piranav/ledsone-us-xmas-sale-banner-2026-12-02.md`
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/shopify/ledsone-us-xmas-sale-banner-snippet.md` |
+| 2 | Evidence | DONE — `evidence/piranav/ledsone-us-xmas-sale-banner-2026-12-02.md` |
+| 3 | Capability | N/A — uses existing Shopify snippet pattern, no new system capability |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — row added 2026-12-02 |
+| 6 | Validation | DONE — `validation/piranav/ledsone-us-xmas-sale-banner-2026-12-02.md` |
+| 7 | Source-map | N/A — no new data source introduced |
+| 8 | Docs | N/A — no new topic area |
+| 9 | Handover | N/A — Piranav managing directly |
+| 10 | Reports | N/A — no reportable data output |
+| 11 | Duplicate-risk | N/A — first banner snippet for US theme, no existing equivalent |
+
+---
+
 ### 2026-12-01 — dm-dashboard Promotion Automation Run-Based Scan System
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |

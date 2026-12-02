@@ -1,0 +1,278 @@
+{%- comment -%} Christmas Sale Banner — LEDSone US Product Page
+  Non-bulb products : single banner — XMAS15 (15% off, all products)
+  Bulb collection   : carousel 2 slides — XMAS15 + XMAXBULB (20% off, $150+)
+{%- endcomment -%}
+
+{%- assign xmas_show_bulb = false -%}
+{%- for _col in product.collections -%}
+  {%- if _col.handle == 'bulb' -%}
+    {%- assign xmas_show_bulb = true -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<style>
+  .xmas-banner-wrap {
+    margin: 14px 0 6px;
+    position: relative;
+  }
+
+  .xmas-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #121212;
+    border: 1.5px solid #C59B27;
+    border-radius: 8px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+  }
+
+  .xmas-banner.active {
+    display: flex;
+  }
+
+  .xmas-banner__badge {
+    background: linear-gradient(135deg, #C59B27 0%, #e8c45a 50%, #C59B27 100%);
+    color: #121212;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    padding: 6px 11px;
+    border-radius: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .xmas-banner__text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .xmas-banner__title {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: Georgia, 'Times New Roman', serif;
+    margin: 0 0 2px;
+    line-height: 1.2;
+  }
+
+  .xmas-banner__sub {
+    color: #C59B27;
+    font-size: 12px;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .xmas-banner__code-box {
+    border: 2px dashed #C59B27;
+    border-radius: 5px;
+    padding: 5px 12px;
+    color: #C59B27;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .xmas-banner__copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #2a2a2a;
+    border: 1px solid #C59B27;
+    border-radius: 5px;
+    color: #f0d98a;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 7px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+    font-family: inherit;
+  }
+
+  .xmas-banner__copy-btn:hover {
+    background: #C59B27;
+    color: #121212;
+  }
+
+  .xmas-banner__copy-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* Carousel dots */
+  .xmas-banner-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .xmas-banner-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3a3a3a;
+    border: 1px solid #C59B27;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.3s;
+  }
+
+  .xmas-banner-dot.active {
+    background: #C59B27;
+  }
+
+  @media (max-width: 600px) {
+    .xmas-banner {
+      gap: 6px;
+      padding: 10px 10px;
+    }
+    .xmas-banner__badge {
+      font-size: 10px;
+      padding: 5px 7px;
+    }
+    .xmas-banner__title {
+      font-size: 12px;
+      margin: 0;
+    }
+    .xmas-banner__sub {
+      display: none;
+    }
+    .xmas-banner__code-box {
+      font-size: 11px;
+      padding: 4px 7px;
+      letter-spacing: 0.5px;
+    }
+    .xmas-banner__copy-btn {
+      padding: 7px 9px;
+      gap: 0;
+    }
+    .xmas-banner__copy-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+    .xmas-banner__copy-label {
+      display: none;
+    }
+  }
+</style>
+
+<div class="xmas-banner-wrap" id="xmas-banner-wrap">
+
+  <!-- Slide 1: All products — XMAS15 -->
+  <div class="xmas-banner active" data-xmas-slide>
+    <span class="xmas-banner__badge">SAVE 15%</span>
+    <div class="xmas-banner__text">
+      <p class="xmas-banner__title">CHRISTMAS SALE Dec 1&ndash;31</p>
+      <p class="xmas-banner__sub">On All Products</p>
+    </div>
+    <div class="xmas-banner__code-box">XMAS15</div>
+    <button class="xmas-banner__copy-btn" onclick="xmasCopy(this, 'XMAS15')" aria-label="Copy coupon code XMAS15">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      <span class="xmas-banner__copy-label">COPY CODE</span>
+    </button>
+  </div>
+
+  {%- if xmas_show_bulb -%}
+  <!-- Slide 2: Bulb collection only — XMAXBULB -->
+  <div class="xmas-banner" data-xmas-slide>
+    <span class="xmas-banner__badge">SAVE 20%</span>
+    <div class="xmas-banner__text">
+      <p class="xmas-banner__title">CHRISTMAS SALE Dec 1&ndash;31</p>
+      <p class="xmas-banner__sub">On Orders $150+ (Bulbs Only)</p>
+    </div>
+    <div class="xmas-banner__code-box">XMAXBULB</div>
+    <button class="xmas-banner__copy-btn" onclick="xmasCopy(this, 'XMAXBULB')" aria-label="Copy coupon code XMAXBULB">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      <span class="xmas-banner__copy-label">COPY CODE</span>
+    </button>
+  </div>
+
+  <!-- Dots — only shown when 2 slides exist -->
+  <div class="xmas-banner-dots" id="xmas-dots">
+    <button class="xmas-banner-dot active" data-index="0" aria-label="Banner 1"></button>
+    <button class="xmas-banner-dot" data-index="1" aria-label="Banner 2"></button>
+  </div>
+  {%- endif -%}
+
+</div>
+
+<script>
+  (function () {
+    var wrap    = document.getElementById('xmas-banner-wrap');
+    if (!wrap) return;
+    var slides  = wrap.querySelectorAll('[data-xmas-slide]');
+    var dots    = wrap.querySelectorAll('.xmas-banner-dot');
+    if (slides.length < 2) return; // single slide — no carousel needed
+
+    var current = 0;
+    var timer   = null;
+
+    function goTo(index) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      timer = setInterval(function () { goTo(current + 1); }, 6000);
+    }
+
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        goTo(parseInt(dot.getAttribute('data-index'), 10));
+        startTimer();
+      });
+    });
+
+    wrap.addEventListener('mouseenter', function () { clearInterval(timer); });
+    wrap.addEventListener('mouseleave', startTimer);
+
+    startTimer();
+  })();
+
+  function xmasCopy(btn, code) {
+    var label = btn.querySelector('.xmas-banner__copy-label');
+    function onCopied() {
+      if (label) label.textContent = 'COPIED!';
+      btn.style.background = '#C59B27';
+      btn.style.color = '#121212';
+      setTimeout(function () {
+        if (label) label.textContent = 'COPY CODE';
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 2000);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(code).then(onCopied);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = code;
+      ta.style.cssText = 'position:fixed;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      onCopied();
+    }
+  }
+</script>
