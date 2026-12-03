@@ -225,6 +225,61 @@ Or as a table when multiple tasks exist in one session:
 
 ---
 
+### 2026-12-03 — Homingmbh DE: Product Card + Wishlist System (Session 1)
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| HOMING-2026-12-03-001 | Homingmbh DE product card full redesign. Rewrote `card-product.liquid` to `.homin-card` premium design: rounded card, inner grey image box, category+stock header, price+OFF% pill, dark ATC button, heart wishlist button. CSS appended to `component-card.css`. Sale % formula fixed to use `card_product`. Invalid Liquid comments fixed. | `snippets/card-product.liquid`, `assets/component-card.css` | `evidence/piranav/homingmbh-de-product-card-wishlist-2026-12-03.md` | Pending push to working theme | YES | NONE | Push via Shopify CLI | PASS |
+| HOMING-2026-12-03-002 | localStorage wishlist system: `wishlist.js` (toggle, persist, page render, header badge), `page-wishlist.liquid`, `page.wishlist.json`. Bugs fixed: featured_image plain string not .src, regex for ?v= query strings, .finally() compat, grid__item wrapper. Header wishlist icon added to `header.liquid` with Dawn-style fill SVG and count badge. | `assets/wishlist.js`, `sections/page-wishlist.liquid`, `templates/page.wishlist.json`, `sections/header.liquid` | `evidence/piranav/homingmbh-de-product-card-wishlist-2026-12-03.md` | Pending push to working theme | YES | Piranav must create Shopify page "Meine Wunschliste" with template page.wishlist | Create page in Admin then push | PASS |
+
+**Prompt:** `prompts/shopify/homingmbh-product-card-redesign.md` + `prompts/shopify/homingmbh-wishlist-localstorage.md`
+**Validation:** `validation/piranav/homingmbh-de-product-card-wishlist-2026-12-03.md`
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/shopify/homingmbh-product-card-redesign.md` + `prompts/shopify/homingmbh-wishlist-localstorage.md` |
+| 2 | Evidence | DONE — `evidence/piranav/homingmbh-de-product-card-wishlist-2026-12-03.md` |
+| 3 | Capability | N/A — UI redesign, no new reusable system capability |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — 2 rows added |
+| 6 | Validation | DONE — `validation/piranav/homingmbh-de-product-card-wishlist-2026-12-03.md` |
+| 7 | Source-map | N/A — no new data source |
+| 8 | Docs | N/A — no new topic area |
+| 9 | Handover | N/A — Piranav pushes directly |
+| 10 | Reports | N/A — no reportable output |
+| 11 | Duplicate-risk | N/A — new files, no existing equivalent |
+
+---
+
+### 2026-12-03 — Homingmbh DE: UI Sections Redesign (Session 2)
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| HOMING-2026-12-03-003 | Collection card redesign: `.homin-coll-card` white card, image fills top, centered title, hover lift + teal title. Added `custom_image` parameter. Collection list block schema updated with image_picker. Category circles fully responsive (mobile fluid, tablet 4-col wrap, desktop 1fr grid). Image tile grid: editorial labels on image, cinematic gradient, white gap + black tile fixes, desktop height fill. Newsletter: 2-col light layout, glassmorphism form card (blur, glow border, navy badge), trust checkmarks, stats row. | `snippets/card-collection.liquid`, `assets/component-card.css`, `sections/collection-list.liquid`, `sections/image-tile-grid.liquid`, `sections/newsletter.liquid`, `sections/category-circles.liquid` | `evidence/piranav/homingmbh-de-ui-sections-2026-12-03.md` | Pending push to working theme | YES | NONE | Push 6 files via Shopify CLI | PASS |
+
+**Prompt:** `prompts/shopify/homingmbh-ui-sections-redesign.md`
+**Validation:** `validation/piranav/homingmbh-de-ui-sections-2026-12-03.md`
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/shopify/homingmbh-ui-sections-redesign.md` |
+| 2 | Evidence | DONE — `evidence/piranav/homingmbh-de-ui-sections-2026-12-03.md` |
+| 3 | Capability | N/A — UI CSS redesign, no new system capability |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — row added |
+| 6 | Validation | DONE — `validation/piranav/homingmbh-de-ui-sections-2026-12-03.md` |
+| 7 | Source-map | N/A — no new data source |
+| 8 | Docs | N/A — no new topic area |
+| 9 | Handover | N/A — Piranav pushes directly |
+| 10 | Reports | N/A — no reportable output |
+| 11 | Duplicate-risk | N/A — all new files or clean rewrites |
+
+---
+
 ### 2026-11-30 — DM Dashboard: LED Inventory Tab Consolidation
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
@@ -5466,3 +5521,81 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 9. Handover — N/A
 10. Reports — N/A
 11. Duplicate-risk — N/A
+
+---
+
+## Session: 2026-12-03 — Vintagelite PDP Variant Metafields Implementation
+
+**Requirement ID:** VL-VARIANT-META-2026-12-03-001
+**Task:** Implement variant-specific title (Phase 2 Step 1) and variant-specific description drawer (Phase 2 Step 2) on Vintagelite Shopify PDP. Metafields: `custom.variation_title` (variant title) and `custom.variant_description` (Rich Text, variant description).
+**Files modified:** `sections/main-product.liquid`, `assets/product-info.js`, `templates/product.json`
+**Branch:** `feature/vintagelite-variant-metafields`
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | `prompts/shopify/vintagelite-variant-metafields-pdp.md` | DONE |
+| 2 | Evidence | `evidence/shopify/vintagelite-variant-metafields-pdp-2026-12-03.md` | DONE |
+| 3 | Capability | N/A — reuses Dawn's existing updateSourceFromDestination pattern, no new system capability | N/A |
+| 4 | Closure | This entry | DONE |
+| 5 | PROMPT_REGISTER | Row added: VL-VARIANT-META-2026-12-03-001 | DONE |
+| 6 | Validation | `validation/piranav/vintagelite-variant-metafields-pdp-2026-12-03.md` | DONE — browser verification PENDING |
+| 7 | Source-map | N/A — Vintagelite theme was already a known source; no new data source introduced | N/A |
+| 8 | Docs | N/A — no new topic area | N/A |
+| 9 | Handover | N/A — Piranav will continue with preview theme testing | N/A |
+| 10 | Reports | N/A — no reportable data output | N/A |
+| 11 | Duplicate-risk | N/A — no duplicate file created | N/A |
+
+**GitHub commit:** UNCOMMITTED — awaiting Piranav approval
+**Queryable:** NO — not yet pushed to Shopify or committed to git
+**Blockers:** Browser verification required before PASS. Piranav/Kuberan must approve push to preview theme via Shopify CLI.
+**Next step:** Push to Shopify unpublished preview theme → browser-test all 13 checklist items → commit on approval.
+**Status:** OPEN — code-level implementation complete, browser verification pending
+
+---
+
+## Session: 2026-12-03 — Vintagelite Phase 2 Step 3: Lower PDP Description
+
+**Requirement ID:** VL-LOWER-DESC-2026-12-03-001
+**Task:** Implement variant-specific lower PDP description section. Single file change: `sections/main-product.liquid`. Added ID, 3-tier fallback, `variantChange` subscriber. Reuses existing `VariantDescriptionContent` hidden source.
+**Files modified:** `sections/main-product.liquid` only
+**Branch:** `feature/vintagelite-variant-metafields`
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | N/A — existing `prompts/shopify/vintagelite-variant-metafields-pdp.md` updated in evidence | N/A — covered |
+| 2 | Evidence | `evidence/shopify/vintagelite-variant-metafields-pdp-2026-12-03.md` — Phase 2 Step 3 section appended | DONE |
+| 3 | Capability | N/A — no new system capability | N/A |
+| 4 | Closure | This entry | DONE |
+| 5 | PROMPT_REGISTER | N/A — existing row VL-VARIANT-META-2026-12-03-001 covers this | N/A |
+| 6 | Validation | `validation/piranav/vintagelite-variant-metafields-pdp-2026-12-03.md` — Step 3 checklist appended | DONE |
+| 7–11 | Source-map, Docs, Handover, Reports, Duplicate-risk | N/A — no new sources, no new duplicates | N/A |
+
+**GitHub commit:** UNCOMMITTED — awaiting Piranav approval
+**Queryable:** NO
+**Blockers:** Browser verification required. Piranav must approve Shopify CLI preview push.
+**Next step:** All three phases (title, drawer, lower description) ready for single preview theme deployment and browser verification.
+**Status:** OPEN — code-level implementation complete, browser verification pending
+
+---
+
+## Session: 2026-12-03 — Vintagelite User Guide Move + AIOS Audit
+
+**Requirement ID:** VL-GUIDE-AUDIT-2026-12-03-001
+**Task:** Move completed Vintagelite Variant Content User Guide to AIOS docs/shopify/. Audit all 2026-12-03 Vintagelite AIOS documentation. Record user-reported storefront verification.
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | N/A — documentation/file task only | N/A |
+| 2 | Evidence | `evidence/shopify/vintagelite-variant-metafields-pdp-2026-12-03.md` — user verification + user guide reference added | DONE |
+| 3 | Capability | N/A | N/A |
+| 4 | Closure | This entry | DONE |
+| 5 | PROMPT_REGISTER | N/A — no new prompt | N/A |
+| 6 | Validation | `validation/piranav/vintagelite-variant-metafields-pdp-2026-12-03.md` — Steps 1+2 marked user-reported verified | DONE |
+| 7 | Source-map | N/A | N/A |
+| 8 | Docs | `docs/shopify/vintagelite-variant-content-user-guide-2026-12-03.docx` — moved from Downloads | DONE |
+| 9–11 | Handover, Reports, Duplicate-risk | N/A | N/A |
+
+**User guide:** SHA256 `61ac097f2e030b2f05a5843ac956d0a01fdef4f9f5d7b05e7f4495688d297f8d` — source and destination match.
+**Queryable:** N/A
+**Remaining gap:** Phase 2 Step 3 lower PDP description — not yet user-verified on storefront.
+**Status:** PASS ✓
