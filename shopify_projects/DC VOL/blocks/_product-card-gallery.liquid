@@ -38,18 +38,20 @@
       {%- endif -%}
     </div>
 
-    {%- assign is_xmas_collection = false -%}
-    {%- for col in product.collections -%}
-      {%- if col.handle == 'christmas-home-lighting-electrical-accessories' -%}
-        {%- assign is_xmas_collection = true -%}
-        {%- break -%}
+    {%- if settings.enable_xmas_badge -%}
+      {%- assign is_xmas_collection = false -%}
+      {%- for col in product.collections -%}
+        {%- if col.handle == 'christmas-home-lighting-electrical-accessories' -%}
+          {%- assign is_xmas_collection = true -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if is_xmas_collection -%}
+        <div class="xmas-badge">
+          <span class="xmas-badge__icon">🎄</span>
+          <span class="xmas-badge__text">Christmas<br>Deals</span>
+        </div>
       {%- endif -%}
-    {%- endfor -%}
-    {%- if is_xmas_collection -%}
-      <div class="xmas-badge">
-        <span class="xmas-badge__icon">🎄</span>
-        <span class="xmas-badge__text">Christmas<br>Deals%</span>
-      </div>
     {%- endif -%}
 
     {%  if settings.quick_add or settings.mobile_quick_add %}
