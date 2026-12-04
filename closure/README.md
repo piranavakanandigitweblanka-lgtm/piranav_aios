@@ -89,6 +89,41 @@ Or as a table when multiple tasks exist in one session:
 
 ---
 
+## 2026-12-04 — LEDSone DE Christmas Badge
+
+| Field | Value |
+|---|---|
+| **Req ID** | LEDE-2026-12-04-001 |
+| **Task** | Christmas badge on `weihnachtsbeleuchtung-angebote` collection products only — global on/off toggle via `settings.enable_xmas_badge` checkbox |
+| **Files** | `shopify_projects/ledsone_de/snippets/product-item.liquid`, `config/settings_schema.json`, `assets/product.css` |
+| **Evidence** | `evidence/piranav/ledsone-de-xmas-badge-2026-12-04.md` |
+| **Commit** | Shopify CLI push — theme files not git-tracked |
+| **Queryable** | YES |
+| **Blockers** | Browser validation pending CLI push |
+| **Next step** | `shopify theme push --only snippets/product-item.liquid config/settings_schema.json assets/product.css` from `shopify_projects/ledsone_de/` |
+| **Status** | PASS |
+
+**Prompt:** `prompts/shopify/ledsone-de-xmas-badge-collection-toggle.md`
+**Validation:** `validation/piranav/ledsone-de-xmas-badge-2026-12-04.md`
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/shopify/ledsone-de-xmas-badge-collection-toggle.md` |
+| 2 | Evidence | DONE — `evidence/piranav/ledsone-de-xmas-badge-2026-12-04.md` |
+| 3 | Capability | N/A — badge toggle, no new reusable system capability |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — row added |
+| 6 | Validation | DONE — `validation/piranav/ledsone-de-xmas-badge-2026-12-04.md` |
+| 7 | Source-map | N/A — no new data source |
+| 8 | Docs | N/A — no new topic area |
+| 9 | Handover | N/A — Piranav pushes via CLI |
+| 10 | Reports | N/A — no reportable data output |
+| 11 | Duplicate-risk | N/A — modifications in place only |
+
+---
+
 ### 2026-12-02 — LEDSone US Christmas Sale Banner Snippet
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |

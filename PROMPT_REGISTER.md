@@ -296,3 +296,4 @@ ACTIVE — first version created 2026-07-01. Recovered from 10 sessions (2026-06
 | 2026-12-04 | `dcvol-collection-show-enhancements` | shopify | `prompts/shopify/dcvol-collection-show-enhancements.md` | DCVOL-2026-12-04-001 | ACTIVE |
 | 2026-12-04 | `dcvol-customer-reviews-section` | shopify | `prompts/shopify/dcvol-customer-reviews-section.md` | DCVOL-2026-12-04-002 | ACTIVE |
 | 2026-12-04 | `dcvol-xmas-badge-toggle` | shopify | `prompts/shopify/dcvol-xmas-badge-toggle.md` | DCVOL-2026-12-04-003 | ACTIVE |
+| 2026-12-04 | `ledsone-de-xmas-badge-collection-toggle` | shopify | `prompts/shopify/ledsone-de-xmas-badge-collection-toggle.md` | LEDE-2026-12-04-001 | ACTIVE |
