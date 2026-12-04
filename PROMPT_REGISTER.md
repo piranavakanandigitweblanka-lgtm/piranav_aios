@@ -293,3 +293,5 @@ ACTIVE — first version created 2026-07-01. Recovered from 10 sessions (2026-06
 | 2026-12-02 | `ledsone-uk-schema-audit-and-fix` | shopify | `prompts/shopify/ledsone-uk-schema-audit-and-fix.md` | LEDSONE-UK-SCHEMA-2026-12-02-001 | ACTIVE |
 | 2026-12-02 | `led-inventory-add-markets` | dm-dashboard | `prompts/dm-dashboard/led-inventory-add-markets.md` | LED-MARKETS-2026-12-02-001 | ACTIVE |
 | 2026-12-03 | `vintagelite-variant-metafields-pdp` | shopify | `prompts/shopify/vintagelite-variant-metafields-pdp.md` | VL-VARIANT-META-2026-12-03-001 | ACTIVE |
+| 2026-12-04 | `dcvol-collection-show-enhancements` | shopify | `prompts/shopify/dcvol-collection-show-enhancements.md` | DCVOL-2026-12-04-001 | ACTIVE |
+| 2026-12-04 | `dcvol-customer-reviews-section` | shopify | `prompts/shopify/dcvol-customer-reviews-section.md` | DCVOL-2026-12-04-002 | ACTIVE |

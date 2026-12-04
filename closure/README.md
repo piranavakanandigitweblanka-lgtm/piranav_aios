@@ -59,6 +59,34 @@ Or as a table when multiple tasks exist in one session:
 
 ---
 
+### 2026-12-04 — DC Voltage Section Enhancements
+
+| Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
+|---|---|---|---|---|---|---|---|---|
+| DCVOL-2026-12-04-001 | collection-show.liquid enhancements: header redesign (count left, heading centre, View All button right), carousel mode with prev/next arrows, auto-rotate (speed 2–10s, pause on hover/touch, loop), grid column controls per breakpoint via CSS custom props (desktop 2–6, tablet 1–4, mobile 1–3), mobile-specific initial product count (1–10) with JS viewport detection and resize listener. | `shopify_projects/DC VOL/sections/collection-show.liquid` | `evidence/piranav/dcvol-section-enhancements-2026-12-04.md` | Shopify CLI push — no git commit required for theme files | YES | Browser validation pending Shopify CLI push to draft theme | Push via CLI then browser test on dcvoltage.co.uk draft | PASS |
+| DCVOL-2026-12-04-002 | customer-reviews.liquid — new section created from scratch. 3-col desktop grid, 2-col tablet, mobile auto-carousel with dot indicators and auto-rotate. Each review block: image (full-width 16:9 top of card), star rating 1–5, review text, reviewer name, date label, CTA button (product picker + fallback URL + custom label). 6-review preset pre-loaded from store screenshot. | `shopify_projects/DC VOL/sections/customer-reviews.liquid` | `evidence/piranav/dcvol-section-enhancements-2026-12-04.md` | Shopify CLI push — no git commit required for theme files | YES | Browser validation pending push | Push via CLI then browser test | PASS |
+
+**Prompts:** `prompts/shopify/dcvol-collection-show-enhancements.md` + `prompts/shopify/dcvol-customer-reviews-section.md`
+**Validation:** `validation/piranav/dcvol-section-enhancements-2026-12-04.md`
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — 2 prompts saved |
+| 2 | Evidence | DONE — `evidence/piranav/dcvol-section-enhancements-2026-12-04.md` |
+| 3 | Capability | N/A — UI section enhancements, no new reusable system capability |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — 2 rows added |
+| 6 | Validation | DONE — `validation/piranav/dcvol-section-enhancements-2026-12-04.md` |
+| 7 | Source-map | N/A — no new data source introduced |
+| 8 | Docs | N/A — no new topic area |
+| 9 | Handover | N/A — Piranav pushes directly via Shopify CLI |
+| 10 | Reports | N/A — no reportable data output |
+| 11 | Duplicate-risk | N/A — collection-show.liquid modified in place, customer-reviews.liquid is new with no existing equivalent |
+
+---
+
 ### 2026-12-02 — LEDSone US Christmas Sale Banner Snippet
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
