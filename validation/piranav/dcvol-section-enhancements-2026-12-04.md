@@ -49,6 +49,19 @@
 
 ---
 
+## Christmas Badge Toggle — Static Checks
+
+| # | Check | Result |
+|---|---|---|
+| 1 | `settings.enable_xmas_badge` guard wraps entire badge block | PASS |
+| 2 | Inner collection loop logic unchanged | PASS |
+| 3 | Typo `Deals%` fixed to `Deals` | PASS |
+| 4 | `enable_xmas_badge` checkbox added to `settings_schema.json` under Badges section | PASS |
+| 5 | Default value is `true` — badge on by default | PASS |
+| 6 | Info text tells merchant to turn OFF after Christmas | PASS |
+
+---
+
 ## Browser Validation (pending push)
 
 | Check | Status |

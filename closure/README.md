@@ -66,24 +66,26 @@ Or as a table when multiple tasks exist in one session:
 | DCVOL-2026-12-04-001 | collection-show.liquid enhancements: header redesign (count left, heading centre, View All button right), carousel mode with prev/next arrows, auto-rotate (speed 2–10s, pause on hover/touch, loop), grid column controls per breakpoint via CSS custom props (desktop 2–6, tablet 1–4, mobile 1–3), mobile-specific initial product count (1–10) with JS viewport detection and resize listener. | `shopify_projects/DC VOL/sections/collection-show.liquid` | `evidence/piranav/dcvol-section-enhancements-2026-12-04.md` | Shopify CLI push — no git commit required for theme files | YES | Browser validation pending Shopify CLI push to draft theme | Push via CLI then browser test on dcvoltage.co.uk draft | PASS |
 | DCVOL-2026-12-04-002 | customer-reviews.liquid — new section created from scratch. 3-col desktop grid, 2-col tablet, mobile auto-carousel with dot indicators and auto-rotate. Each review block: image (full-width 16:9 top of card), star rating 1–5, review text, reviewer name, date label, CTA button (product picker + fallback URL + custom label). 6-review preset pre-loaded from store screenshot. | `shopify_projects/DC VOL/sections/customer-reviews.liquid` | `evidence/piranav/dcvol-section-enhancements-2026-12-04.md` | Shopify CLI push — no git commit required for theme files | YES | Browser validation pending push | Push via CLI then browser test | PASS |
 
-**Prompts:** `prompts/shopify/dcvol-collection-show-enhancements.md` + `prompts/shopify/dcvol-customer-reviews-section.md`
+| DCVOL-2026-12-04-003 | Christmas badge global toggle — added `settings.enable_xmas_badge` checkbox to `_product-card-gallery.liquid` and `settings_schema.json`. When OFF: badge hidden sitewide instantly from Theme Settings → Badges → Christmas badge. Fixed stray `%` typo in badge text. | `shopify_projects/DC VOL/blocks/_product-card-gallery.liquid`, `config/settings_schema.json` | `evidence/piranav/dcvol-section-enhancements-2026-12-04.md` | Shopify CLI push — no git commit required | YES | Browser validation pending push | Push via CLI then verify toggle ON/OFF in theme editor | PASS |
+
+**Prompts:** `prompts/shopify/dcvol-collection-show-enhancements.md` + `prompts/shopify/dcvol-customer-reviews-section.md` + `prompts/shopify/dcvol-xmas-badge-toggle.md`
 **Validation:** `validation/piranav/dcvol-section-enhancements-2026-12-04.md`
 
 **10-folder asset check:**
 
 | # | Asset | Status |
 |---|---|---|
-| 1 | Prompt | DONE — 2 prompts saved |
+| 1 | Prompt | DONE — 3 prompts saved |
 | 2 | Evidence | DONE — `evidence/piranav/dcvol-section-enhancements-2026-12-04.md` |
 | 3 | Capability | N/A — UI section enhancements, no new reusable system capability |
 | 4 | Closure | DONE — this entry |
-| 5 | PROMPT_REGISTER | DONE — 2 rows added |
+| 5 | PROMPT_REGISTER | DONE — 3 rows added |
 | 6 | Validation | DONE — `validation/piranav/dcvol-section-enhancements-2026-12-04.md` |
 | 7 | Source-map | N/A — no new data source introduced |
 | 8 | Docs | N/A — no new topic area |
 | 9 | Handover | N/A — Piranav pushes directly via Shopify CLI |
 | 10 | Reports | N/A — no reportable data output |
-| 11 | Duplicate-risk | N/A — collection-show.liquid modified in place, customer-reviews.liquid is new with no existing equivalent |
+| 11 | Duplicate-risk | N/A — all modifications in place, no duplicate files created |
 
 ---
 

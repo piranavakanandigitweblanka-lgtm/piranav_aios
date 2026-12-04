@@ -79,11 +79,34 @@ Grid columns use `repeat(var(--cp-cols-mobile, 2), 1fr)` driven by inline CSS cu
 
 ---
 
+---
+
+## Task 3 — Christmas Badge Global Toggle
+
+**Files:**
+- `shopify_projects/DC VOL/blocks/_product-card-gallery.liquid`
+- `shopify_projects/DC VOL/config/settings_schema.json`
+
+### What was built
+
+| Change | Detail |
+|---|---|
+| Toggle added | `settings.enable_xmas_badge` checkbox wraps entire badge block in `_product-card-gallery.liquid` |
+| Typo fixed | `"Christmas<br>Deals%"` → `"Christmas<br>Deals"` (stray `%` removed) |
+| Schema setting | Added under Badges section in `settings_schema.json` — header "Christmas badge" + checkbox default true |
+| Theme editor location | Theme Settings → Badges → Christmas badge → "Show Christmas badge" |
+
+### Behaviour
+- **ON** (default): badge shows on products in `christmas-home-lighting-electrical-accessories` collection — same as before
+- **OFF**: badge hidden sitewide instantly — no code change, no collection management needed after Christmas
+
+---
+
 ## Git Status
 Untracked — entire `shopify_projects/DC VOL/` folder is not git-tracked (Shopify CLI push is the deploy path for this theme).
 
 ## Deploy Path
 Push via Shopify CLI from `shopify_projects/DC VOL/`:
 ```
-shopify theme push --only sections/collection-show.liquid sections/customer-reviews.liquid
+shopify theme push --only sections/collection-show.liquid sections/customer-reviews.liquid blocks/_product-card-gallery.liquid config/settings_schema.json
 ```
