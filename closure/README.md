@@ -59,6 +59,38 @@ Or as a table when multiple tasks exist in one session:
 
 ---
 
+### 2026-12-08 — Piranav-work Daily Log Update (12-07 + 12-08)
+
+| Field | Value |
+|---|---|
+| **Req ID** | PWORK-LOG-2026-12-08-001 |
+| **Task** | Reviewed the Piranav-work repo (ledsone-tech) and logged the missing sessions: LEDSone UK 12-07 SEO audit, LEDSone UK 12-08 OOS variants, Electricalsone 12-08 GA4 (new `website/Electricalsone/` folder + README row). Copied report/theme files. |
+| **Asset Path** | `Piranav-work/website/LEDSONE UK/2026-12-07.md`, `…/2026-12-08.md`, `Piranav-work/website/Electricalsone/2026-12-08.md` |
+| **Evidence Path** | `evidence/piranav-work/piranav-work-log-update-2026-12-08.md` |
+| **GitHub / Commit** | Piranav-work `87d4e97` (local — push pending Piranav "push", account **ledsone-tech**) |
+| **Queryable** | YES |
+| **Blockers** | None |
+| **Next Step** | Piranav says "push" → pull + push Piranav-work as ledsone-tech |
+| **Result** | **PASS** (push pending) |
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/documentation/piranav-work-daily-log-update.md` (saved before log write) |
+| 2 | Evidence | DONE — `evidence/piranav-work/piranav-work-log-update-2026-12-08.md` |
+| 3 | Capability | N/A — documentation task |
+| 4 | Closure | DONE — this entry; also filled commit hashes into ES-GA4 (`cf8a02b`), LEDSONE-UK-OOS (`f39e377`), LEDSONE-UK-TSEO (`cf8a02b`) rows |
+| 5 | PROMPT_REGISTER | DONE — row added |
+| 6 | Validation | DONE — `validation/piranav/piranav-work-log-update-2026-12-08.md` (7 PASS, 1 PENDING push) |
+| 7 | Source-map | N/A — Piranav-work already in CLAUDE.md repo map |
+| 8 | Docs | N/A |
+| 9 | Handover | N/A |
+| 10 | Reports | N/A — copies of existing reports only |
+| 11 | Duplicate-risk | NOTED — report copies in Piranav-work are snapshots; `piranav_aios/reports/` stays the source of truth |
+
+---
+
 ### 2026-12-08 — Electricalsone GA4 Revenue Tracking Verification + Report
 
 | Field | Value |
@@ -67,7 +99,7 @@ Or as a table when multiple tasks exist in one session:
 | **Task** | Verify electricalsone.co.uk GA4 ecommerce tracking: DB baseline, live tag + GTM scan, GA4 property mapping, Shopify app connection, 7-day GA4 vs Shopify reconciliation, missing-order inspection. Produce report (MD + Word with 14 ordered, PII-redacted screenshots). |
 | **Asset Path** | `reports/electricalsone/electricalsone-ga4-revenue-tracking-verification-2026-12-08.md` + `.docx` |
 | **Evidence Path** | `evidence/electricalsone/ga4-2026-12-08/electricalsone-ga4-verification-evidence-2026-12-08.md` + `screenshots/01–14` |
-| **GitHub / Commit** | Pending — commit on Piranav instruction |
+| **GitHub / Commit** | `cf8a02b` (piranav_aios) |
 | **Queryable** | YES |
 | **Result summary** | Official property **433058040** (G-2J8HTMWT2Q). Tracking PASS: 9 orders / £1,339.42 GA4 vs 15 / £1,567.96 Shopify; 2 Shop-app + 4 consent/blocker gaps explained; no double counting. DB has 0 rows for 433058040. |
 | **Blockers** | Reporting service account not yet Viewer on 433058040; loader config owner unknown (loader not in this repo) |
@@ -100,7 +132,7 @@ Or as a table when multiple tasks exist in one session:
 | **Task** | Theme structure review + trace out-of-stock variant hide logic (Liquid → min.js → CSS). Changed `assets/product.css`: removed `display:none` on `.bls__option-swatch.disabled` and global `select option:disabled`; replaced with greyed-out style (opacity 0.4 + line-through). No Liquid/JS change. |
 | **Asset Path** | `shopify_projects/ledsone-uk-theme/assets/product.css` |
 | **Evidence Path** | `evidence/shopify/ledsone-uk-show-out-of-stock-variants-2026-12-08.md` |
-| **GitHub / Commit** | Pending — commit on Piranav instruction |
+| **GitHub / Commit** | `f39e377` (piranav_aios) |
 | **Queryable** | YES |
 | **Blockers** | Shopify dev-theme upload + browser verification pending Piranav approval |
 | **Next Step** | Upload product.css to dev theme → browser check 5 pending items → publish on approval. Future: normalize hide logic (single snippet using `value.available`, one JS source, regenerate min.js). |
@@ -132,7 +164,7 @@ Or as a table when multiple tasks exist in one session:
 | **Task** | Live read-only technical SEO audit of ledsone.co.uk — crawlability, indexability, URL architecture, on-page technical SEO, structured data, Core Web Vitals (NOT TESTED — PSI quota), mobile SEO, international SEO, JavaScript rendering, HTTPS security |
 | **Asset Path** | `reports/ledsone-uk/ledsone-uk-technical-seo-audit-2026-12-07.md` |
 | **Evidence Path** | `evidence/audits/ledsone-uk-technical-seo-audit-evidence-2026-12-07.md` |
-| **GitHub / Commit** | Pending — commit on Piranav instruction |
+| **GitHub / Commit** | `cf8a02b` (piranav_aios — committed with 12-08 pending docs) |
 | **Queryable** | YES |
 | **Blockers** | Core Web Vitals NOT TESTED — PSI API quota exhausted. Requires manual run at pagespeed.web.dev |
 | **Next Step** | Review 6 HIGH findings with Piranav. Prioritise: (1) Fix hreflang `en: #` entries, (2) Add AggregateRating to Product schema, (3) Fix breadcrumb internal collection names, (4) 404 collection redirects |
