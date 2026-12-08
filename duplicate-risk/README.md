@@ -49,6 +49,7 @@ These risks do NOT exist yet but will arise if the wrong approach is taken when 
 | DR-007 | Two handover notes exist for the same session — one in chat, one as a file | Handover note is written as chat text AND saved as a file | LOW | Save as file only; do not rely on chat history as a handover record |
 | DR-008 | Source guide `shopify_seo_ui_ux_guide.md` on Desktop could be copied into AIOS docs | 2026-06-26 UI UX skill integration — guide is referenced, not copied | MEDIUM | Always reference by absolute path from `ARCHITECTURE.md`; never copy the source guide file |
 | DR-009 | `uiux-skill-shopify-final.pptx` exists in Downloads, Teams (×2), and now skill folder | PowerPoint copied to skill folder 2026-06-26 | LOW — binary, not queryable | Canonical copy is `docs/ai-tools/ui-ux-pro-max-skill/uiux-skill-shopify-final.pptx`; Downloads copy retained for reference |
+| DR-010 | `shopify_projects/ledsone-uk-theme/assets/main-product.js` vs `main-product.min.js` (also `theme.js`/`theme.min.js`, `base.css`/`base.min.css`) | Source and minified files have drifted — custom `updateVariantAvailability()` exists only in `main-product.js`; live site loads `.min` only (`snippets/scripts-tag.liquid:28`). Edits to source silently do nothing. Found 2026-12-08 (LEDSONE-UK-OOS-VARIANT-2026-12-08-001) | HIGH | Treat `.min` files as live truth. Any JS/CSS change must update the `.min` twin (regenerate) in the same commit, or switch the load tag. OPEN — regeneration pending approval |
 
 ---
 

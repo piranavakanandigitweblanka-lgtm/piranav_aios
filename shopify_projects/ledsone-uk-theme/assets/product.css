@@ -1712,12 +1712,8 @@ a:hover {
     position: relative;
 } */
 
-/* Hide out-of-stock variants in the variant picker */
+/* piranav 2026-12-08: show out-of-stock variants greyed out (was display:none) */
 .bls__option-swatch.disabled {
-    display: none !important;
-}
-
-/* Optional: Ensure select options are also hidden if they are disabled */
-select option:disabled {
-    display: none !important;
+    opacity: 0.4;
+    text-decoration: line-through;
 }

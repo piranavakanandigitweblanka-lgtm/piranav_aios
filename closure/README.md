@@ -116,11 +116,11 @@ Or as a table when multiple tasks exist in one session:
 | 4 | Closure | DONE — this entry |
 | 5 | PROMPT_REGISTER | DONE — row added |
 | 6 | Validation | DONE — `validation/piranav/ledsone-uk-show-out-of-stock-variants-2026-12-08.md` (4 PASS, 5 PENDING browser) |
-| 7 | Source-map | N/A — theme already known source |
-| 8 | Docs | N/A — no new topic area (theme structure summary given in chat only) |
+| 7 | Source-map | DONE — `source-map/README.md` Theme Source Map: LEDSone UK theme row added (local path was not previously mapped) |
+| 8 | Docs | DONE — `docs/shopify/ledsone-uk-theme-architecture.md` (new — structure, pipeline, templates, OOS variant logic, risks); pointer added in `docs/shopify-projects-dev-knowledge.md` |
 | 9 | Handover | N/A — Piranav continues |
 | 10 | Reports | N/A — no reportable data output |
-| 11 | Duplicate-risk | N/A — no duplicate file created |
+| 11 | Duplicate-risk | DONE — `duplicate-risk/README.md` DR-010: `.min` vs source JS/CSS drift in ledsone-uk-theme |
 
 ---
 

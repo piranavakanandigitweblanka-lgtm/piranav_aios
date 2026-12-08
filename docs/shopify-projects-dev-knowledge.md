@@ -69,6 +69,8 @@ Templates are JSON files (e.g. `product.json`, `collection.json`, `index.json`) 
 ## Key Sections Per Theme
 
 ### ledsone-uk-theme (most complex)
+> Full architecture reference: `docs/shopify/ledsone-uk-theme-architecture.md` (Umino v1.6.0 — pipeline, templates, OOS variant logic, risks)
+
 | Section | Purpose |
 |---|---|
 | `main-product.liquid` | PDP — product detail page, gallery, variants, tabs |
