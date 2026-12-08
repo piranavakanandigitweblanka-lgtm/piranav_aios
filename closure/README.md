@@ -59,6 +59,108 @@ Or as a table when multiple tasks exist in one session:
 
 ---
 
+### 2026-12-08 — Electricalsone GA4 Revenue Tracking Verification + Report
+
+| Field | Value |
+|---|---|
+| **Req ID** | ES-GA4-2026-12-08-001 (bot task BOT-20261126-ORGANIC-ES-GA4-01; related SEO-URL-INTEL-P0-007) |
+| **Task** | Verify electricalsone.co.uk GA4 ecommerce tracking: DB baseline, live tag + GTM scan, GA4 property mapping, Shopify app connection, 7-day GA4 vs Shopify reconciliation, missing-order inspection. Produce report (MD + Word with 14 ordered, PII-redacted screenshots). |
+| **Asset Path** | `reports/electricalsone/electricalsone-ga4-revenue-tracking-verification-2026-12-08.md` + `.docx` |
+| **Evidence Path** | `evidence/electricalsone/ga4-2026-12-08/electricalsone-ga4-verification-evidence-2026-12-08.md` + `screenshots/01–14` |
+| **GitHub / Commit** | Pending — commit on Piranav instruction |
+| **Queryable** | YES |
+| **Result summary** | Official property **433058040** (G-2J8HTMWT2Q). Tracking PASS: 9 orders / £1,339.42 GA4 vs 15 / £1,567.96 Shopify; 2 Shop-app + 4 consent/blocker gaps explained; no double counting. DB has 0 rows for 433058040. |
+| **Blockers** | Reporting service account not yet Viewer on 433058040; loader config owner unknown (loader not in this repo) |
+| **Next Step** | Reply Muguntha with 433058040 → find service account on 408110563 → add Viewer on 433058040 → add to loader → verify DB rows. Recheck ES3586/ES3588 on 9–10 Dec. |
+| **Result** | **OPEN** — steps 1–3 PASS, steps 4–5 OPEN |
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/discovery/electricalsone-ga4-organic-revenue-verification.md` (saved before report build) |
+| 2 | Evidence | DONE — `evidence/electricalsone/ga4-2026-12-08/` |
+| 3 | Capability | N/A — verification task, no new system capability |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — row added |
+| 6 | Validation | DONE — `validation/piranav/electricalsone-ga4-verification-2026-12-08.md` (9 PASS, 1 PENDING, 1 OPEN, 1 FAIL) |
+| 7 | Source-map | N/A — GA4 property 433058040 not yet a DB source; add row once loaded |
+| 8 | Docs | N/A — no new topic area |
+| 9 | Handover | N/A — Piranav continues; report itself is the handover to Muguntha |
+| 10 | Reports | DONE — `reports/electricalsone/` (MD + DOCX) |
+| 11 | Duplicate-risk | N/A — no existing electricalsone GA4 report found |
+
+---
+
+### 2026-12-08 — LEDSone UK: Show Out-of-Stock Variant Swatches (Greyed Out)
+
+| Field | Value |
+|---|---|
+| **Req ID** | LEDSONE-UK-OOS-VARIANT-2026-12-08-001 |
+| **Task** | Theme structure review + trace out-of-stock variant hide logic (Liquid → min.js → CSS). Changed `assets/product.css`: removed `display:none` on `.bls__option-swatch.disabled` and global `select option:disabled`; replaced with greyed-out style (opacity 0.4 + line-through). No Liquid/JS change. |
+| **Asset Path** | `shopify_projects/ledsone-uk-theme/assets/product.css` |
+| **Evidence Path** | `evidence/shopify/ledsone-uk-show-out-of-stock-variants-2026-12-08.md` |
+| **GitHub / Commit** | Pending — commit on Piranav instruction |
+| **Queryable** | YES |
+| **Blockers** | Shopify dev-theme upload + browser verification pending Piranav approval |
+| **Next Step** | Upload product.css to dev theme → browser check 5 pending items → publish on approval. Future: normalize hide logic (single snippet using `value.available`, one JS source, regenerate min.js). |
+| **Result** | OPEN — local change done, browser verification pending |
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/shopify/ledsone-uk-show-out-of-stock-variants.md` (saved before edit) |
+| 2 | Evidence | DONE — `evidence/shopify/ledsone-uk-show-out-of-stock-variants-2026-12-08.md` |
+| 3 | Capability | N/A — CSS rule change, no new system capability |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — row added |
+| 6 | Validation | DONE — `validation/piranav/ledsone-uk-show-out-of-stock-variants-2026-12-08.md` (4 PASS, 5 PENDING browser) |
+| 7 | Source-map | N/A — theme already known source |
+| 8 | Docs | N/A — no new topic area (theme structure summary given in chat only) |
+| 9 | Handover | N/A — Piranav continues |
+| 10 | Reports | N/A — no reportable data output |
+| 11 | Duplicate-risk | N/A — no duplicate file created |
+
+---
+
+### 2026-12-07 — LEDSone UK Live Technical SEO Audit
+
+| Field | Value |
+|---|---|
+| **Req ID** | LEDSONE-UK-TSEO-2026-12-07-001 |
+| **Task** | Live read-only technical SEO audit of ledsone.co.uk — crawlability, indexability, URL architecture, on-page technical SEO, structured data, Core Web Vitals (NOT TESTED — PSI quota), mobile SEO, international SEO, JavaScript rendering, HTTPS security |
+| **Asset Path** | `reports/ledsone-uk/ledsone-uk-technical-seo-audit-2026-12-07.md` |
+| **Evidence Path** | `evidence/audits/ledsone-uk-technical-seo-audit-evidence-2026-12-07.md` |
+| **GitHub / Commit** | Pending — commit on Piranav instruction |
+| **Queryable** | YES |
+| **Blockers** | Core Web Vitals NOT TESTED — PSI API quota exhausted. Requires manual run at pagespeed.web.dev |
+| **Next Step** | Review 6 HIGH findings with Piranav. Prioritise: (1) Fix hreflang `en: #` entries, (2) Add AggregateRating to Product schema, (3) Fix breadcrumb internal collection names, (4) 404 collection redirects |
+| **Result** | PASS |
+
+**Scores:** 57/85 tested categories (67%). Performance NOT TESTED. Adjusted estimate ~65/100.  
+**Issues found:** 6 HIGH, 6 MEDIUM, 3 LOW, 4 PASS, 1 NOT TESTED.  
+**Prompt:** `prompts/seo/ledsone-uk-live-technical-seo-audit.md`  
+**Validation:** `validation/piranav/ledsone-uk-technical-seo-audit-2026-12-07.md`
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/seo/ledsone-uk-live-technical-seo-audit.md` |
+| 2 | Evidence | DONE — `evidence/audits/ledsone-uk-technical-seo-audit-evidence-2026-12-07.md` |
+| 3 | Capability | N/A — audit investigation, no new reusable system capability |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE — row added |
+| 6 | Validation | DONE — `validation/piranav/ledsone-uk-technical-seo-audit-2026-12-07.md` |
+| 7 | Source-map | N/A — no new data source introduced |
+| 8 | Docs | N/A — report is the deliverable; no new topic index needed |
+| 9 | Handover | N/A — Piranav will review findings directly |
+| 10 | Reports | DONE — `reports/ledsone-uk/ledsone-uk-technical-seo-audit-2026-12-07.md` |
+| 11 | Duplicate-risk | N/A — first technical SEO audit of ledsone.co.uk; no duplicate risk |
+
+---
+
 ### 2026-12-04 — DC Voltage Section Enhancements
 
 | Req ID | Task | Asset Path | Evidence Path | GitHub / Commit | Queryable | Blockers | Next Step | Result |
