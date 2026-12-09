@@ -414,12 +414,31 @@ assign enable_catalog_mode = th_st.enable_catalog_mode
         {%- render 'price', product: product, variant: variant, use_variant: true, price_class: 'price--large' -%}
       </div>
       {% comment %} piranav add stock icon 2026/01/22 — partial-stock fix 2026-10-07 {% endcomment %}
+      {% comment %} piranav xmas delivery message 2026-12-09 — toggle: settings.enable_xmas_badge; only when stock physically present (not oversell 0-qty) {% endcomment %}
+      {%- liquid
+        assign show_xmas_delivery = false
+        if settings.enable_xmas_badge
+          if variant != nil
+            if variant.inventory_management == blank or variant.inventory_quantity > 0
+              assign show_xmas_delivery = true
+            endif
+          else
+            for v in product.variants
+              if v.inventory_management == blank or v.inventory_quantity > 0
+                assign show_xmas_delivery = true
+                break
+              endif
+            endfor
+          endif
+        endif
+        assign xmas_delivery_text = settings.xmas_delivery_text | default: 'Delivery before Christmas***'
+      -%}
       <div class="product-stock">
         {%- if variant != nil -%}
           {%- if variant.available -%}
-            <span class="in-stock">
+            <span class="in-stock{% if show_xmas_delivery %} in-stock--xmas{% endif %}">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="check-icon" aria-hidden="true"><use href="#icon-check"/></svg>
-              In Stock
+              <span>In Stock{%- if show_xmas_delivery -%}<span class="xmas-delivery">. {{ xmas_delivery_text | escape }}</span>{%- endif -%}</span>
             </span>
           {%- else -%}
             <span class="out-of-stock">Out of Stock</span>
@@ -437,13 +456,19 @@ assign enable_catalog_mode = th_st.enable_catalog_mode
               Some options sold out
             </span>
           {%- else -%}
-            <span class="in-stock">
+            <span class="in-stock{% if show_xmas_delivery %} in-stock--xmas{% endif %}">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="check-icon" aria-hidden="true"><use href="#icon-check"/></svg>
-              In Stock
+              <span>In Stock{%- if show_xmas_delivery -%}<span class="xmas-delivery">. {{ xmas_delivery_text | escape }}</span>{%- endif -%}</span>
             </span>
           {%- endif -%}
         {%- endif -%}
       </div>
+      {%- if show_xmas_delivery -%}
+        <style>
+          .product-stock .in-stock--xmas { align-items: flex-start; line-height: 1.4; }
+          .product-stock .in-stock--xmas .check-icon { flex-shrink: 0; margin-top: 2px; }
+        </style>
+      {%- endif -%}
       {% comment %} end stock {% endcomment %}
       {%- if product_style == 'bls__product-style-4' %}
       </div>

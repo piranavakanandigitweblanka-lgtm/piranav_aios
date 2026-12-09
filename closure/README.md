@@ -5922,3 +5922,31 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 **Queryable:** N/A
 **Remaining gap:** Phase 2 Step 3 lower PDP description — not yet user-verified on storefront.
 **Status:** PASS ✓
+
+---
+
+## Session: 2026-12-09 — LEDSone UK Product Card "Delivery before Christmas" + On/Off Toggle
+
+**Requirement ID:** LEDSONE-UK-XMAS-2026-12-09-001
+**Task:** UK theme understanding (read-only, existing doc reused) → card stock-label investigation → add "In Stock. Delivery before Christmas***" to product cards with global theme-editor toggle.
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | `prompts/shopify/ledsone-uk-xmas-delivery-card-toggle.md` (saved before code change) | DONE |
+| 2 | Evidence | `evidence/piranav/ledsone-uk-xmas-delivery-card-toggle-2026-12-09.md` | DONE |
+| 3 | Capability | N/A — reuses existing `enable_xmas_badge` toggle pattern (DE/DC VOL) | N/A |
+| 4 | Closure | This entry | DONE |
+| 5 | PROMPT_REGISTER | Row added | DONE |
+| 6 | Validation | `validation/piranav/ledsone-uk-xmas-delivery-card-toggle-2026-12-09.md` — 6/7 PASS, 1 PENDING | DONE |
+| 7 | Source-map | N/A — no new data source | N/A |
+| 8 | Docs | N/A — `docs/shopify/ledsone-uk-theme-architecture.md` already covers card structure | N/A |
+| 9–11 | Handover, Reports, Duplicate-risk | N/A | N/A |
+
+**Code:** `shopify_projects/ledsone-uk-theme/config/settings_schema.json`, `snippets/product-item.liquid` — local only
+**GitHub commit:** see `git log` — aios(2026-12-09) LEDSone UK xmas delivery card toggle
+**Queryable:** NO
+**Known issue logged (not fixed):** card "In Stock" text vs "Pre-order" badge mismatch for 0-qty oversell variants.
+**Upload error fixed:** `content_terms_conditions` richtext default `javascript:void(0)` → `/policies/terms-of-service` (pre-existing, no live impact). Local schema reformatted to pretty JSON to match live export; content verified identical to live 08DEC2026 export except the 2 intended changes.
+**Piranav report (2026-12-09):** "done today" — upload/completion user-reported. Claude did not independently browser-verify.
+**Next step:** Turn OFF Theme Settings → Product → Christmas delivery message after the Christmas delivery cut-off. Confirm meaning/footnote for "***". Separate backlog: card "In Stock" vs "Pre-order" mismatch for 0-qty oversell variants.
+**Status:** PASS (user-reported)

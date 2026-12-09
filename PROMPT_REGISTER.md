@@ -307,3 +307,4 @@ ACTIVE — first version created 2026-07-01. Recovered from 10 sessions (2026-06
 | 2026-12-09 | `shopify-collection-grid-pagination-fix` | shopify | `prompts/shopify/shopify-collection-grid-pagination-fix.md` | ES-PAGINATION-2026-12-09-001 | ACTIVE — reusable for any Shopify theme |
 | 2026-12-09 | `shopify-homepage-duplicate-h1-logo-fix` | shopify | `prompts/shopify/shopify-homepage-duplicate-h1-logo-fix.md` | ES-H1-2026-12-09-001 | ACTIVE — reusable for any Shopify theme |
 | 2026-12-09 | `shopify-seo-heading-structure-fixes` | shopify | `prompts/shopify/shopify-seo-heading-structure-fixes.md` | ES-ROBESAN-2026-12-09-001 | ACTIVE — reusable for any SEO heading task list |
+| 2026-12-09 | `ledsone-uk-xmas-delivery-card-toggle` | shopify | `prompts/shopify/ledsone-uk-xmas-delivery-card-toggle.md` | LEDSONE-UK-XMAS-2026-12-09-001 | ACTIVE — "In Stock. Delivery before Christmas***" on product cards, toggle `settings.enable_xmas_badge` + editable text |
