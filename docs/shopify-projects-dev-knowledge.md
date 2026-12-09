@@ -10,7 +10,7 @@ Last updated: 2026-09-03
 |---|---|---|---|
 | `ledsone-uk-theme` | LEDSone UK | ledsone.co.uk | mczr (custom Umino-based) |
 | `ledsone-fr-theme` | LEDSone FR | ledsone.fr / jedsz8-km.myshopify.com | mczr (custom Umino-based) |
-| `electricalsone-theme` | Electricalsone | electricalsone.co.uk | Custom (Dawn-derived) |
+| `electricalsone-theme` | Electricalsone | electricalsone.co.uk | Grocee v1.3.0 (Hook Theme) — corrected 2026-12-08, was listed as "Dawn-derived" |
 
 All three are plain Shopify Liquid themes — no Node.js, no build step.
 Deployed via **Shopify CLI** or manual upload through Shopify Admin.
@@ -90,6 +90,8 @@ Templates are JSON files (e.g. `product.json`, `collection.json`, `index.json`) 
 | `piranav-promo.liquid` | Promo section (same pattern as UK) |
 
 ### electricalsone-theme
+> Full architecture reference: `docs/shopify/electricalsone-theme-architecture.md` (Grocee v1.3.0 — pipeline, template map, AI blocks, risks)
+
 | Section | Purpose |
 |---|---|
 | `main-product.liquid` | PDP |

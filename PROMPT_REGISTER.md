@@ -301,3 +301,9 @@ ACTIVE — first version created 2026-07-01. Recovered from 10 sessions (2026-06
 | 2026-12-08 | `ledsone-uk-show-out-of-stock-variants` | shopify | `prompts/shopify/ledsone-uk-show-out-of-stock-variants.md` | LEDSONE-UK-OOS-VARIANT-2026-12-08-001 | ACTIVE |
 | 2026-12-08 | `electricalsone-ga4-organic-revenue-verification` | discovery | `prompts/discovery/electricalsone-ga4-organic-revenue-verification.md` | ES-GA4-2026-12-08-001 | ACTIVE |
 | 2026-12-08 | `piranav-work-daily-log-update` | documentation | `prompts/documentation/piranav-work-daily-log-update.md` | PWORK-LOG-2026-12-08-001 | ACTIVE |
+| 2026-12-08 | `shopify-theme-architecture-discovery` | shopify | `prompts/shopify/shopify-theme-architecture-discovery.md` | ES-THEME-2026-12-08-001 | ACTIVE — reusable for any theme |
+| 2026-12-08 | `shopify-cheapest-variant-default-audit` | shopify | `prompts/shopify/shopify-cheapest-variant-default-audit.md` | ES-CHEAPVAR-2026-12-08-001 | ACTIVE — read-only audit + Phase 2 implementation-plan prompt, reusable for any theme |
+| 2026-12-09 | `shopify-breadcrumb-primary-category-fix` | shopify | `prompts/shopify/shopify-breadcrumb-primary-category-fix.md` | ES-BREADCRUMB-2026-12-09-001 | ACTIVE — reusable for any Shopify theme |
+| 2026-12-09 | `shopify-collection-grid-pagination-fix` | shopify | `prompts/shopify/shopify-collection-grid-pagination-fix.md` | ES-PAGINATION-2026-12-09-001 | ACTIVE — reusable for any Shopify theme |
+| 2026-12-09 | `shopify-homepage-duplicate-h1-logo-fix` | shopify | `prompts/shopify/shopify-homepage-duplicate-h1-logo-fix.md` | ES-H1-2026-12-09-001 | ACTIVE — reusable for any Shopify theme |
+| 2026-12-09 | `shopify-seo-heading-structure-fixes` | shopify | `prompts/shopify/shopify-seo-heading-structure-fixes.md` | ES-ROBESAN-2026-12-09-001 | ACTIVE — reusable for any SEO heading task list |

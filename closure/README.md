@@ -91,6 +91,130 @@ Or as a table when multiple tasks exist in one session:
 
 ---
 
+### 2026-12-09 — Electricalsone Robesan SEO Task List: Theme Heading Fixes
+
+| Field | Value |
+|---|---|
+| **Req ID** | ES-ROBESAN-2026-12-09-001 |
+| **Task** | Robesan (DigitWeb Lanka SEO) CSV task list: theme-side fixes. Homepage empty H2 (missing setting), cart drawer H6 → H3, footer duplicated heading text, trade H1 "Collection:" prefix. Tracker for all rows (theme vs admin) |
+| **Asset Path** | `sections/category-grid.liquid`, `snippets/cart-notification.liquid`, `sections/footer.liquid`, `sections/main-collection-banner.liquid` (electricalsone-theme); tracker `reports/electricalsone/robesan-seo-task-tracker-2026-12-09.md` |
+| **Evidence Path** | `evidence/shopify/electricalsone-robesan-heading-fixes-2026-12-09.md` |
+| **GitHub / Commit** | Not committed — awaiting instruction |
+| **Queryable** | YES |
+| **Blockers** | Duplicate-theme test (R1–R5); A6 deleted-handle list from SEO; 9 admin tasks need Piranav/SEO; A7 waits on SEO confirmation |
+| **Next Step** | Commit with other theme fixes → duplicate-theme test → publish. Request full deleted-handle list for theme link search |
+| **Result** | **OPEN** — theme part implemented locally |
+
+**10-folder asset check:** 1 Prompt DONE (`prompts/shopify/shopify-seo-heading-structure-fixes.md`) · 2 Evidence DONE · 3 Capability N/A · 4 Closure DONE · 5 PROMPT_REGISTER DONE · 6 Validation DONE · 7 Source-map N/A (CSV kept in Downloads; tracker is the AIOS copy) · 8 Docs N/A · 9 Handover N/A (admin rows listed in tracker for owner) · 10 Reports DONE (tracker) · 11 Duplicate-risk N/A
+
+---
+
+### 2026-12-09 — Electricalsone Homepage Duplicate H1 (Logo)
+
+| Field | Value |
+|---|---|
+| **Req ID** | ES-H1-2026-12-09-001 |
+| **Task** | Homepage had 2 H1s (empty logo H1 + hero) → logo wrapper h1 → div in the 4 header designs. Part 2 (ES-H1-2026-12-09-002): collection pages had 0 H1 → grid title h2 → h1 on collection template (`blocks/ai_gen_block_f11f0ae.liquid`) |
+| **Asset Path** | `shopify_projects/electricalsone-theme/snippets/header-design-1..4.liquid` |
+| **Evidence Path** | `evidence/shopify/electricalsone-homepage-duplicate-h1-2026-12-09.md` |
+| **GitHub / Commit** | Not committed — awaiting instruction |
+| **Queryable** | YES |
+| **Blockers** | Duplicate theme check (H1, H2) |
+| **Next Step** | Commit with the other theme fixes → push `--only` to duplicate theme → TinySEO recheck → publish |
+| **Result** | **OPEN** — implemented locally, theme check clean |
+
+**10-folder asset check:** 1 Prompt DONE (`prompts/shopify/shopify-homepage-duplicate-h1-logo-fix.md`) · 2 Evidence DONE · 3 Capability N/A · 4 Closure DONE · 5 PROMPT_REGISTER DONE · 6 Validation DONE · 7 Source-map N/A · 8 Docs N/A · 9 Handover N/A · 10 Reports N/A · 11 Duplicate-risk N/A
+
+---
+
+### 2026-12-09 — Electricalsone Collection Grid: 50-Product Cap → Pagination
+
+| Field | Value |
+|---|---|
+| **Req ID** | ES-PAGINATION-2026-12-09-001 |
+| **Task** | Collection grid capped at 50 (no paginate). Add paginate by 48 + crawlable page links + true total counter |
+| **Asset Path** | `shopify_projects/electricalsone-theme/blocks/ai_gen_block_f11f0ae.liquid` |
+| **Evidence Path** | `evidence/shopify/electricalsone-collection-pagination-2026-12-09.md` |
+| **GitHub / Commit** | Not committed — awaiting instruction |
+| **Queryable** | YES |
+| **Blockers** | Duplicate theme browser test (P1–P6) |
+| **Next Step** | Commit with variant + breadcrumb work → push `--only` to duplicate theme → test → publish. Follow-up: native filters / load more |
+| **Result** | **OPEN** — implemented locally, no new theme-check offenses |
+
+**10-folder asset check:** 1 Prompt DONE (`prompts/shopify/shopify-collection-grid-pagination-fix.md`) · 2 Evidence DONE · 3 Capability N/A · 4 Closure DONE · 5 PROMPT_REGISTER DONE · 6 Validation DONE (`validation/piranav/electricalsone-collection-pagination-2026-12-09.md`) · 7 Source-map N/A · 8 Docs N/A · 9 Handover N/A · 10 Reports N/A · 11 Duplicate-risk N/A
+
+---
+
+### 2026-12-09 — Electricalsone PDP Breadcrumb: Primary Category Fix
+
+| Field | Value |
+|---|---|
+| **Req ID** | ES-BREADCRUMB-2026-12-09-001 |
+| **Task** | PDP breadcrumb showed "Best selling products" (first collection guess). Replace with primary category (URL collection if not generic → most specific non-generic collection) for visible breadcrumb + BreadcrumbList JSON-LD; JSON-LD hardening |
+| **Asset Path** | `shopify_projects/electricalsone-theme/snippets/breadcrumbs-navigation.liquid` |
+| **Evidence Path** | `evidence/shopify/electricalsone-breadcrumb-primary-category-2026-12-09.md` |
+| **GitHub / Commit** | Not committed — awaiting instruction |
+| **Queryable** | YES |
+| **Blockers** | Duplicate theme test; cart/trade duplicate breadcrumb to hide in Theme Editor (template JSON not pushed — local stale) |
+| **Next Step** | Commit (with variant work) → push `--only` changed files to duplicate theme → B1–B7 + Rich Results Test → publish → Search Console Breadcrumbs 1–2 weeks |
+| **Result** | **OPEN** — implemented locally, theme check clean |
+
+**10-folder asset check:** 1 Prompt DONE (`prompts/shopify/shopify-breadcrumb-primary-category-fix.md`) · 2 Evidence DONE · 3 Capability N/A · 4 Closure DONE · 5 PROMPT_REGISTER DONE · 6 Validation DONE (`validation/piranav/electricalsone-breadcrumb-primary-category-2026-12-09.md`) · 7 Source-map N/A · 8 Docs N/A (architecture doc unchanged; breadcrumb noted in evidence) · 9 Handover N/A · 10 Reports N/A · 11 Duplicate-risk N/A
+
+---
+
+### 2026-12-08 — Electricalsone PDP: Cheapest-Variant Default — READ-ONLY Audit
+
+| Field | Value |
+|---|---|
+| **Req ID** | ES-CHEAPVAR-2026-12-08-001 |
+| **Task** | Audit (read-only) how to auto-select the cheapest available variant on PDP load: architecture, variant logic, price, inventory, ATC/sticky sync, SEO/feed/analytics side effects; recommend implementation |
+| **Asset Path** | `evidence/shopify/electricalsone-cheapest-variant-default-audit-2026-12-08.md` (+ pointer in `docs/shopify/electricalsone-theme-architecture.md` §6.1) |
+| **Evidence Path** | same |
+| **GitHub / Commit** | Not committed (prompt said do not commit) |
+| **Queryable** | YES |
+| **Key findings** | Initial variant = first available (admin order). ~20 direct `selected_or_first_available_variant` refs bypass `current_variant`. Recommended: server-side Liquid, only when no `?variant=`. Pre-existing bug: sticky ATC select not synced (can add wrong variant). |
+| **Blockers** | Piranav decisions: approve Option A, pre-order eligibility rule, include sticky fix, include matrix/quick view |
+| **Next Step** | Implementation plan prepared (Phase 2, appended to evidence file: 6 files, sequence, 10 risks, 16 tests, rollback). Awaiting approval + decisions D1–D5 → pull live → backup → implement → dev theme → test → publish |
+| **Result** | **OPEN** — audit PASS, plan PASS, **implementation done locally** (6 theme files, theme check clean, JS syntax OK). Pending: commit → push to unpublished theme → browser tests T1–T16 → publish. Also fixed pre-existing ATC button icon/price wipe bug. |
+
+**10-folder asset check:** 1 Prompt DONE (`prompts/shopify/shopify-cheapest-variant-default-audit.md`) · 2 Evidence DONE · 3 Capability N/A (audit) · 4 Closure DONE · 5 PROMPT_REGISTER DONE · 6 Validation DONE (`validation/piranav/electricalsone-cheapest-variant-audit-2026-12-08.md`) · 7 Source-map N/A · 8 Docs DONE (architecture doc pointer) · 9 Handover N/A · 10 Reports N/A (audit lives in evidence) · 11 Duplicate-risk N/A (no prior audit)
+
+---
+
+### 2026-12-08 — Electricalsone Theme Architecture Discovery
+
+| Field | Value |
+|---|---|
+| **Req ID** | ES-THEME-2026-12-08-001 |
+| **Task** | Read-only discovery of electricalsone-theme structure: identity, folder counts, theme.liquid pipeline, template section map, header, PDP, AI blocks, custom components, tracking, risks, where-to-edit |
+| **Asset Path** | `docs/shopify/electricalsone-theme-architecture.md` (+ pointer and base-theme correction in `docs/shopify-projects-dev-knowledge.md`) |
+| **Evidence Path** | `evidence/shopify/electricalsone-theme-architecture-discovery-2026-12-08.md` |
+| **GitHub / Commit** | Pending — commit on Piranav instruction |
+| **Queryable** | YES |
+| **Key findings** | Base = Grocee v1.3.0 (not Dawn). Homepage hero, collection grid and PDP recommendations run on AI-generated blocks; stock sections disabled. **Collection grid has no pagination → 50-product cap** (R1). `faq-ui` vs `Faq-UI` case (R3). 17 legacy .liquid templates. |
+| **Blockers** | None |
+| **Next Step** | Browser-check R1 (collection >50 products) and R3 (FAQ renders). If R1 confirmed, scope a pagination fix for `ai_gen_block_f11f0ae`. |
+| **Result** | **PASS** (docs) — 2 live checks pending |
+
+**10-folder asset check:**
+
+| # | Asset | Status |
+|---|---|---|
+| 1 | Prompt | DONE — `prompts/shopify/shopify-theme-architecture-discovery.md` (reusable for any theme) |
+| 2 | Evidence | DONE |
+| 3 | Capability | N/A — documentation, no new system capability |
+| 4 | Closure | DONE — this entry |
+| 5 | PROMPT_REGISTER | DONE |
+| 6 | Validation | DONE — `validation/piranav/electricalsone-theme-architecture-2026-12-08.md` (8 PASS, 2 PENDING) |
+| 7 | Source-map | N/A — theme already a known source |
+| 8 | Docs | DONE — new architecture doc + dev-knowledge correction |
+| 9 | Handover | N/A — Piranav continues |
+| 10 | Reports | N/A — reference doc, not a reportable output |
+| 11 | Duplicate-risk | N/A — no prior electricalsone architecture doc; dev-knowledge now points to it |
+
+---
+
 ### 2026-12-08 — Electricalsone GA4 Revenue Tracking Verification + Report
 
 | Field | Value |
