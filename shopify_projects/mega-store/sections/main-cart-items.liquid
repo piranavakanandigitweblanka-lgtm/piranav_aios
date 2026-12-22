@@ -95,7 +95,7 @@
                                             {%- for item in cart.items -%}
                                                 <tr class="cart-item" id="CartItem-{{ item.index | plus: 1 }}">
                                                     <td class="cart-item__media">
-                                                        <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1"> </a>
+                                                        <a href="{{ item.url }}" class="cart-item__link" aria-hidden="true" tabindex="-1">
                                                             <div class="cart-item__image-container gradient global-media-settings">
                                                                 {%- if item.image != blank -%}
                                                                     {%- render 'responsive-image', image: item.image, type: 'product', cls: 'bls__product-grid bls__product-img-sw' -%}

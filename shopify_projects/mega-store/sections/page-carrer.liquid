@@ -4,7 +4,7 @@
 %}
 
 <div class="{{ container }} section-full" data-id={{ section.id }}>
-    <div class="bls-carrer__content  {% if st.eb_loadmore %}load-more-page"{% endif %} data-limit={{ st.limit }}>
+    <div class="bls-carrer__content  {% if st.eb_loadmore %}load-more-page{% endif %}" data-limit={{ st.limit }}>
         {% for block in section.blocks %}
             <div {{ block.shopify_attributes }} class="bls-carrer__item" data-hide="false">
                 <div class="bls-carrer--job d-flex justify-content-between align-items-center">
