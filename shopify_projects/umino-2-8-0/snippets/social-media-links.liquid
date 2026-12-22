@@ -152,24 +152,4 @@
       </a>
     </li>
   {%- endif -%}
-      {% comment %}Kuberan Add this for LinkedIn Option - 15/12/2025 {% endcomment %}
-{%- if settings.social_linkedin_link != blank -%}
-  <li class="list-social__item d-inline-flex align-items-center">
-    <a
-      href="{{ settings.social_linkedin_link }}"
-      target="_blank"
-      class="link list-social__link lh-1 bls_tooltip"
-      aria-label="Link detail"
-    >
-      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="18" cy="18" r="17.5" stroke="#555555"/>
-        <path fill="#555555" d="M13.5 15H16.5V24H13.5V15ZM15 11.5C14.1716 11.5 13.5 12.1716 13.5 13C13.5 13.8284 14.1716 14.5 15 14.5C15.8284 14.5 16.5 13.8284 16.5 13C16.5 12.1716 15.8284 11.5 15 11.5ZM18.5 15H21.2V16.2H21.24C21.62 15.48 22.56 14.8 23.94 14.8C26.04 14.8 26.5 16.14 26.5 18.06V24H23.5V18.78C23.5 17.66 23.48 16.2 21.94 16.2C20.38 16.2 20.1 17.42 20.1 18.7V24H17.1V15H18.5Z"/>
-      </svg>
-
-      <span class="bls_tooltip-content-bottom">{{ 'general.social.links.linkedin' | t }}</span>
-    </a>
-  </li>
-{%- endif -%}  
 </ul>
-
-

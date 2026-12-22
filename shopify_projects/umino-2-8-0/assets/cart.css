@@ -4,8 +4,6 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-   overflow-y: auto;   /* ← enables vertical scrolling */
-  overflow-x: hidden;
 }
 
 #form-mini-cart {
@@ -17,22 +15,21 @@
 
 .bls-minicart-body {
   flex-grow: 1;
-height: 100%;
-  overflow-y: auto;
+  overflow: hidden;
+  position: relative;
 }
 
 .bls-minicart-body .bls-items {
-  position: relative;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  overflow-y: auto;
+  overflow-y: overlay;
   overflow-x: hidden;
   padding: 0 3rem 3rem;
   display: flex;
   flex-direction: column;
-  height:auto;
 }
 
 .bls-minicart-body .bls-items:has(.cart-recomment) {

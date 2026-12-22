@@ -16,11 +16,11 @@
       "login_form_password_placeholder": "Your password",
       "login_form_error": "Wrong password!",
       "login_form_submit": "Enter",
-      "admin_link_html": "Are you the store owner? <a href=\"/admin\" class=\"link underlined-link\">Log in here</a>",
+      "admin_link_html": "Are you the store owner? <a href=\"\/admin\" class=\"link underlined-link\">Log in here<\/a>",
       "powered_by_shopify_html": "This shop will be powered by {{ shopify }}"
     },
     "product_list": {
-      "title": "Products"
+        "title": "Products" 
     },
     "social": {
       "alt_text": {
@@ -39,9 +39,7 @@
         "youtube": "YouTube",
         "vimeo": "Vimeo",
         "tiktok": "TikTok",
-        "google": "Google",
-        // Kuberan Add this for LinkedIn 15/12/2025      
-        "linkedin": "Linkedin"
+        "google": "Google"
       }
     },
     "times": {
@@ -73,9 +71,8 @@
         "one": "Found {{ count }} result for \"{{ terms }}\"",
         "other": "Found {{ count }} results for \"{{ terms }}\""
       },
-
-      "filters": "Use fewer filters or remove all",
-      "remove_all": "remove all",
+     "filters": "Use fewer filters or remove all",
+     "remove_all": "remove all",
       "title": "Search our store"
     },
     "cart": {
@@ -88,10 +85,10 @@
       "timeout_message": "You're out of time! Checkout now to avoid losing your order!",
       "countdown_message_html": "Products are limited, checkout within {{ html }}",
       "countdown_cart_message_html": "Please, hurry! Someone has placed an order on one of the items you have in the cart. Products are limited, checkout within {{ html }}",
-      "cart_thres1_html": "Free Shipping for all orders over <span class=\"price\">{{ price }}</span>",
-      "cart_thres2_html": "Spend <span class=\"price\">{{ price }}</span> more to enjoy <span class=\"bold\">FREE SHIPPING!</span>",
-      "cart_thres3_html": "<span class=\"congratulations\">Congratulations!</span> You've got free shipping!",
-      "free_shipping": "Spend <span class=\"price\">{{ amount }}</span> more to enjoy <span class=\"bold\">FREE SHIPPING!</span>",
+      "cart_thres1_html": "Free Shipping for all orders over <span class=\"price\">{{ price }}<\/span>",
+      "cart_thres2_html": "Spend <span class=\"price\">{{ price }}<\/span> more to enjoy <span class=\"bold\">FREE SHIPPING!<\/span>",
+      "cart_thres3_html": "<span class=\"congratulations\">Congratulations!<\/span> You've got free shipping!",
+      "free_shipping": "Spend <span class=\"price\">{{ amount }}<\/span> more to enjoy <span class=\"bold\">FREE SHIPPING!<\/span>",
       "free_shipping_avaiable": "Congratulations! You've got free shipping!",
       "terms_conditions_text": "Terms Of Service",
       "return_shop": "Return to shop",
@@ -107,7 +104,7 @@
       },
       "gift": {
         "title": "Add Gift",
-        "gift_wrap_html": "Please wrap the product carefully. Fee is only <span class=\"price\">{{ price }}</span>. (You can choose or not)",
+        "gift_wrap_html": "Please wrap the product carefully. Fee is only <span class=\"price\">{{ price }}<\/span>. (You can choose or not)",
         "button_text": "Add A Gift Wrap"
       },
       "shipping": {
@@ -224,8 +221,8 @@
     "collection_title": "Collection name"
   },
   "collection": {
-    "count_html": "{{ count }}<span> Product</span>",
-    "counts_html": "{{ count }}<span> Products</span>",
+    "count_html": "{{ count }}<span> Product<\/span>",
+    "counts_html": "{{ count }}<span> Products<\/span>",
     "collection_title": "Collection name",
     "collection_link": "Explore collection Now",
     "shop_now": "Shop Now",
@@ -300,14 +297,14 @@
         "view_store_info": "View store information",
         "check_other_stores": "Check availability at other stores",
         "pick_up_available": "Pickup available",
-        "pick_up_available_at_html": "Pickup available at <span class=\"heading-color heading-weight\">{{ location_name }}.</span>",
-        "pick_up_unavailable_at_html": "Pickup currently unavailable at <span class=\"heading-color heading-weight\">{{ location_name }}</span>",
+        "pick_up_available_at_html": "Pickup available at <span class=\"heading-color heading-weight\">{{ location_name }}.<\/span>",
+        "pick_up_unavailable_at_html": "Pickup currently unavailable at <span class=\"heading-color heading-weight\">{{ location_name }}<\/span>",
         "unavailable": "Couldn't load pickup availability",
         "refresh": "Refresh",
         "pickup_location": "Show on google map",
         "address": "Address",
         "city": "City",
-        "country": "Country/region",
+        "country": "Country\/region",
         "phone": "Phone"
       },
       "price": {
@@ -323,7 +320,7 @@
         "save": "You are saving"
       },
       "product_title": "Product",
-      "sold_in_last_html": "<span class=\"product-sold\">{{ sold }}</span> sold in last <span class=\"product-hour\">{{ hour }}</span> hours",
+      "sold_in_last_html": "<span class=\"product-sold\">{{ sold }}<\/span> sold in last <span class=\"product-hour\">{{ hour }}<\/span> hours",
       "sold_out": "Sold out",
       "read_more": "Read more",
       "pre_order": "Pre-order",
@@ -345,14 +342,14 @@
       "askquestion": "Ask a Question",
       "share": "Share",
       "compare_color": "Compare Color",
-      "compare_color_empty": "Click On Color / Pattern To Compare, Click And Drag Images To Reorder",
+      "compare_color_empty": "Click On Color \/ Pattern To Compare, Click And Drag Images To Reorder",
       "outstock": "outstock",
       "video_exit_message": "{{ title }} opens full screen video in same window.",
       "view_full_details": "View full details",
       "xr_button": "View in your space",
       "xr_button_label": "View in your space, loads item in augmented reality window",
       "include_taxes": "Tax included.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout."
+      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping<\/a> calculated at checkout."
     },
     "modal": {
       "label": "Media gallery"
@@ -412,8 +409,8 @@
         "other": "{{ count }} results found for “{{ terms }}”"
       },
       "title": "Search Our Site",
-      "search_for_html": "Search for “<span>{{ terms }}</span>”",
-      "search_empty_html": "Nothing matches your search “<span>{{ terms }}</span>”",
+      "search_for_html": "Search for “<span>{{ terms }}<\/span>”",
+      "search_empty_html": "Nothing matches your search “<span>{{ terms }}<\/span>”",
       "suggestions": "Suggestions",
       "pages": "Page",
       "article": "Article"
@@ -465,7 +462,7 @@
     }
   },
   "sections": {
-    "custom_content_readmore": "Read more",
+    "custom_content_readmore":"Read more",
     "shopable_video": {
       "default_content": "Please upload the video and associate it with a specific product."
     },
@@ -489,9 +486,9 @@
       "empty": "Your cart is empty",
       "cart_error": "There was an error while updating your cart. Please try again.",
       "cart_quantity_error_html": "You can only add {{ quantity }} of this item to your cart.",
-      "taxes_and_shipping_policy_at_checkout_html": "Taxes and <a href=\"{{ link }}\">shipping</a> calculated at checkout",
+      "taxes_and_shipping_policy_at_checkout_html": "Taxes and <a href=\"{{ link }}\">shipping<\/a> calculated at checkout",
       "taxes_included_but_shipping_at_checkout": "Tax included and shipping calculated at checkout",
-      "taxes_included_and_shipping_policy_html": "Tax included. <a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+      "taxes_included_and_shipping_policy_html": "Tax included. <a href=\"{{ link }}\">Shipping<\/a> calculated at checkout.",
       "taxes_and_shipping_at_checkout": "Taxes and shipping calculated at checkout",
       "no_shipping": "We do not ship to this address.",
       "shipping_rate": "Shipping rate for {{address}}",
@@ -509,7 +506,7 @@
       "update": "Update",
       "login": {
         "title": "Have an account?",
-        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Log in</a> to check out faster."
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Log in<\/a> to check out faster."
       }
     },
     "footer": {
@@ -531,7 +528,7 @@
     "collection_template": {
       "empty": "No products found",
       "title": "Collection",
-      "use_fewer_filters_html": " Use fewer filters or <a class=\"{{ class }}\" href=\"{{ link }}\">remove all</a>"
+      "use_fewer_filters_html": " Use fewer filters or <a class=\"{{ class }}\" href=\"{{ link }}\">remove all<\/a>"
     },
     "video": {
       "load_video": "Load video: {{ description }}"
@@ -560,10 +557,10 @@
     }
   },
   "localization": {
-    "country_label": "Country/region",
+    "country_label": "Country\/region",
     "language_label": "Language",
     "update_language": "Update language",
-    "update_country": "Update country/region"
+    "update_country": "Update country\/region"
   },
   "customer": {
     "account": {
@@ -598,9 +595,9 @@
       "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
-      "country": "Country/region",
+      "country": "Country\/region",
       "province": "Province",
-      "zip": "Postal/ZIP code",
+      "zip": "Postal\/ZIP code",
       "phone": "Phone",
       "set_default": "Set as default address",
       "add": "Add address",
@@ -614,7 +611,7 @@
     },
     "log_in": "Log in",
     "log_out": "Log out",
-    "login_menu_mobile": "Login / Register",
+    "login_menu_mobile": "Login \/ Register",
     "login_page": {
       "cancel": "Cancel",
       "create_account": "Create account",

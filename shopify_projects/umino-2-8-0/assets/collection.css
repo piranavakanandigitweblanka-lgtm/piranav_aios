@@ -1112,13 +1112,3 @@ a.btn-filter.actived::before {
   -webkit-line-clamp: 2;
   margin-bottom: 1rem;
 }
-
-/* kuberan added this on 06/10/2025 from ledsone.co.uk */
-.bls__grid__item {
-  border-radius: 8px;
-  background: #fff;
-  border: 5px solid rgb(247, 247, 247);
-  box-shadow: 
-    0 0 0 2px #fff,
-    0 1px 3px rgba(214, 209, 209, 0.54);
-}

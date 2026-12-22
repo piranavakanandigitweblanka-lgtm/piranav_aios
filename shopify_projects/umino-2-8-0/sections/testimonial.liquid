@@ -180,10 +180,6 @@
               {{ block.shopify_attributes }}
               class="swiper-slide {% if design == 'design_3' %}bls__tes-slide-3{% endif %}"
             >
-              {% if block.settings.link != blank %}
-                <a href="{{ block.settings.link }}" class="bls__tes-item-link" style="text-decoration:none; color:inherit;">
-              {% endif %}
-              
               <div
                 class="bls__tes-item {{ img_view }} flex{{ img_position }}  {% if design == 'design_3' %}flex-wrap  bls__tes-item-3 flex-column{% endif %}"
                 style="--content-width:{{ content_width }}%;"
@@ -197,7 +193,6 @@
                   <div class="bls__tes-img bls_img-ratio mb-15" style="width: {{ block.settings.testimonial_width }}px">
                     {% render 'responsive-image', image: block.settings.image %}
                   </div>
-                  
                 {%- endif -%}
                 <div class="bls__tes-content {{ bls_tes-content }}  {% if design == 'design_3' %}mb-15{%- endif -%}">
                   {% if design == 'design_1' %}
@@ -310,10 +305,6 @@
                   </div>
                 {% endif %}
               </div>
-              
-              {% if block.settings.link != blank %}
-                </a>
-              {% endif %}
             </div>
           {%- endfor -%}
         </div>
@@ -710,11 +701,6 @@
           "id": "logo",
           "label": "t:sections.testimonials.blocks.Testimonials.settings.logo.label",
           "info": "t:sections.testimonials.blocks.Testimonials.settings.logo.info"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "Testimonial link"
         }
       ]
     }

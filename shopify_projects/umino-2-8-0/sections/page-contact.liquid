@@ -10,11 +10,9 @@
   assign contact_info_content = st.contact_info_content
   assign contact_info_content_2 = st.contact_info_content_2
   assign contact_info_content_3 = st.contact_info_content_3
-  assign contact_info_content_4 = st.contact_info_content_4
   assign store_1 = st.store_1
   assign store_2 = st.store_2
   assign store_3 = st.store_3
-  assign store_4 = st.store_4
 -%}
 
 <section class="bls__section bls__contact-page">
@@ -56,23 +54,13 @@
                 </div>
               </div>
             {%- endif -%}
-            {%- if contact_info_content_3 != blank or store_3 != blank -%}
+            {%- if contact_info_content_3 != blank or store_2 != blank -%}
               <div class="flex-xs-1 col-12">
                 <div class="bs__store-info pt-xs-0 border-xs-0 pt-30 border-top">
                   <h5 class="mb-15">
                     {{ store_3 }}
                   </h5>
                   {{ contact_info_content_3 }}
-                </div>
-              </div>
-            {%- endif -%}
-            {%- if contact_info_content_4 != blank or store_4 != blank -%}
-              <div class="flex-xs-1 col-12">
-                <div class="bs__store-info pt-xs-0 border-xs-0 pt-30 border-top">
-                  <h5 class="mb-15">
-                    {{ store_4 }}
-                  </h5>
-                  {{ contact_info_content_4 }}
                 </div>
               </div>
             {%- endif -%}
@@ -284,18 +272,6 @@
       "type": "richtext",
       "id": "contact_info_content_3",
       "label": "t:sections.contact-page.settings.contact_info_content_3.label",
-      "default": "<p>68 St, South New York/NY 98944, United States. blueskytechcompany@gmail.comm</p><p>+222-1800-262</p><p>Opening Hours: Everyday 9:00 am - 6:00 pm</p>"
-    },
-    {
-      "type": "text",
-      "id": "store_4",
-      "label": "t:sections.contact-page.settings.store_4.label",
-      "default": "Umino - French"
-    },
-    {
-      "type": "richtext",
-      "id": "contact_info_content_4",
-      "label": "t:sections.contact-page.settings.contact_info_content_4.label",
       "default": "<p>68 St, South New York/NY 98944, United States. blueskytechcompany@gmail.comm</p><p>+222-1800-262</p><p>Opening Hours: Everyday 9:00 am - 6:00 pm</p>"
     }
   ]

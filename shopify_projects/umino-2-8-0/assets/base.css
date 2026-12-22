@@ -6995,18 +6995,3 @@ recipient-form .recipient-fields__field:last-child {
 .show-noti-form .form-infor-wrapper svg {
     transform: translateY(-2px);
 }
-
-
-/* kuberan added on 13/10/2025 */
-
-/* Decrease Accelerated Checkout Button width */
-.bls__payment-button{
-    max-width: 270px !important;
-    width: 270px !important;
-}
-/* Decrease add to cart Button width */
-.bls__product-action-inner.flex.flex-1 {
-    max-width: 300px !important;
-    width: 300px !important;     
-}
-/* end */

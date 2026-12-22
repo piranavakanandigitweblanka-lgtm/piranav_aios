@@ -296,7 +296,7 @@
           <div class="bls__footer-bottom-right flex align-items-center col-md{{ payment_positon }}{% if social_link != false %} flex-wrap gap-10{% endif %}">
             {%- if social_link != false -%}
               <div class="footer_bottom-block mb-10 mb-lg-0">
-                
+                {%- render 'social-media-links', custom_class: '' -%}
               </div>
             {%- endif -%}
             {%- render 'payment-icon', custom_class: '' -%}

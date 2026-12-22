@@ -327,9 +327,6 @@
                         {{ product.metafields.bls.short_description }}
                       </div>
                     {%- endif -%}
-
-                    {% render 'promo-bar' %}  <!-- Add this line here -->
-                    
                   {%- when 'product_price' -%}
                     {% if hidden_price == false %}
                       <div id="price-{{ section.id }}" class="bls__product-price biger-price py-20">
@@ -2598,5 +2595,5 @@ Changes:
     -%}"
   to: "{%- render 'placeholder-render', type: 'image', cls: 'bls__collection-grid-plh'
     -%}"
-  position: 81732..81815
+  position: 81636..81719
 {% endcomment %}

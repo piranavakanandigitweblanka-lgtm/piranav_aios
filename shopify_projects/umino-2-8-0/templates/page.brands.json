@@ -1,1 +1,47 @@
-{"sections":{"page-heading":{"type":"page-heading","blocks":{"title":{"type":"1","settings":{"page_title":"","text_fs":45}}},"block_order":["title"],"settings":{"container":"container","color_scheme":"","show_banner":false,"min_height":200,"parallax":false,"show_overlay":false,"overlay":54,"design":"text-overlay-image","text_postion":"text-center"}},"main":{"type":"page-brands","settings":{"container":"strecth-width"}},"custom_liquid_HTV8fD":{"type":"custom-liquid","name":"t:sections.custom-liquid.name","settings":{"heading_logo_svg":"","subheading":"","heading":"","description":"","text_alignment":"text-center","container":"container","color_scheme":"","content_liquid":"{% if collection.description != blank %}\n<hr>\n      <div class=\"collection-description grid__item rte\">\n        {{ collection.description }}\n      <\/div>\n    {% endif %}","padding_top":0,"padding_bottom":0,"reset_spacing":false}}},"order":["page-heading","main","custom_liquid_HTV8fD"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page-heading": {
+      "type": "page-heading",
+      "blocks": {
+        "title": {
+          "type": "1",
+          "settings": {
+            "page_title": "",
+            "text_fs": 45
+          }
+        }
+      },
+      "block_order": [
+        "title"
+      ],
+      "settings": {
+        "show_banner": false,
+        "min_height": 200,
+        "parallax": false,
+        "show_overlay": false,
+        "overlay": 54,
+        "design": "text-overlay-image",
+        "text_postion": "text-center"
+      }
+    },
+    "main": {
+      "type": "page-brands",
+      "settings": {
+        "container": "container-fluid"
+      }
+    }
+  },
+  "order": [
+    "page-heading",
+    "main"
+  ]
+}

@@ -187,11 +187,11 @@
             </div>
             <div class="middle-bottom color-default-color-scheme">
               <div class="{{ container }} d-flex align-items-center col-menu-center bls_submenu-center">
-         <div class="col-header-left">
+                <div class="col-header-left">
                   {%- liquid
                     section 'vertical-menu'
                   -%}
-                </div> 
+                </div>
                 <div class="col-header-center">
                   {%- liquid
                     section 'horizontal-menu'
@@ -358,33 +358,6 @@
       </div>
     </div>
   </div>
-
-
-<script type="application/ld+json">
-  {
-    "@context": "http://schema.org",
-    "@type": "Organization",
-    "name": {{ shop.name | json }},
-    "sameAs": [
-      {{ settings.social_twitter_link | json }},
-      {{ settings.social_facebook_link | json }},
-      {{ settings.social_pinterest_link | json }},
-      {{ settings.social_instagram_link | json }},
-      {{ settings.social_tiktok_link | json }},
-      {{ settings.social_tumblr_link | json }},
-      {{ settings.social_snapchat_link | json }},
-      {{ settings.social_youtube_link | json }},
-      {{ settings.social_vimeo_link | json }}
-    ],
-    "url": {{ request.origin | append: page.url | json }}
-  }
-</script>
-
-
-      {% comment %}kuberan Add Category Navigation Bar {% endcomment %}
-<div class="">
-  {% section 'category-navigation' %}
-</div>
 </header>
 
 <script type="application/ld+json">
@@ -417,11 +390,11 @@ Changes:
   position: 6900..6956
 - from: "                    render 'top-search' | layout5: true"
   to: "                    render 'top-search', layout5: true"
-  position: 9073..9127
+  position: 9079..9133
 - from: "                    render 'top-search' | layout6: true"
   to: "                    render 'top-search', layout6: true"
-  position: 10313..10367
+  position: 10319..10373
 - from: "                        render 'top-search' | layout8: true"
   to: "                        render 'top-search', layout8: true"
-  position: 13017..13075
+  position: 13023..13081
 {% endcomment %}

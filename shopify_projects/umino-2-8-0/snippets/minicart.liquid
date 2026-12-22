@@ -63,8 +63,7 @@
               -%}
               <free-ship-progress-bar
                 data-order="{{ cart.items_subtotal_price }}"
-                {% comment %} Kuberan Added this for change shipping rate - 12/01/2026 {%endcomment%}
-                data-fe-amount="34.99"
+                data-fe-amount="{{ th_st.shipping_rate }}"
                 data-fe-unavaiable="{{ 'general.cart.free_shipping' | t }}"
                 data-fe-avaiable="{{ 'general.cart.free_shipping_avaiable'| t}}"
                 class="cart_shipping cart_threshold mb-20{% if cart.items.size > 0 and items_subtotal_price >= shipping_price %} cart_shipping_free{% endif %}"
@@ -393,15 +392,15 @@ Changes:
     -%}"
   to: "{%- render 'product-popular-list-item', product: item, template_cart: true
     -%}"
-  position: 14316..14394
+  position: 14234..14312
 - from: "{%- render 'product-popular-list-item' | product: item | template_cart: true
     -%}"
   to: "{%- render 'product-popular-list-item', product: item, template_cart: true
     -%}"
-  position: 17368..17446
+  position: 17286..17364
 - from: "{%- render 'product-popular-list-item' | product: item | template_cart: true
     -%}"
   to: "{%- render 'product-popular-list-item', product: item, template_cart: true
     -%}"
-  position: 27715..27793
+  position: 27633..27711
 {% endcomment %}

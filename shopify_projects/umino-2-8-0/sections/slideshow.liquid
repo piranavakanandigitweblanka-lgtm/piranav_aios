@@ -193,8 +193,7 @@
                                height: image.height,
                                sizes: "100vw",
                                widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840',
-                               alt: image.alt,
-                               fetchpriority:'high' }}
+                               alt: image.alt }}
                             </div>
                           {%- else -%}
                             <div class="slide-bg-image {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %} slide-image absolute inset-0" data-img-slide="{{ image | image_url }}"></div>
@@ -215,10 +214,8 @@
                               {{ image_mobile | image_url: width: 1100 | image_tag:
                                alt: image.alt,
                                height: image_mobile.height,
-                               fetchpriority:'high',
                                sizes: "100vw",
-                               widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
-                                }}
+                               widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840' }}
                             </div>
                           {%- else -%}
                           <div class="slide-bg-image {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %} slide-image-mobile absolute inset-0" data-img-slide-mobile="{{ image_mobile | image_url }}"></div>
@@ -1095,5 +1092,5 @@ Changes:
   position: 8186..8236
 - from: "{%- render 'placeholder-render' | type: 'image' -%}"
   to: "{%- render 'placeholder-render', type: 'image' -%}"
-  position: 10018..10068
+  position: 9965..10015
 {%- endcomment -%}
