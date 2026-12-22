@@ -285,14 +285,14 @@
         "text_alignment": "text-center",
         "container": "container-fluid",
         "color_scheme": "",
-        "hover_effect": "none",
+        "hover_effect": "box-shadow",
         "show_count_product": true,
         "image_ratio": "4/3",
         "custom_ratio": "21:9",
-        "column_gap": 5,
+        "column_gap": 10,
         "padding_top": 20,
         "padding_bottom": 20,
-        "reset_spacing": false
+        "reset_spacing": true
       }
     },
     "5727c44b-73b9-41f4-8157-2e2f82c0f9f8": {

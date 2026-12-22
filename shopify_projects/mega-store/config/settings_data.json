@@ -11,9 +11,9 @@
   "current": {
     "purchase_code": "",
     "purchase_code_action": "remove",
-    "favicon": "shopify://shop_images/logo-2.gif",
-    "logo_image_desktop": "shopify://shop_images/logo.gif",
-    "logo_image_mobile": "shopify://shop_images/logo.gif",
+    "favicon": "shopify://shop_images/favicon.jpg",
+    "logo_image_desktop": "shopify://shop_images/image__1_-removebg-preview_conv.webp",
+    "logo_image_mobile": "shopify://shop_images/image__1_-removebg-preview_conv.webp",
     "logo_svg": "",
     "logo_transparent_image": "shopify://shop_images/Logo_0883908e-c667-42db-a16d-ff8299d0da8e.png",
     "logo_width_desktop": 145,
