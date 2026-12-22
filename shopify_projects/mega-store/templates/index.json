@@ -172,7 +172,7 @@
       "type": "products-carousel",
       "settings": {
         "heading_logo_svg": "",
-        "heading": "Trending This Week",
+        "heading": "Beliebte Lampenschirme",
         "description": "",
         "text_alignment": "text-left",
         "container": "container-fluid",
@@ -188,7 +188,7 @@
         "carousel_pagination": "carousel_none",
         "reveal_on_scroll": false,
         "view_all_enable": true,
-        "text_view_all": "View All",
+        "text_view_all": "Alle ansehen",
         "enable_banner": false,
         "banner_type": "image",
         "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
@@ -204,7 +204,7 @@
       "type": "products-carousel",
       "settings": {
         "heading_logo_svg": "",
-        "heading": "Top Selling Products",
+        "heading": "Wandleuchten",
         "description": "",
         "text_alignment": "text-left",
         "container": "container-fluid",
@@ -220,12 +220,12 @@
         "carousel_pagination": "carousel_none",
         "reveal_on_scroll": false,
         "view_all_enable": true,
-        "text_view_all": "View All",
+        "text_view_all": "Alle ansehen",
         "enable_banner": false,
         "banner_type": "image",
         "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
         "banner_position": "position-left",
-        "banner_link": "shopify://collections/top-deals-digitals",
+        "banner_link": "shopify://collections/wandleuchten",
         "banner_width": 40,
         "padding_top": 0,
         "padding_bottom": 60,
@@ -302,18 +302,19 @@
         "padding_top": 0,
         "padding_bottom": 40,
         "reset_spacing": true
-      }
+      },
+      "disabled": true
     },
     "5727c44b-73b9-41f4-8157-2e2f82c0f9f8": {
       "type": "products-carousel",
       "settings": {
         "heading_logo_svg": "",
-        "heading": "Top Rated Products",
+        "heading": "Lampenzubehör",
         "description": "",
         "text_alignment": "text-left",
         "container": "container-fluid",
         "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
-        "collection": "top-deals-digitals",
+        "collection": "lampenzubehoer",
         "limit_products": 8,
         "item_desktop": 5,
         "column_gap": 20,
@@ -324,7 +325,7 @@
         "carousel_pagination": "carousel_none",
         "reveal_on_scroll": false,
         "view_all_enable": true,
-        "text_view_all": "View All",
+        "text_view_all": "Alle ansehen",
         "enable_banner": false,
         "banner_type": "image",
         "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
@@ -415,7 +416,8 @@
         "padding_top": 0,
         "padding_bottom": 40,
         "reset_spacing": true
-      }
+      },
+      "disabled": true
     },
     "collection_packery_WBVazc": {
       "type": "collection-packery",
@@ -424,35 +426,35 @@
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": ""
+            "collection": "leuchten"
           }
         },
         "collection_item_akMBQx": {
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": ""
+            "collection": "lampenschirme"
           }
         },
         "collection_item_6rUUAg": {
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": ""
+            "collection": "lampenzubehoer"
           }
         },
         "collection_item_gwNzJn": {
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": ""
+            "collection": "leuchtmittel"
           }
         },
         "collection_item_JyL8T4": {
           "type": "collection_item",
           "settings": {
             "title_collection": "",
-            "collection": ""
+            "collection": "rohr-und-steampunk-leuchten"
           }
         }
       },
@@ -465,7 +467,7 @@
       ],
       "settings": {
         "heading_logo_svg": "",
-        "heading": "",
+        "heading": "Unsere Kategorien",
         "description": "",
         "text_alignment": "text-center",
         "container": "container-fluid",
@@ -568,7 +570,8 @@
         "padding_top": 0,
         "padding_bottom": 40,
         "reset_spacing": true
-      }
+      },
+      "disabled": true
     },
     "30c7af88-821e-458e-b0b2-60d4e544b18c": {
       "type": "divider",
@@ -587,29 +590,29 @@
         "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-0": {
           "type": "iconbox",
           "settings": {
-            "heading": "Fast Delivery",
-            "description": "<p>Deliver in 24 hours max!</p>"
+            "heading": "Schneller Versand",
+            "description": "<p>Versand aus Trossingen innerhalb von 1 Werktag</p>"
           }
         },
         "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-1": {
           "type": "iconbox",
           "settings": {
-            "heading": "Safe Payment",
-            "description": "<p>Visa, Mastercard, PayPal...</p>"
+            "heading": "Sichere Zahlung",
+            "description": "<p>PayPal, Kreditkarte, Klarna und mehr</p>"
           }
         },
         "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-2": {
           "type": "iconbox",
           "settings": {
-            "heading": "Free Returns",
-            "description": "<p>Free returns within 15 days</p>"
+            "heading": "14 Tage Widerrufsrecht",
+            "description": "<p>Gesetzliches Widerrufsrecht für Verbraucher</p>"
           }
         },
         "9725192a-3b8b-4716-b494-2cdedb2128da": {
           "type": "iconbox",
           "settings": {
-            "heading": "Help Center",
-            "description": "<p>Dedicated 24/7 support</p>"
+            "heading": "Kontakt",
+            "description": "<p>Fragen? Schreiben Sie uns über das Kontaktformular</p>"
           }
         }
       },
@@ -660,10 +663,10 @@
     "1cd2b5f2-fadd-4ff0-acc8-c70a1d64767f",
     "c1fdb0ad-db54-433c-b92b-3c7ffe1b276b",
     "57df02ca-a514-4383-8303-8f4c626d889c",
-    "b4ddb037-5a4b-4494-b1a1-1b0913944462",
-    "5727c44b-73b9-41f4-8157-2e2f82c0f9f8",
-    "5af0da23-e463-43ec-9fe5-4771956d6f34",
     "collection_packery_WBVazc",
+    "5727c44b-73b9-41f4-8157-2e2f82c0f9f8",
+    "b4ddb037-5a4b-4494-b1a1-1b0913944462",
+    "5af0da23-e463-43ec-9fe5-4771956d6f34",
     "ed1c661f-a07f-493d-b805-859f35f9edc0",
     "30c7af88-821e-458e-b0b2-60d4e544b18c",
     "a33b07e7-4bfe-49be-b75c-f5ca36b7975d",
