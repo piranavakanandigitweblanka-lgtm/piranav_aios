@@ -499,202 +499,146 @@
       "vertical-menu": {
         "type": "vertical-menu",
         "blocks": {
-          "89b90c3f-dec1-4fb5-b2f5-5cce0546d0d2": {
-            "type": "menu_item",
-            "settings": {
-              "title": "Computer & Laptop",
-              "url": "",
-              "open_link": false,
-              "label": "",
-              "icon_width_image": 20,
-              "icon_font": "",
-              "custom_width": 850,
-              "banner_image_left_link": "",
-              "col_banner_left": "4",
-              "banner_image_right_link": "shopify://collections/top-deals-digitals",
-              "col_banner_right": "5"
-            }
-          },
-          "252da4e8-bd66-490f-87a3-67833453329d": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "6"
-            }
-          },
-          "c91d9e03-85a5-4984-be2a-6b5669addeaf": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "6"
-            }
-          },
-          "353b9b6e-d421-4d73-96ca-71f3e6a779dd": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "6"
-            }
-          },
-          "85f95972-8df5-4c02-98d1-9a92b1c7994a": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "6"
-            }
-          },
-          "f1ef8c00-70b5-40fb-aa27-547a1b17ef95": {
-            "type": "menu_item",
-            "settings": {
-              "title": "Tablets & iPad",
-              "url": "shopify://collections/tablets-ipad",
-              "open_link": false,
-              "label": "",
-              "icon_width_image": 20,
-              "icon_font": "",
-              "custom_width": 850,
-              "banner_image_left_link": "",
-              "col_banner_left": "4",
-              "banner_image_right_link": "shopify://collections/top-deals-digitals",
-              "col_banner_right": "5"
-            }
-          },
-          "e497cefd-4587-4c6d-a189-afdc0ab831c1": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "6"
-            }
-          },
-          "36119aea-9234-4458-88f9-34c18c2e4e90": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "6"
-            }
-          },
-          "8d8cda4c-008c-4bc8-be61-d1bca7e83914": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "6"
-            }
-          },
-          "82ba0e61-772a-426c-b496-cfdbf0ebb47f": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "6"
-            }
-          },
-          "86e3a5c6-dd7c-4f9b-aca6-08a4d68bc9b7": {
+          "vm-01": {
             "type": "dropdown",
             "settings": {
-              "title": "Printer & Cameras",
-              "url": "shopify://collections/printer-cameras",
-              "menu": "",
+              "title": "Leuchten",
+              "url": "shopify://collections/leuchten",
+              "open_link": false,
+              "label": "",
+              "icon_font": "",
+              "icon_width_image": 20,
+              "menu": "menu-leuchten"
+            }
+          },
+          "vm-02": {
+            "type": "single_link",
+            "settings": {
+              "title": "Wandleuchten",
+              "url": "shopify://collections/wandleuchten",
               "open_link": false,
               "label": "",
               "icon_font": "",
               "icon_width_image": 20
             }
           },
-          "8a2024a4-0ce3-44b9-8b76-cf2a512add79": {
+          "vm-03": {
+            "type": "single_link",
+            "settings": {
+              "title": "Außenleuchten",
+              "url": "shopify://collections/aussenleuchten",
+              "open_link": false,
+              "label": "",
+              "icon_font": "",
+              "icon_width_image": 20
+            }
+          },
+          "vm-04": {
+            "type": "single_link",
+            "settings": {
+              "title": "Rohr- & Steampunk-Leuchten",
+              "url": "shopify://collections/rohr-und-steampunk-leuchten",
+              "open_link": false,
+              "label": "",
+              "icon_font": "",
+              "icon_width_image": 20
+            }
+          },
+          "vm-05": {
+            "type": "single_link",
+            "settings": {
+              "title": "Lampenschirme",
+              "url": "shopify://collections/lampenschirme",
+              "open_link": false,
+              "label": "",
+              "icon_font": "",
+              "icon_width_image": 20
+            }
+          },
+          "vm-06": {
+            "type": "single_link",
+            "settings": {
+              "title": "Leuchtmittel",
+              "url": "shopify://collections/leuchtmittel",
+              "open_link": false,
+              "label": "",
+              "icon_font": "",
+              "icon_width_image": 20
+            }
+          },
+          "vm-07": {
             "type": "dropdown",
             "settings": {
-              "title": "Smart Phones",
-              "url": "shopify://collections/smart-phones",
-              "menu": "",
+              "title": "Lampenzubehör",
+              "url": "shopify://collections/lampenzubehoer",
+              "open_link": false,
+              "label": "",
+              "icon_font": "",
+              "icon_width_image": 20,
+              "menu": "menu-lampenzubehoer"
+            }
+          },
+          "vm-08": {
+            "type": "dropdown",
+            "settings": {
+              "title": "Textilkabel & Kabelzubehör",
+              "url": "shopify://collections/textilkabel-und-kabelzubehoer",
+              "open_link": false,
+              "label": "",
+              "icon_font": "",
+              "icon_width_image": 20,
+              "menu": "menu-kabel"
+            }
+          },
+          "vm-09": {
+            "type": "single_link",
+            "settings": {
+              "title": "Lampenfassungen",
+              "url": "shopify://collections/lampenfassungen",
               "open_link": false,
               "label": "",
               "icon_font": "",
               "icon_width_image": 20
             }
           },
-          "75d6140d-26f3-4c18-9b9f-972d9ef97027": {
+          "vm-10": {
             "type": "single_link",
             "settings": {
-              "title": "Keyboard & Mouse",
-              "url": "shopify://collections/keyboard-mouse",
+              "title": "Baldachine & Deckenrosetten",
+              "url": "shopify://collections/baldachine-und-deckenrosetten",
               "open_link": false,
               "label": "",
               "icon_font": "",
               "icon_width_image": 20
             }
           },
-          "0930f9d3-5bd2-44cb-a1a6-d974539d3201": {
+          "vm-11": {
             "type": "single_link",
             "settings": {
-              "title": "Video Games",
-              "url": "shopify://collections/video-games",
+              "title": "Netzteile & LED-Treiber",
+              "url": "shopify://collections/netzteile-und-led-treiber",
               "open_link": false,
               "label": "",
               "icon_font": "",
               "icon_width_image": 20
             }
           },
-          "212ca3aa-96f5-4da1-b365-b20848e987a4": {
+          "vm-12": {
             "type": "single_link",
             "settings": {
-              "title": "Sports & Outdoors",
-              "url": "shopify://collections/sports-outdoors",
+              "title": "Abzweigdosen & Verbinder",
+              "url": "shopify://collections/abzweigdosen-und-verbinder",
               "open_link": false,
               "label": "",
               "icon_font": "",
               "icon_width_image": 20
             }
           },
-          "6c593d4b-9363-49d2-8028-deb042666bf1": {
+          "vm-13": {
             "type": "single_link",
             "settings": {
-              "title": "Smart Watch",
-              "url": "shopify://collections/smart-watch",
-              "open_link": false,
-              "label": "",
-              "icon_font": "",
-              "icon_width_image": 20
-            }
-          },
-          "39c1dd4f-b78f-49b4-bc7e-e364b106f88d": {
-            "type": "single_link",
-            "settings": {
-              "title": "Headphone & Audios",
-              "url": "shopify://collections/headphone-audios",
-              "open_link": false,
-              "label": "",
-              "icon_font": "",
-              "icon_width_image": 20
-            }
-          },
-          "db511450-a847-45e7-89a6-62d8dd162fa8": {
-            "type": "single_link",
-            "settings": {
-              "title": "Top Selling Products",
-              "url": "shopify://collections/top-selling-digital",
+              "title": "Elektro",
+              "url": "shopify://collections/elektro",
               "open_link": false,
               "label": "",
               "icon_font": "",
@@ -703,30 +647,25 @@
           }
         },
         "block_order": [
-          "89b90c3f-dec1-4fb5-b2f5-5cce0546d0d2",
-          "252da4e8-bd66-490f-87a3-67833453329d",
-          "c91d9e03-85a5-4984-be2a-6b5669addeaf",
-          "353b9b6e-d421-4d73-96ca-71f3e6a779dd",
-          "85f95972-8df5-4c02-98d1-9a92b1c7994a",
-          "f1ef8c00-70b5-40fb-aa27-547a1b17ef95",
-          "e497cefd-4587-4c6d-a189-afdc0ab831c1",
-          "36119aea-9234-4458-88f9-34c18c2e4e90",
-          "8d8cda4c-008c-4bc8-be61-d1bca7e83914",
-          "82ba0e61-772a-426c-b496-cfdbf0ebb47f",
-          "86e3a5c6-dd7c-4f9b-aca6-08a4d68bc9b7",
-          "8a2024a4-0ce3-44b9-8b76-cf2a512add79",
-          "75d6140d-26f3-4c18-9b9f-972d9ef97027",
-          "0930f9d3-5bd2-44cb-a1a6-d974539d3201",
-          "212ca3aa-96f5-4da1-b365-b20848e987a4",
-          "6c593d4b-9363-49d2-8028-deb042666bf1",
-          "39c1dd4f-b78f-49b4-bc7e-e364b106f88d",
-          "db511450-a847-45e7-89a6-62d8dd162fa8"
+          "vm-01",
+          "vm-02",
+          "vm-03",
+          "vm-04",
+          "vm-05",
+          "vm-06",
+          "vm-07",
+          "vm-08",
+          "vm-09",
+          "vm-10",
+          "vm-11",
+          "vm-12",
+          "vm-13"
         ],
         "settings": {
           "enable": true,
-          "title": "All Departments",
+          "title": "Alle Kategorien",
           "color_scheme_title": "scheme-e317d672-7f33-4908-ac31-8be24694611f",
-          "limit_show_item": 9,
+          "limit_show_item": 13,
           "animation": "down_to_up",
           "label1": "Hot",
           "color_hot": "#ffffff",
