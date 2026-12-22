@@ -129,7 +129,7 @@
               {{ block_st.description }}
             </div>
           {% endif %}
-          </a>
+          {% if block_st.title != blank %}</a>{% endif %}
           <div class="bls-banner-inner relative collection-item design-1 hover-effect hover-zoom">
             {%- liquid
               assign image = block_st.image
