@@ -232,6 +232,101 @@
         "reset_spacing": true
       }
     },
+    "collection_packery_WBVazc": {
+      "type": "collection-packery",
+      "blocks": {
+        "collection_item_RHc4t3": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "leuchten"
+          }
+        },
+        "collection_item_akMBQx": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "lampenschirme"
+          }
+        },
+        "collection_item_6rUUAg": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "textilkabel-und-kabelzubehoer"
+          }
+        },
+        "collection_item_gwNzJn": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "leuchtmittel"
+          }
+        },
+        "collection_item_JyL8T4": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "rohr-und-steampunk-leuchten"
+          }
+        }
+      },
+      "block_order": [
+        "collection_item_RHc4t3",
+        "collection_item_akMBQx",
+        "collection_item_6rUUAg",
+        "collection_item_gwNzJn",
+        "collection_item_JyL8T4"
+      ],
+      "settings": {
+        "heading_logo_svg": "",
+        "heading": "Unsere Kategorien",
+        "description": "",
+        "text_alignment": "text-center",
+        "container": "container-fluid",
+        "color_scheme": "",
+        "hover_effect": "none",
+        "show_count_product": true,
+        "image_ratio": "4/3",
+        "custom_ratio": "21:9",
+        "column_gap": 5,
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "reset_spacing": false
+      }
+    },
+    "5727c44b-73b9-41f4-8157-2e2f82c0f9f8": {
+      "type": "products-carousel",
+      "settings": {
+        "heading_logo_svg": "",
+        "heading": "Lampenzubehör",
+        "description": "",
+        "text_alignment": "text-left",
+        "container": "container-fluid",
+        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
+        "collection": "netzteile-und-led-treiber",
+        "limit_products": 8,
+        "item_desktop": 5,
+        "column_gap": 20,
+        "item_mobile": false,
+        "carousel_autoplay": false,
+        "carousel_loop": false,
+        "carousel_arrows": false,
+        "carousel_pagination": "carousel_none",
+        "reveal_on_scroll": false,
+        "view_all_enable": true,
+        "text_view_all": "Alle ansehen",
+        "enable_banner": false,
+        "banner_type": "image",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "banner_position": "position-left",
+        "banner_link": "",
+        "banner_width": 30,
+        "padding_top": 0,
+        "padding_bottom": 60,
+        "reset_spacing": true
+      }
+    },
     "b4ddb037-5a4b-4494-b1a1-1b0913944462": {
       "type": "banner-image",
       "blocks": {
@@ -270,6 +365,7 @@
         "template--19288569315625__b4ddb037-5a4b-4494-b1a1-1b0913944462-1686107464a5a92545-0",
         "template--19288569315625__b4ddb037-5a4b-4494-b1a1-1b0913944462-1686107464a5a92545-1"
       ],
+      "disabled": true,
       "custom_css": [
         ".bls__banner-content {padding-left: 4rem;}"
       ],
@@ -301,39 +397,6 @@
         "reset_color_mb": false,
         "padding_top": 0,
         "padding_bottom": 40,
-        "reset_spacing": true
-      },
-      "disabled": true
-    },
-    "5727c44b-73b9-41f4-8157-2e2f82c0f9f8": {
-      "type": "products-carousel",
-      "settings": {
-        "heading_logo_svg": "",
-        "heading": "Lampenzubehör",
-        "description": "",
-        "text_alignment": "text-left",
-        "container": "container-fluid",
-        "color_scheme": "scheme-013ccfbf-beb5-42e6-bc8f-8a36ab634ca7",
-        "collection": "lampenzubehoer",
-        "limit_products": 8,
-        "item_desktop": 5,
-        "column_gap": 20,
-        "item_mobile": false,
-        "carousel_autoplay": false,
-        "carousel_loop": false,
-        "carousel_arrows": false,
-        "carousel_pagination": "carousel_none",
-        "reveal_on_scroll": false,
-        "view_all_enable": true,
-        "text_view_all": "Alle ansehen",
-        "enable_banner": false,
-        "banner_type": "image",
-        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-        "banner_position": "position-left",
-        "banner_link": "",
-        "banner_width": 30,
-        "padding_top": 0,
-        "padding_bottom": 60,
         "reset_spacing": true
       }
     },
@@ -398,6 +461,7 @@
         "template--19288569315625__5af0da23-e463-43ec-9fe5-4771956d6f34-1686187784d4a6964c-3",
         "collection_item_yNzHBz"
       ],
+      "disabled": true,
       "settings": {
         "heading_logo_svg": "",
         "heading": "Our Collections",
@@ -416,70 +480,6 @@
         "padding_top": 0,
         "padding_bottom": 40,
         "reset_spacing": true
-      },
-      "disabled": true
-    },
-    "collection_packery_WBVazc": {
-      "type": "collection-packery",
-      "blocks": {
-        "collection_item_RHc4t3": {
-          "type": "collection_item",
-          "settings": {
-            "title_collection": "",
-            "collection": "leuchten"
-          }
-        },
-        "collection_item_akMBQx": {
-          "type": "collection_item",
-          "settings": {
-            "title_collection": "",
-            "collection": "lampenschirme"
-          }
-        },
-        "collection_item_6rUUAg": {
-          "type": "collection_item",
-          "settings": {
-            "title_collection": "",
-            "collection": "lampenzubehoer"
-          }
-        },
-        "collection_item_gwNzJn": {
-          "type": "collection_item",
-          "settings": {
-            "title_collection": "",
-            "collection": "leuchtmittel"
-          }
-        },
-        "collection_item_JyL8T4": {
-          "type": "collection_item",
-          "settings": {
-            "title_collection": "",
-            "collection": "rohr-und-steampunk-leuchten"
-          }
-        }
-      },
-      "block_order": [
-        "collection_item_RHc4t3",
-        "collection_item_akMBQx",
-        "collection_item_6rUUAg",
-        "collection_item_gwNzJn",
-        "collection_item_JyL8T4"
-      ],
-      "settings": {
-        "heading_logo_svg": "",
-        "heading": "Unsere Kategorien",
-        "description": "",
-        "text_alignment": "text-center",
-        "container": "container-fluid",
-        "color_scheme": "",
-        "hover_effect": "zoom",
-        "show_count_product": true,
-        "image_ratio": "custom",
-        "custom_ratio": "21:9",
-        "column_gap": 5,
-        "padding_top": 20,
-        "padding_bottom": 20,
-        "reset_spacing": false
       }
     },
     "ed1c661f-a07f-493d-b805-859f35f9edc0": {
@@ -536,6 +536,7 @@
         "template--18508174426409__ed1c661f-a07f-493d-b805-859f35f9edc0-168084287565270e69-1",
         "fda29d14-dcf0-4839-b583-bb1d97bb00e1"
       ],
+      "disabled": true,
       "custom_css": [
         ".bls__banner-inner {background: #fff; border-radius: var(--base-border-radius);}",
         ".bls__banner-content {padding: 0 3rem 1.5rem 3rem;}",
@@ -570,8 +571,7 @@
         "padding_top": 0,
         "padding_bottom": 40,
         "reset_spacing": true
-      },
-      "disabled": true
+      }
     },
     "30c7af88-821e-458e-b0b2-60d4e544b18c": {
       "type": "divider",

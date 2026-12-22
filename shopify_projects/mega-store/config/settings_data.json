@@ -24,8 +24,8 @@
     "base_radius": 15,
     "animations_enabled": false,
     "currency_code_enabled": false,
-    "store_phone": "",
-    "store_email": "",
+    "store_phone": "+4974259523977",
+    "store_email": "admin@homingmbh.de",
     "store_address": "Homin GmbHKronenstraße 278647 TrossingenDeutschland",
     "link_store_page": "our-stores",
     "social_twitter_link": "#",
@@ -74,7 +74,7 @@
     "sticky_header_mobile": true,
     "search_type": "popup",
     "predictive_search": true,
-    "quick_search": "Apple , Samsung , Iphone",
+    "quick_search": "",
     "search_suggest": "top-deals-digitals",
     "enable_search_input": true,
     "free_shipping_progress_bar": true,
@@ -118,7 +118,7 @@
     ],
     "newsletter_width": 530,
     "show_promotion": false,
-    "show_promotion_mobile": true,
+    "show_promotion_mobile": false,
     "promotion_code": "UMINO50",
     "show_promotion_code": true,
     "promotion_width": 500,
@@ -126,7 +126,7 @@
     "promotion_title": "Cyber Monday",
     "promotion_sub_title": "<p>Special Offer</p>",
     "promotion_content": "Up to <span>50% Off</span>\nwhen using code \"[promotion_code]\"",
-    "show_before": true,
+    "show_before": false,
     "bf_banner": "shopify://shop_images/d_leave_popup.png",
     "bf_collection": "recommended-digitals",
     "bf_heading": "Top sale!",
@@ -350,11 +350,11 @@
             "settings": {
               "title": "Leuchten",
               "url": "shopify://collections/leuchten",
+              "menu": "menu-leuchten",
               "open_link": false,
               "label": "",
               "icon_font": "",
-              "icon_width_image": 50,
-              "menu": "menu-leuchten"
+              "icon_width_image": 50
             }
           },
           "hm-lampenschirme": {
@@ -373,11 +373,11 @@
             "settings": {
               "title": "Lampenzubehör",
               "url": "shopify://collections/lampenzubehoer",
+              "menu": "menu-lampenzubehoer",
               "open_link": false,
               "label": "",
               "icon_font": "",
-              "icon_width_image": 50,
-              "menu": "menu-lampenzubehoer"
+              "icon_width_image": 50
             }
           },
           "hm-leuchtmittel": {
@@ -504,11 +504,11 @@
             "settings": {
               "title": "Leuchten",
               "url": "shopify://collections/leuchten",
+              "menu": "menu-leuchten",
               "open_link": false,
               "label": "",
               "icon_font": "",
-              "icon_width_image": 20,
-              "menu": "menu-leuchten"
+              "icon_width_image": 20
             }
           },
           "vm-02": {
@@ -571,11 +571,11 @@
             "settings": {
               "title": "Lampenzubehör",
               "url": "shopify://collections/lampenzubehoer",
+              "menu": "menu-lampenzubehoer",
               "open_link": false,
               "label": "",
               "icon_font": "",
-              "icon_width_image": 20,
-              "menu": "menu-lampenzubehoer"
+              "icon_width_image": 20
             }
           },
           "vm-08": {
@@ -583,11 +583,11 @@
             "settings": {
               "title": "Textilkabel & Kabelzubehör",
               "url": "shopify://collections/textilkabel-und-kabelzubehoer",
+              "menu": "menu-kabel",
               "open_link": false,
               "label": "",
               "icon_font": "",
-              "icon_width_image": 20,
-              "menu": "menu-kabel"
+              "icon_width_image": 20
             }
           },
           "vm-09": {
@@ -805,6 +805,7 @@
           },
           "c119ba5b-4f94-4d3b-a545-1e40894b689b": {
             "type": "menu",
+            "disabled": true,
             "settings": {
               "menu": "",
               "title": "Customer Service",
@@ -814,7 +815,7 @@
           "a6587b7e-fd90-47dd-853f-67dc3ca39d4e": {
             "type": "menu",
             "settings": {
-              "menu": "",
+              "menu": "footer",
               "title": "Shop By Categories",
               "width": "16%"
             }
@@ -855,7 +856,7 @@
           "payment_icons_width": 331,
           "show_social_links": false,
           "footer-heading-size": 16,
-          "color_scheme": "scheme-056d08a2-0c4c-44f7-9ca0-928ee637f50a"
+          "color_scheme": "default-color-scheme"
         }
       }
     },
@@ -864,6 +865,39 @@
       "14060646107696862457": {
         "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
         "disabled": false,
+        "settings": {}
+      },
+      "15683396631634586217": {
+        "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
+        "disabled": false,
+        "settings": {
+          "greeting_message": "",
+          "show_featured_products": true,
+          "featured_products": [],
+          "background_color": "#FFFFFF",
+          "font_color": "#000000",
+          "agent_invert_activator_colors": true,
+          "button_color": "#000000",
+          "launcher_style": "button",
+          "button_icon": "chat_bubble",
+          "button_text": "chat_with_us",
+          "button_horizontal_position": "bottom_right",
+          "button_vertical_position": "lowest",
+          "agent_inherit_fonts": true,
+          "agent_font": "system_ui_n4",
+          "agent_font_size": 14,
+          "agent_activator_font_size": 16,
+          "agent_border_radius": 16
+        }
+      },
+      "13768625480086291342": {
+        "type": "shopify://apps/forms/blocks/forms/8744a304-fcb1-4347-b211-bb6b4759a76a",
+        "disabled": false,
+        "settings": {}
+      },
+      "2567389343055140935": {
+        "type": "shopify://apps/microsoft-clarity/blocks/clarity_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
+        "disabled": true,
         "settings": {}
       }
     },
