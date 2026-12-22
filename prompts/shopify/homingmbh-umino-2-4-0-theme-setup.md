@@ -1,0 +1,42 @@
+# Prompt — Homingmbh: Umino 2.4.0 Theme Setup (Phased)
+
+**Category:** shopify
+**Created:** 2026-12-22
+**Requirement ID:** HOMING-UMINO240-2026-12-22
+**Status:** ACTIVE — Step 1 in progress
+
+---
+
+## Context
+
+- Store: Homingmbh (homingmbh.de / homingmbh.myshopify.com), Germany, EUR, Basic plan
+- Target theme: `mega-store-fixed-umino-2-4-0` (ID 214393061713), UNPUBLISHED
+- Live theme (do not touch): `homingmbh staging` (ID 207642034513, Dawn 15.3.0)
+- Local folder: `piranav_aios/shopify_projects/mega-store/` (Umino 2.4.0 by Blueskytechco)
+- Settings schema already fixed (missing `label` + `javascript:` href) — see `prompts/shopify/shopify-theme-upload-empty-settings-schema-fix.md`
+
+## Prompt
+
+> Prepare the Umino 2.4.0 theme on Homingmbh for launch, in phases. Work only on the unpublished theme 214393061713. Never publish without Piranav's explicit approval.
+>
+> **Step 1 — Baseline.** Commit `shopify_projects/mega-store/` to git (exclude zip files). Then `shopify theme pull --path shopify_projects/mega-store --store homingmbh.myshopify.com --theme 214393061713` so local matches Shopify exactly. Report the diff (expected: `config/settings_data.json` rewritten by Shopify) and commit the pulled state.
+>
+> **Step 2 — Fix broken code.** From `shopify theme check`: LiquidHTMLSyntaxError in cart (`main-cart-items`), menus (`horizontal-menu`, `vertical-menu`, `menu-splits`), `filter-current`, `my-account`, `slideshow`, `page-carrer`, `main-password-header`, `gift_card`; MissingAsset `custormer.css` (6 account sections); ValidSchema duplicate keys in `product-sidebar`, `templates` property in `product-recommendations` / `email-signup-banner`. Minimal fixes, theme check before/after, push only changed files.
+>
+> **Step 3 — German.** Add `locales/de.json` (and `de.schema.json` if needed) covering all keys in `en.default.json`.
+>
+> **Step 4 — Brand setup.** Logo, favicon, colours, fonts, header/footer menus from the current Homingmbh branding — via `config/settings_data.json` / theme editor, not hardcoded CSS.
+>
+> **Step 5 — Port customisations** from `homingmbh staging` (mega menu, PDP thumbnail position) where Umino lacks an equivalent.
+>
+> **Step 6 — Test + publish decision.** Desktop/mobile preview of home, collection, product, cart, account. Piranav decides on publish.
+
+## Constraints
+
+- Push with `--theme 214393061713` and `--only <files>` — never `--live`, never `--allow-live`.
+- Commit to git before each push (Rule 2 equivalent for themes).
+- Do not edit Umino's purchase code; Homingmbh needs its own licence.
+
+## Expected output per step
+
+Files changed, theme check counts before/after, Shopify file sizes after push, commit hash.
