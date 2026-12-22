@@ -164,7 +164,7 @@
                           </div>
                         {%- else -%}
                           <div
-                            class="slide-bg-image absolute inset-0 video-slider" data-video="{{ video_local.sources[1].url }}" data-poster="{{ shop.domain }}/cdn/shop/{{ video_local.preview_image.src }}">
+                            class="slide-bg-image absolute inset-0 video-slider" data-video="{%- assign video_mp4 = video_local.sources | where: 'mime_type', 'video/mp4' | first -%}{{ video_mp4.url | default: video_local.sources[1].url }}" data-poster="{{ video_local.preview_image | image_url: width: 1920 }}">
                           </div>
                         {%- endif -%}
                       {%- else -%}
@@ -178,7 +178,7 @@
                   {% if image_link != blank %}
                     <a
                       href="{{ image_link }}"
-                      aria-label="Link detail"
+                      aria-label="{{ bk_st.title | strip_html | strip | default: image.alt | default: section.settings.title | escape }}"
                       class="sf-slider__link">
                     {% endif %}
                       <div
@@ -194,7 +194,7 @@
                                alt: image.alt }}
                             </div>
                           {%- else -%}
-                            <div class="slide-bg-image {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %} slide-image absolute inset-0" data-img-slide="{{ image | image_url }}"></div>
+                            <div class="slide-bg-image {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %} slide-image absolute inset-0" data-img-slide="{{ image | image_url }}" data-alt="{{ image.alt | escape }}"></div>
                           {%- endif -%}
                         {%- else -%}
                           <div
@@ -208,15 +208,15 @@
                           class="mobile  d-block d-md-none">
                           {%- if forloop.first -%}
                             <div
-                              class="slide-bg-image {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %} absolute inset-0" style="--point:{{ image.presentation.focal_point }}">
+                              class="slide-bg-image {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %} absolute inset-0" style="--point:{{ image_mobile.presentation.focal_point }}">
                               {{ image_mobile | image_url: width: 1100 | image_tag:
-                               alt: image.alt,
+                               alt: image_mobile.alt | default: image.alt,
                                height: image_mobile.height,
                                sizes: "100vw",
                                widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840' }}
                             </div>
                           {%- else -%}
-                          <div class="slide-bg-image {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %} slide-image-mobile absolute inset-0" data-img-slide-mobile="{{ image_mobile | image_url }}"></div>
+                          <div class="slide-bg-image {% if st.image_behavior != 'none' %} animate--{{ st.image_behavior }}{% endif %} slide-image-mobile absolute inset-0" data-img-slide-mobile="{{ image_mobile | image_url }}" data-alt="{{ image_mobile.alt | default: image.alt | escape }}"></div>
                           {%- endif -%}
                         </div>
                       {% endif %}
@@ -244,9 +244,9 @@
                           <div
                             class="slide__block-description">{{ bk_st.description }}</div>
                         {% endif %}
-                        {% if bk_st.button_text != blank %}
+                        {% if bk_st.button_text != blank and image_link != blank %}
                           <a
-                            href="{{ image_link | default: "#" }}"
+                            href="{{ image_link }}"
                             class="slide__block-link fs-12 uppercase heading-color btn-{{ bk_st.button_type }}  d-inline-flex">
                             {{ bk_st.button_text }}
                           </a>
