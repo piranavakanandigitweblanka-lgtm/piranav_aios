@@ -440,7 +440,8 @@
         "save_info": "Meinen Namen, meine E-Mail-Adresse und meine Website in diesem Browser für den nächsten Kommentar speichern.",
         "subscribe_success": "Vielen Dank für Ihre Anmeldung!",
         "subscribe_error": "Diese E-Mail-Adresse ist bereits registriert!",
-        "page_contact_successs": "Vielen Dank! Wir haben Ihre Anfrage erhalten und melden uns, sobald dieses Produkt verfügbar ist!"
+        "page_contact_successs": "Vielen Dank für Ihre Nachricht! Wir melden uns so schnell wie möglich bei Ihnen.",
+        "privacy_note_html": "Mit dem Absenden des Formulars verwenden wir Ihre Angaben zur Bearbeitung Ihrer Anfrage. Weitere Informationen finden Sie in unserer <a href=\"{{ link }}\">Datenschutzerklärung</a>."
       }
     },
     "404": {

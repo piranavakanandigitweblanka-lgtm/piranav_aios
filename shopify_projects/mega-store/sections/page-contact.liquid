@@ -50,7 +50,7 @@
             >
               {{ contact_info_heading }}
             </h3>
-            <p>{{ contact_info_sub_heading }}</p>
+            <div class="contact-sub-heading">{{ contact_info_sub_heading }}</div>
           </div>
           <div
             class="contact-info-content mt-30 row"
@@ -87,7 +87,7 @@
                 </div>
               </div>
             {%- endif -%}
-            {%- if contact_info_content_3 != blank or store_2 != blank -%}
+            {%- if contact_info_content_3 != blank or store_3 != blank -%}
               <div
                 class="flex-xs-1 col-12"
               >
@@ -116,7 +116,7 @@
             >
               {{ contact_form_heading }}
             </h3>
-            <p>{{ contact_form_sub_heading }}</p>
+            <div class="contact-sub-heading">{{ contact_form_sub_heading }}</div>
           </div>
           <div
             class="contact-form"
@@ -175,29 +175,9 @@
                   placeholder="{{ 'templates.contact.form.comment' | t }}"
                 ></textarea>
               </div>
-              <div
-                class="save-info mt-20 flex "
-              >
-                <div
-                  class="checkbox-group relative"
-                >
-                  <input
-                    type="checkbox"
-                    class="input m-0 opacity-0 absolute inset-0 pointer inset-0"
-                    name="contact[saveInfo]"
-                    id="save-info"
-                  >
-                  <span
-                    class="checkmark"
-                  ></span>
-                </div>
-                <label
-                  for="save-info"
-                  class="pointer"
-                >
-                  {{- 'templates.contact.form.save_info' | t -}}
-                </label>
-              </div>
+              <p class="contact-privacy-note mt-20 mb-0">
+                {{- 'templates.contact.form.privacy_note_html' | t: link: shop.privacy_policy.url -}}
+              </p>
               <div
                 class="form-actions mt-30"
               >
