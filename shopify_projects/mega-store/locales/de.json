@@ -335,7 +335,8 @@
       "xr_button": "In Ihrem Raum ansehen",
       "xr_button_label": "In Ihrem Raum ansehen, lädt den Artikel in einem Augmented-Reality-Fenster",
       "include_taxes": "Inkl. MwSt.",
-      "shipping_policy_html": "zzgl. <a href=\"{{ link }}\">Versandkosten</a>, die an der Kasse berechnet werden."
+      "shipping_policy_html": "zzgl. <a href=\"{{ link }}\">Versandkosten</a>, die an der Kasse berechnet werden.",
+      "shipping_excluded": "zzgl. Versandkosten"
     },
     "modal": {
       "label": "Mediengalerie"

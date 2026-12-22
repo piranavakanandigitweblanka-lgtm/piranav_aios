@@ -199,6 +199,7 @@
           <div class="bls__product-price biger-price py-20">
             {%- render 'price', product: product, use_variant: true, price_class: 'price--large' -%}
           </div>
+          {%- render 'tax-note' -%}
         {% endif %}
         {%- if show_qv_countdown_timer and product.metafields.bls.countdown_timer -%}
           <div

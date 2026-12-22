@@ -44,3 +44,7 @@
 ## Expected output per step
 
 Files changed, theme check counts before/after, Shopify file sizes after push, commit hash.
+
+## Cleanup job 4 — German price wording (PAngV) — added 2026-12-22
+
+> Check that every place a customer can add to cart shows the legally required price note for Germany: **"inkl. MwSt. zzgl. Versandkosten"** next to the price (product page, quick view), and that the cart shows a tax/shipping note. Read `shop.taxesIncluded` and `shopPolicies` via Admin GraphQL first. If a shipping policy exists, link "Versandkosten" to it (`products.product.shipping_policy_html`); otherwise show plain "zzgl. Versandkosten" (new key `products.product.shipping_excluded`). Implement as one reusable snippet (`snippets/tax-note.liquid`) rendered under the price in `main-product`, `main-product-layout-2` and `product-quickview` — outside `.bls__price` so variant-change JS does not overwrite it. Grundpreis (unit price): confirm the `price` snippet and variant JS already render/update `unit_price`; only required for goods sold by weight/volume/length/area (lamps per piece are exempt). Add keys to `de.json` and `en.default.json`, theme check, commit, push `--only` to 214393061713, verify checksums, screenshot a product page.

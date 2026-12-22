@@ -1,0 +1,13 @@
+{%- comment -%}
+  German price note (PAngV): "Inkl. MwSt. zzgl. Versandkosten".
+  Links "Versandkosten" to the shipping policy when one exists.
+  Rendered outside .bls__price so variant-change JS does not overwrite it.
+{%- endcomment -%}
+<p class="bls__tax-note mt-5 mb-0" style="font-size: 1.3rem; opacity: .8;">
+  {%- if cart.taxes_included -%}{{ 'products.product.include_taxes' | t }} {% endif -%}
+  {%- if shop.shipping_policy.body != blank -%}
+    {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+  {%- else -%}
+    {{ 'products.product.shipping_excluded' | t }}
+  {%- endif -%}
+</p>

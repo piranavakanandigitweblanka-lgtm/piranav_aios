@@ -331,6 +331,7 @@
                     <div id="price-{{ section.id }}" class="bls__product-price biger-price py-20">
                       {%- render 'price', product: product, use_variant: true, price_class: 'price--large' -%}
                     </div>
+                    {%- render 'tax-note' -%}
                   {% endif %}
                   {%- when 'product_swatch' -%}
                   {%- if products_group == blank -%}
