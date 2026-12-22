@@ -345,345 +345,58 @@
       "horizontal-menu": {
         "type": "horizontal-menu",
         "blocks": {
-          "c5b2b061-67e7-4cbb-8714-2c1ee8348b5b": {
-            "type": "menu_item",
-            "settings": {
-              "title": "Home",
-              "url": "",
-              "open_link": false,
-              "label": "",
-              "icon_font": "",
-              "icon_width_image": 20,
-              "width": "full-width",
-              "custom_width": 1200
-            }
-          },
-          "41733e63-fc80-4970-a674-d202ddbc4765": {
-            "type": "banner",
-            "settings": {
-              "title": "Main Demo",
-              "description": "",
-              "heading_text_align": "desktop-text-center",
-              "column_reverse": true,
-              "box_shadow": true,
-              "button_title": "",
-              "banner_link": "https://umino-demo.myshopify.com/?preview_theme_id=146577129769",
-              "open_link": false,
-              "overlap_top": false,
-              "space_banner": 0,
-              "col": "2-5"
-            }
-          },
-          "90a68955-ccf5-4e4d-bfea-7040522753bc": {
-            "type": "banner",
-            "settings": {
-              "title": "Simple Modern",
-              "description": "",
-              "heading_text_align": "desktop-text-center",
-              "column_reverse": true,
-              "box_shadow": true,
-              "button_title": "",
-              "banner_link": "https://umino-demo.myshopify.com/?preview_theme_id=146577359145",
-              "open_link": false,
-              "overlap_top": false,
-              "space_banner": 0,
-              "col": "2-5"
-            }
-          },
-          "e8147940-5938-4894-8410-6b659eb5cbbd": {
-            "type": "banner",
-            "settings": {
-              "title": "Home Decor",
-              "description": "",
-              "heading_text_align": "desktop-text-center",
-              "column_reverse": true,
-              "box_shadow": true,
-              "button_title": "",
-              "banner_link": "https://umino-demo.myshopify.com//?preview_theme_id=148235026729",
-              "open_link": false,
-              "overlap_top": false,
-              "space_banner": 0,
-              "col": "2-5"
-            }
-          },
-          "39ba3168-8a17-48fd-97d8-cb79a9354d10": {
-            "type": "banner",
-            "settings": {
-              "title": "Skin Care",
-              "description": "",
-              "heading_text_align": "desktop-text-center",
-              "column_reverse": true,
-              "box_shadow": true,
-              "button_title": "",
-              "banner_link": "https://umino-demo.myshopify.com//?preview_theme_id=146577522985",
-              "open_link": false,
-              "overlap_top": false,
-              "space_banner": 0,
-              "col": "2-5"
-            }
-          },
-          "e77dd42b-6ad4-423a-8475-862ce50d3540": {
-            "type": "banner",
-            "settings": {
-              "title": "Mega Store",
-              "description": "",
-              "heading_text_align": "desktop-text-center",
-              "column_reverse": true,
-              "box_shadow": true,
-              "button_title": "",
-              "banner_link": "/?preview_theme_id=151227695401",
-              "open_link": false,
-              "overlap_top": false,
-              "space_banner": 0,
-              "col": "2-5"
-            }
-          },
-          "0eaac255-c2d7-4702-b511-0b2ed51c0c7e": {
-            "type": "banner",
-            "settings": {
-              "title": "TikTok Fashion",
-              "description": "",
-              "heading_text_align": "desktop-text-center",
-              "column_reverse": true,
-              "box_shadow": true,
-              "button_title": "",
-              "banner_link": "https://umino-demo.myshopify.com//?preview_theme_id=146577326377",
-              "open_link": false,
-              "overlap_top": false,
-              "space_banner": 0,
-              "col": "2-5"
-            }
-          },
-          "7436b97f-229d-432a-842d-21199f441ceb": {
-            "type": "banner",
-            "settings": {
-              "title": "Gym Fitness",
-              "description": "",
-              "heading_text_align": "desktop-text-center",
-              "column_reverse": true,
-              "box_shadow": true,
-              "button_title": "",
-              "banner_link": "/?preview_theme_id=154227638569",
-              "open_link": false,
-              "overlap_top": false,
-              "space_banner": 0,
-              "col": "2-5"
-            }
-          },
-          "ae9fc6f7-2a4f-4d34-ba50-36ffa19df1fe": {
-            "type": "banner",
-            "settings": {
-              "title": "Smart Digital",
-              "description": "",
-              "heading_text_align": "desktop-text-center",
-              "column_reverse": true,
-              "box_shadow": true,
-              "button_title": "",
-              "banner_link": "https://umino-demo.myshopify.com//?preview_theme_id=147055903017",
-              "open_link": false,
-              "overlap_top": false,
-              "space_banner": 0,
-              "col": "2-5"
-            }
-          },
-          "04af9775-f086-45e0-9f3b-f03944c80afe": {
-            "type": "banner",
-            "settings": {
-              "title": "Swimwear",
-              "description": "",
-              "heading_text_align": "desktop-text-center",
-              "column_reverse": true,
-              "box_shadow": true,
-              "button_title": "",
-              "banner_link": "https://umino-demo-v2.myshopify.com/?preview_theme_id=159199330601",
-              "open_link": false,
-              "overlap_top": false,
-              "space_banner": 0,
-              "col": "2-5"
-            }
-          },
-          "d29f7500-e293-4699-8fe0-7d9534594984": {
-            "type": "banner",
-            "settings": {
-              "title": "Organic Foods",
-              "description": "",
-              "heading_text_align": "desktop-text-center",
-              "column_reverse": true,
-              "box_shadow": true,
-              "button_title": "",
-              "banner_link": "https://umino-demo-v2.myshopify.com/?preview_theme_id=159413633321",
-              "open_link": false,
-              "overlap_top": false,
-              "space_banner": 0,
-              "col": "2-5"
-            }
-          },
-          "81fceee0-ca53-44a4-89ac-51ed3f3907eb": {
-            "type": "menu_item",
-            "settings": {
-              "title": "Shop",
-              "url": "shopify://collections/top-deals-digitals",
-              "open_link": false,
-              "label": "",
-              "icon_font": "",
-              "icon_width_image": 20,
-              "width": "custom",
-              "custom_width": 1200
-            }
-          },
-          "ffec3a6d-dc40-4cb3-8117-a17be820fde9": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "3"
-            }
-          },
-          "4e569da7-b3ef-4dec-81d3-703cb45b6fec": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "3"
-            }
-          },
-          "0bd9c491-364c-43fe-b0f1-08aff9ab6378": {
-            "type": "collection",
-            "settings": {
-              "collection": "oled-smart-tvs",
-              "show_count": false,
-              "open_link": false,
-              "col": "3"
-            }
-          },
-          "0e3c97d7-319c-47f8-b5fa-cf20d55ff0c3": {
-            "type": "collection",
-            "settings": {
-              "collection": "macbook-pcs",
-              "show_count": false,
-              "open_link": false,
-              "col": "3"
-            }
-          },
-          "c4f1d4e1-02cb-41d5-af80-61dcd17a82e9": {
-            "type": "menu_item",
-            "settings": {
-              "title": "Product",
-              "url": "",
-              "open_link": false,
-              "label": "",
-              "icon_font": "",
-              "icon_width_image": 20,
-              "width": "full-width",
-              "custom_width": 1200
-            }
-          },
-          "20ad44f0-ea33-4491-8fd2-8c87af447bf2": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "2"
-            }
-          },
-          "882a36ca-717e-41e8-878f-4028268a7197": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "2"
-            }
-          },
-          "10d68d71-2b8e-43b2-b14f-49c7da236e2d": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "2"
-            }
-          },
-          "76c5199e-dddb-4f58-b371-802da213fda6": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "2"
-            }
-          },
-          "0bb86940-20a7-4258-aac1-6e281e129080": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "2"
-            }
-          },
-          "b29783ca-d8d6-454a-a939-88a2f19bc5ef": {
-            "type": "link",
-            "settings": {
-              "title": "",
-              "url": "",
-              "open_link": false,
-              "menu": "",
-              "col": "2"
-            }
-          },
-          "d165434f-e35f-4638-b915-3c7216d66674": {
+          "hm-leuchten": {
             "type": "dropdown",
             "settings": {
-              "title": "Blog",
-              "url": "shopify://blogs/news",
-              "menu": "",
+              "title": "Leuchten",
+              "url": "shopify://collections/leuchten",
+              "open_link": false,
+              "label": "",
+              "icon_font": "",
+              "icon_width_image": 50,
+              "menu": "menu-leuchten"
+            }
+          },
+          "hm-lampenschirme": {
+            "type": "single_link",
+            "settings": {
+              "title": "Lampenschirme",
+              "url": "shopify://collections/lampenschirme",
               "open_link": false,
               "label": "",
               "icon_font": "",
               "icon_width_image": 50
             }
           },
-          "d7c29f4e-5b2d-4d1c-8190-e2ab7ea4596a": {
+          "hm-lampenzubehoer": {
             "type": "dropdown",
             "settings": {
-              "title": "Page",
-              "url": "",
-              "menu": "",
+              "title": "Lampenzubehör",
+              "url": "shopify://collections/lampenzubehoer",
+              "open_link": false,
+              "label": "",
+              "icon_font": "",
+              "icon_width_image": 50,
+              "menu": "menu-lampenzubehoer"
+            }
+          },
+          "hm-leuchtmittel": {
+            "type": "single_link",
+            "settings": {
+              "title": "Leuchtmittel",
+              "url": "shopify://collections/leuchtmittel",
               "open_link": false,
               "label": "",
               "icon_font": "",
               "icon_width_image": 50
             }
           },
-          "1847da8e-da3e-4aff-985f-ae488e809691": {
+          "hm-steampunk": {
             "type": "single_link",
             "settings": {
-              "title": "Sale",
-              "url": "https://umino-demo.myshopify.com/pages/sales?preview_theme_id=146577129769",
-              "open_link": true,
-              "label": "",
-              "icon_font": "",
-              "icon_width_image": 50
-            }
-          },
-          "bda5323b-a98d-4313-b44f-b6ea3226a5b7": {
-            "type": "single_link",
-            "disabled": true,
-            "settings": {
-              "title": "Buy Umino!",
-              "url": "https://themeforest.net/item/umino-multipurpose-shopify-themes-os-20/42969030",
-              "open_link": true,
+              "title": "Steampunk",
+              "url": "shopify://collections/rohr-und-steampunk-leuchten",
+              "open_link": false,
               "label": "",
               "icon_font": "",
               "icon_width_image": 50
@@ -691,33 +404,11 @@
           }
         },
         "block_order": [
-          "c5b2b061-67e7-4cbb-8714-2c1ee8348b5b",
-          "41733e63-fc80-4970-a674-d202ddbc4765",
-          "90a68955-ccf5-4e4d-bfea-7040522753bc",
-          "e8147940-5938-4894-8410-6b659eb5cbbd",
-          "39ba3168-8a17-48fd-97d8-cb79a9354d10",
-          "e77dd42b-6ad4-423a-8475-862ce50d3540",
-          "0eaac255-c2d7-4702-b511-0b2ed51c0c7e",
-          "7436b97f-229d-432a-842d-21199f441ceb",
-          "ae9fc6f7-2a4f-4d34-ba50-36ffa19df1fe",
-          "04af9775-f086-45e0-9f3b-f03944c80afe",
-          "d29f7500-e293-4699-8fe0-7d9534594984",
-          "81fceee0-ca53-44a4-89ac-51ed3f3907eb",
-          "ffec3a6d-dc40-4cb3-8117-a17be820fde9",
-          "4e569da7-b3ef-4dec-81d3-703cb45b6fec",
-          "0bd9c491-364c-43fe-b0f1-08aff9ab6378",
-          "0e3c97d7-319c-47f8-b5fa-cf20d55ff0c3",
-          "c4f1d4e1-02cb-41d5-af80-61dcd17a82e9",
-          "20ad44f0-ea33-4491-8fd2-8c87af447bf2",
-          "882a36ca-717e-41e8-878f-4028268a7197",
-          "10d68d71-2b8e-43b2-b14f-49c7da236e2d",
-          "76c5199e-dddb-4f58-b371-802da213fda6",
-          "0bb86940-20a7-4258-aac1-6e281e129080",
-          "b29783ca-d8d6-454a-a939-88a2f19bc5ef",
-          "d165434f-e35f-4638-b915-3c7216d66674",
-          "d7c29f4e-5b2d-4d1c-8190-e2ab7ea4596a",
-          "1847da8e-da3e-4aff-985f-ae488e809691",
-          "bda5323b-a98d-4313-b44f-b6ea3226a5b7"
+          "hm-leuchten",
+          "hm-lampenschirme",
+          "hm-lampenzubehoer",
+          "hm-leuchtmittel",
+          "hm-steampunk"
         ],
         "settings": {
           "m_animation": "up_to_down",
