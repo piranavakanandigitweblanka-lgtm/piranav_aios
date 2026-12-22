@@ -140,8 +140,8 @@
     "enable_quickview_terms_conditions": true,
     "content_terms_conditions": "<p> I agree with <a href=\"/pages/term-condition\" title=\"Term & Condition\">Terms & Conditions </a></p>",
     "page_terms_conditions": "term-condition",
-    "message_cookie": "<p>We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking <strong>\"Allow cookies\"</strong>, you consent to our use of cookies. <a href=\"/pages/privacy-policy\" target=\"_blank\" title=\"Privacy Policy\"><strong>More infor</strong></a></p>",
-    "cookie_button_text": "Allow cookies",
+    "message_cookie": "<p>Wir verwenden Cookies, damit unser Shop zuverlässig funktioniert und wir ihn verbessern können. Weitere Informationen finden Sie in unserer <a href=\"/policies/privacy-policy\" target=\"_blank\" title=\"Datenschutzerklärung\"><strong>Datenschutzerklärung</strong></a>.</p>",
+    "cookie_button_text": "Verstanden",
     "help_chat": "<script type=\"text/javascript\">window.$crisp=[];window.CRISP_WEBSITE_ID=\"95dcdbc0-bd5b-43ca-8498-d3ee76f4a1e1\";(function(){d=document;s=d.createElement(\"script\");s.src=\"https://client.crisp.chat/l.js\";s.async=1;d.getElementsByTagName(\"head\")[0].appendChild(s);})();</script>",
     "checkout_logo_image": "shopify://shop_images/Logo_mega.png",
     "checkout_logo_size": "small",
@@ -167,8 +167,8 @@
     "sub_menu_hover_color": "#00a2c2",
     "cart_discount_codes": true,
     "header_full_width": true,
-    "cookie_url": "shopify://pages/term-condition",
-    "cookie_link_text": "Read more",
+    "cookie_url": "",
+    "cookie_link_text": "",
     "bf_label": "Continue Shopping",
     "bf_link": "shopify://products/knotted-short-skirt",
     "colors_solid_button_labels": "#ffffff",
@@ -286,21 +286,21 @@
           "1aca9fb4-2ee0-41ad-a858-109c08189dbc": {
             "type": "announcement",
             "settings": {
-              "text": "<p>Sale 50% Off — Auto Applied at Checkout — Limited Time Only</p>",
+              "text": "<p>🔁 Einfache Rückgabe innerhalb von 30 Tagen<br/></p>",
               "countdown_deadline": ""
             }
           },
           "bf75ca75-9383-439b-acee-04d8e805c962": {
             "type": "announcement",
             "settings": {
-              "text": "<p>Don't Miss Out on Our Massive Sale: Enjoy 50% Off - Auto Applied at Checkout!</p>",
+              "text": "<p>📞 Fragen? Schreiben Sie uns im Chat!</p>",
               "countdown_deadline": ""
             }
           },
           "84e16010-6b7d-4c38-89f5-c5a7a1c999d9": {
             "type": "announcement",
             "settings": {
-              "text": "<p>Limited Time Offer: Get 50% Off Your Purchase - Hurry, Sale Ends Soon!\"</p>",
+              "text": "<p>🚚 Kostenloser Versand in DE ab 30 €&nbsp;</p>",
               "countdown_deadline": ""
             }
           }
@@ -314,14 +314,14 @@
           "container": "full-width",
           "show_announcement": true,
           "homepage_only": false,
-          "show_close": true,
+          "show_close": false,
           "show_mobile": false,
-          "text_action": "slider",
+          "text_action": "marquee",
           "bar_font_size": 12,
           "bar_font_weight": 500,
           "bar_uppercase": false,
-          "s_text_time": 10,
-          "s_text_spacing": 50,
+          "s_text_time": 20,
+          "s_text_spacing": 33,
           "color_scheme": "scheme-4e2829e1-a162-4726-850f-b9f27dd45db4"
         }
       },

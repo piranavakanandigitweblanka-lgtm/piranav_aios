@@ -62,3 +62,19 @@ Files changed, theme check counts before/after, Shopify file sizes after push, c
 ## Homepage: fill sections with Homingmbh collections — added 2026-12-22
 
 > On theme 214393061713 edit only `templates/index.json` (pull fresh from Shopify first — the editor may have saved). Keep the slideshow. Product carousels: "Beliebte Lampenschirme" (lampenschirme), "Wandleuchten" (wandleuchten, banner link to it), "Lampenzubehör" (lampenzubehoer, replaces demo "Top Rated Products"); "View All" → "Alle ansehen". Collection packery → "Unsere Kategorien" with 5 tiles leuchten, lampenschirme, lampenzubehoer, leuchtmittel, rohr-und-steampunk-leuchten (image falls back to `collection.featured_image` = first product image). Set `"disabled": true` (not delete) on demo sections: B&O/Cellphone banner, "Our Collections" (collection-list-menus), "Deals & Promotions". Icon row: real facts only — Versand in 1 Werktag (from Trossingen), Sichere Zahlung, 14 Tage Widerrufsrecht, Kontakt (form link). Only collections with products. Validate JSON, commit, push `--only templates/index.json`, verify checksum, screenshot.
+
+---
+
+## Cookie banner: German text + working privacy link (2026-12-22)
+
+**Prompt (professional form):**
+On the Homingmbh store's unpublished Umino 2.4.0 theme (ID 214393061713), translate the theme's EU cookie bar to German and fix its broken link.
+
+**Constraints:**
+- Pull a fresh `config/settings_data.json` first; the team edits in the theme editor.
+- Edit only the `message_cookie` and `cookie_button_text` settings. Make the edit as a text replacement so the file is not re-serialised.
+- The link must point to `/policies/privacy-policy`, Shopify's built-in privacy policy URL. Do not use `/pages/...`.
+- The Umino bar only dismisses itself: it sets the `cookie_bar` cookie and does not call Shopify's Customer Privacy API. The wording must therefore not claim that clicking records consent. Use a neutral notice and a "Verstanden" button, and do not add a refuse button that does nothing.
+- Commit, then `shopify theme push --only config/settings_data.json`, then verify the checksum.
+
+**Follow-up for the merchant:** real GDPR/TTDSG consent needs Shopify's own cookie banner (Settings → Customer privacy) or a consent app. Once that is on, switch the theme bar off (Theme settings → EU Cookie Bar GDPR) so only one banner shows.
