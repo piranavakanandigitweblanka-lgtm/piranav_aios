@@ -814,7 +814,7 @@
           "a6587b7e-fd90-47dd-853f-67dc3ca39d4e": {
             "type": "menu",
             "settings": {
-              "menu": "footer",
+              "menu": "footer-informationen",
               "title": "Informationen",
               "width": "16%"
             }
