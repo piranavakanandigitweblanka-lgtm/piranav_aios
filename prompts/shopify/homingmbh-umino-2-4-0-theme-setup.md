@@ -5,6 +5,9 @@
 **Requirement ID:** HOMING-UMINO240-2026-12-22
 **Status:** ACTIVE — Step 1 in progress
 
+> **2026-12-22 UPDATE — version decision:** Piranav chose **Umino 2.8.0** (theme `umino-2-8-0`, ID **214392635729**, local `shopify_projects/umino-2-8-0/`, sourced from LEDSone US export `copy-of-umino-2-8-0` 24NOV2026). 2.8.0 already ships `de.json`. Apply every step below to 2.8.0 with that theme ID and folder. 2.4.0 work (commits 8400e31, e19f589) is kept as reference only.
+> **Licence prerequisite:** Umino locks the theme editor without an active purchase code bound to the store domain (Blueskytechco check-license API). One ThemeForest Regular Licence = one store. Homingmbh needs its own code before Step 4.
+
 ---
 
 ## Context
