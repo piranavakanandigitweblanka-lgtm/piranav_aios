@@ -679,6 +679,7 @@
           },
           "bda5323b-a98d-4313-b44f-b6ea3226a5b7": {
             "type": "single_link",
+            "disabled": true,
             "settings": {
               "title": "Buy Umino!",
               "url": "https://themeforest.net/item/umino-multipurpose-shopify-themes-os-20/42969030",
@@ -811,7 +812,7 @@
             "type": "menu_item",
             "settings": {
               "title": "Computer & Laptop",
-              "url": "shopify://collections/computer-laptop",
+              "url": "",
               "open_link": false,
               "label": "",
               "icon_width_image": 20,
@@ -1193,7 +1194,7 @@
             "settings": {
               "sub_title": "",
               "title": "Sign Up to Newsletter",
-              "description": "<p>Enter your email address to get $10 off your first order and free <br/>shipping. Updates information on Sales and Offers.</p>",
+              "description": "<p>Enter your email address to get Updates information on Sales and Offers.</p>",
               "email_placeholder": "Enter your email...",
               "email_btn_label": "Subscribe",
               "design_newletter": "default",
