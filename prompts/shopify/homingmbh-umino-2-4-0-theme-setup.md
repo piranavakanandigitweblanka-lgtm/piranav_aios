@@ -97,3 +97,24 @@ On theme 214393061713, fix the "I agree with Terms & Conditions" checkbox shown 
 **Constraints:**
 - Pull a fresh `settings_data.json` first and edit it as text.
 - Run theme check, commit, push only the two files, then verify.
+
+## Go-live cleanup: product page + footer demo text (items 5–14) — added 2026-12-22
+
+> On theme 214393061713 (never the live theme 207642034513), remove the remaining demo/English and legally risky content. Pull `templates/product.json`, `templates/product.layout-2.json` and `config/settings_data.json` fresh from Shopify first (the team edits in the theme editor).
+>
+> **Product templates:**
+> - `review_sold.show_sold_product` → false. This is the random "X sold in Y hours" counter, which is fake urgency (UWG).
+> - Sidebar `shipping` block in German, real facts only: Versand in 1 Werktag from Trossingen; Sichere Zahlung (PayPal, Karte, Klarna); Kundenservice via chat/e-mail. Do not make a 15-day or 24-hour promise.
+> - Tabs: "Description" → "Beschreibung". "Shipping & Returns" → "Versand & Widerruf", using the real rates from Shopify delivery profiles: DE 4,99 €, free from 30 €, Express 26 €; EU 20,99 €; International 100,99 €; 14-day Widerruf linking to `/policies/refund-policy`. Disable the duplicate "Return Policies" tab. Translate the sidebar category title.
+> - Recently viewed → German.
+> - layout-2: copy the German `delivery_return` text, and disable the demo carousels (`top-selling-digital`, `top-deals-digitals`).
+> - Leave the Judge.me `review_data` setting alone: the live theme uses the same value, so verify on the storefront instead.
+>
+> **Footer (`settings_data` → `footer-2`):**
+> - German headings: Kontakt / Informationen / Rechtliches / Newsletter, with German newsletter text.
+> - `store_address` becomes one line with separators. It is a single-line `text` setting, so line breaks are lost.
+> - Copyright "© 2026 Homin GmbH. Alle Rechte vorbehalten." with no myshopify link.
+> - Clear the demo social links (Shopify/Blueskytechco).
+> - New additive menu `footer-rechtliches` (Datenschutzerklärung, AGB) shown in the previously disabled column. Never edit `main-menu`, `footer` or `hauptnavigation`.
+>
+> Edit the JSON in a structured way, keeping the `/* */` header. Run theme check, commit, push `--only` the 3 files, then verify by pulling back.
