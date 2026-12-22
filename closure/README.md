@@ -5950,3 +5950,63 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 **Piranav report (2026-12-09):** "done today" — upload/completion user-reported. Claude did not independently browser-verify.
 **Next step:** Turn OFF Theme Settings → Product → Christmas delivery message after the Christmas delivery cut-off. Confirm meaning/footnote for "***". Separate backlog: card "In Stock" vs "Pre-order" mismatch for 0-qty oversell variants.
 **Status:** PASS (user-reported)
+
+---
+
+## Session: 2026-12-22 — Homingmbh Umino 2.4.0 theme setup (unpublished theme 214393061713)
+
+**Requirement ID:** HOMING-UMINO240-2026-12-22
+**Task:** Set up the Umino 2.4.0 theme for Homingmbh.
+
+**Done this session:**
+- German price note (PAngV)
+- Top menu and "Alle Kategorien" side menu
+- Contact page
+- Homepage from Homingmbh collections
+- Cookie bar and T&C tick box
+- Go-live cleanup: fake counter, product sidebar/tabs, footer
+- Logo kept
+- Collection grid with up to 6 per row and modern card hover
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | `prompts/shopify/homingmbh-umino-2-4-0-theme-setup.md`. Sections were appended before each task. | DONE |
+| 2 | Evidence | `evidence/piranav/homingmbh-umino-2-4-0-theme-setup-2026-12-22.md` | DONE |
+| 3 | Capability | N/A. Theme customisation for one store; the reusable steps are in the prompt file. | N/A |
+| 4 | Closure | This entry | DONE |
+| 5 | PROMPT_REGISTER | Row `homingmbh-umino-2-4-0-theme-setup` updated | DONE |
+| 6 | Validation | `validation/piranav/homingmbh-umino-2-4-0-theme-setup-2026-12-22.md`: 12 PASS, 4 PENDING (user), 1 FAIL (merchant-dependent) | DONE |
+| 7 | Source-map | Rows added for `shopify_projects/mega-store/` (2.4.0) and `shopify_projects/umino-2-8-0/` | DONE |
+| 8 | Docs | N/A. No new topic area. | N/A |
+| 9 | Handover | N/A. Piranav continues; the open items are listed below. | N/A |
+| 10 | Reports | N/A | N/A |
+| 11 | Duplicate-risk | DR-011 logged: two Umino theme copies (2.4.0 + 2.8.0), plus team editor saves vs the local copy | DONE |
+
+**Code:** `shopify_projects/mega-store/` (git-tracked). Pushed to Shopify theme 214393061713 only, with `--only` and a pull-back verify each time.
+**GitHub commits (local, not pushed):** 8400e31 … ace5c2d. The last 15 are listed in the evidence file.
+**Queryable:** NO
+
+**Blockers / open (merchant):**
+- Impressum, Widerrufsbelehrung and Versandrichtlinie policies are missing. `/policies/refund-policy` currently 404s.
+- Shopify cookie banner (Customer privacy) is not confirmed on.
+- No own Umino licence for Homingmbh.
+- 23 Leuchtmittel products are DRAFT.
+- Empty sub-collections.
+- No collection images.
+- Two different logo designs (header vs favicon). The favicon is unreadable at small size.
+- Vendor name is inconsistent (HOMINGMBH / HOMIN).
+
+**Pending user checks:**
+- Card hover effect.
+- Product page main area renders.
+- Mobile sort list.
+- Judge.me sample data.
+
+**Next step:**
+1. Merchant adds the legal policies → Claude adds them to `footer-rechtliches`.
+2. Header logo size decision.
+3. "30 Tage Rückgabe" vs the 14-day Widerruf: the merchant decided to leave it for now.
+4. Full test order.
+5. The publish decision is Piranav only.
+
+**Status:** OPEN. The theme work for this session is PASS; go-live is blocked on the merchant items above.
