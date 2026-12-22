@@ -1,5 +1,6 @@
 {{ 'product.css' | asset_url | stylesheet_tag }}
 {{ 'collection.css' | asset_url | stylesheet_tag }}
+{{ 'homin-collection-grid.css' | asset_url | stylesheet_tag }}
 {% # theme-check-disable ContentForHeaderModification %}
 {%- capture contentForQuerystring -%}
   {{ content_for_header }}{%- endcapture -%}
@@ -49,7 +50,7 @@
   endif
   if pageQuerystring contains 'column='
     assign column = pageQuerystring | split: 'column=' | last | split: '&' | first
-    if column == '1' or column == '2' or column == '3' or column == '4'
+    if column == '1' or column == '2' or column == '3' or column == '4' or column == '5' or column == '6'
       assign products_column = column
     endif
   endif
@@ -164,8 +165,9 @@
                 <div
                   id="bls__product-grid"
                   data-id="{{ section.id }}"
-                  class="{% if view == 'list' %}list product-list{% else %}grid product-grid {{ product_style }}{% endif %} container-products-switch bls__grid row row-cols-2 row-cols-lg-{{ products_column }}"
+                  class="{% if view == 'list' %}list product-list{% else %}grid product-grid {{ product_style }}{% endif %} container-products-switch bls__grid row row-cols-2 row-cols-lg-{{ products_column }}{% if st.card_hover_fx %} homin-card-fx{% endif %}"
                   data-view-mode="{{ products_column }}"
+                  style="--homin-grid-gap: {{ st.grid_gap | default: 24 }}px;"
                 >
                   {%- for product in collection.products -%}
                     <div
@@ -245,9 +247,26 @@
       "id": "products_column",
       "label": "Items per row",
       "min": 2,
-      "max": 4,
+      "max": 6,
       "step": 1,
-      "default": 4
+      "default": 4,
+      "info": "5–6 per row show on wide screens; smaller screens step down automatically (2 on mobile)."
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid spacing",
+      "min": 8,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "card_hover_fx",
+      "label": "Modern card hover effect",
+      "default": true
     },
     {
       "type": "range",

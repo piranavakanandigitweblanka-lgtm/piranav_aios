@@ -1,0 +1,162 @@
+/* =====================================================================
+   Homin GmbH — collection grid (main-collection-product)
+   - up to 6 products per row with responsive step-down
+   - one spacing value for column + row gap (section setting "Grid spacing")
+   - modern card hover (section setting "Modern card hover effect")
+   Scoped to #bls__product-grid so carousels elsewhere are untouched.
+   ===================================================================== */
+
+/* ---------- Spacing ---------- */
+#bls__product-grid.grid {
+  --homin-gap: calc(var(--homin-grid-gap, 24px) * 0.5);
+  --bs-gutter-x: var(--homin-gap);
+  --bls-gutter-x: var(--homin-gap);
+  row-gap: 0;
+}
+
+#bls__product-grid.grid > .bls__grid__item {
+  margin-top: 0;
+  margin-bottom: var(--homin-gap);
+}
+
+@media (min-width: 768px) {
+  #bls__product-grid.grid {
+    --homin-gap: var(--homin-grid-gap, 24px);
+  }
+}
+
+/* ---------- Columns: 5 and 6 per row, stepping down on smaller screens ---------- */
+@media (min-width: 768px) {
+  #bls__product-grid.grid[data-view-mode='5'] > *,
+  #bls__product-grid.grid[data-view-mode='6'] > * {
+    flex: 0 0 auto;
+    width: 33.333333%;
+  }
+}
+
+@media (min-width: 1024px) {
+  #bls__product-grid.grid[data-view-mode='5'] > *,
+  #bls__product-grid.grid[data-view-mode='6'] > * {
+    width: 25%;
+  }
+}
+
+@media (min-width: 1280px) {
+  #bls__product-grid.grid[data-view-mode='5'] > *,
+  #bls__product-grid.grid[data-view-mode='6'] > * {
+    width: 20%;
+  }
+}
+
+@media (min-width: 1536px) {
+  #bls__product-grid.grid[data-view-mode='6'] > * {
+    width: 16.666667%;
+  }
+}
+
+/* Hide the 5/6 buttons on screens where they would show no difference */
+@media (max-width: 1279px) {
+  .grid-mode-show-type-products .grid-mode-5 {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1535px) {
+  .grid-mode-show-type-products .grid-mode-6 {
+    display: none !important;
+  }
+}
+
+/* Denser cards need tighter text */
+@media (min-width: 1280px) {
+  #bls__product-grid.grid[data-view-mode='5'] .bls__product-name,
+  #bls__product-grid.grid[data-view-mode='6'] .bls__product-name {
+    font-size: 1.4rem;
+    line-height: 1.4;
+  }
+}
+
+/* ---------- Modern card ---------- */
+#bls__product-grid.homin-card-fx .bls__product-item {
+  --homin-card-radius: 14px;
+  --homin-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  height: 100%;
+  padding: 10px 10px 14px;
+  border-radius: var(--homin-card-radius);
+  background: var(--homin-card-bg, #fff);
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+  transition:
+    transform 0.35s var(--homin-ease),
+    box-shadow 0.35s var(--homin-ease),
+    border-color 0.35s var(--homin-ease);
+}
+
+#bls__product-grid.homin-card-fx .bls__product-img {
+  border-radius: calc(var(--homin-card-radius) - 4px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#bls__product-grid.homin-card-fx .bls__product-main-img img,
+#bls__product-grid.homin-card-fx .bls__product-hover-img img {
+  transition: transform 0.6s var(--homin-ease), opacity 0.4s ease;
+  will-change: transform;
+}
+
+#bls__product-grid.homin-card-fx .bls__product-details {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#bls__product-grid.homin-card-fx .bls__product-name a {
+  transition: color 0.2s ease;
+}
+
+/* Hover only on real pointer devices; keyboard focus gets the same */
+@media (hover: hover) and (pointer: fine) {
+  #bls__product-grid.homin-card-fx .bls__product-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(17, 24, 39, 0.1);
+    box-shadow:
+      0 2px 4px rgba(17, 24, 39, 0.04),
+      0 16px 32px -12px rgba(17, 24, 39, 0.18);
+  }
+
+  #bls__product-grid.homin-card-fx .bls__product-item:hover .bls__product-main-img img,
+  #bls__product-grid.homin-card-fx .bls__product-item:hover .bls__product-hover-img img {
+    transform: scale(1.04);
+  }
+}
+
+#bls__product-grid.homin-card-fx .bls__product-item:focus-within {
+  transform: translateY(-4px);
+  box-shadow:
+    0 2px 4px rgba(17, 24, 39, 0.04),
+    0 16px 32px -12px rgba(17, 24, 39, 0.18);
+}
+
+#bls__product-grid.homin-card-fx .bls__product-item a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bls__product-grid.homin-card-fx .bls__product-item,
+  #bls__product-grid.homin-card-fx .bls__product-main-img img,
+  #bls__product-grid.homin-card-fx .bls__product-hover-img img {
+    transition: none;
+  }
+
+  #bls__product-grid.homin-card-fx .bls__product-item:hover,
+  #bls__product-grid.homin-card-fx .bls__product-item:focus-within,
+  #bls__product-grid.homin-card-fx .bls__product-item:hover .bls__product-main-img img {
+    transform: none;
+  }
+}
+
+/* List view keeps the theme's own look */
+#bls__product-grid.list .bls__product-item {
+  transform: none;
+}
