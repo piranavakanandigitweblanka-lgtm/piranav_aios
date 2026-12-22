@@ -6010,3 +6010,26 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 5. The publish decision is Piranav only.
 
 **Status:** OPEN. The theme work for this session is PASS; go-live is blocked on the merchant items above.
+
+---
+
+## Session: 2026-12-22 — Piranav-work log: Homingmbh Umino 2.4.0
+
+**Requirement ID:** PWORK-LOG-2026-12-22-001
+**Task:** Log today's Homingmbh session in `Piranav-work`, following `prompts/documentation/piranav-work-daily-log-update.md`.
+
+**Output:**
+- `Piranav-work/website/Homingmbh/2026-12-22.md`
+- 17 copied theme files in `Piranav-work/website/Homingmbh/2026-12-22/`. They were checked for secrets: none found, and `purchase_code` is empty.
+
+| Asset | Status |
+|---|---|
+| Prompt | Existing `piranav-work-daily-log-update` reused (no new prompt) |
+| Evidence / Validation | The Piranav-work log points to `evidence/piranav/homingmbh-umino-2-4-0-theme-setup-2026-12-22.md` and the matching validation file (no duplicate written) |
+| Capability, Source-map, Docs, Handover, Reports, Duplicate-risk | N/A — existing repo and existing pattern |
+
+**Piranav-work commit:** 91152c74. It is local only; pushing needs a "push" from Piranav and the **ledsone-tech** account.
+
+**Observation (not changed):** the `origin/piranv-work` branch of `ledsone-tech/Piranav-work` contains a full dm-dashboard code copy (about 5,000 commits). This conflicts with the memory rule that dm-dashboard is pushed only to `websitetecteam-arch/dm-dashboard`. Piranav to review.
+
+**Status:** PASS (log written and committed locally)
