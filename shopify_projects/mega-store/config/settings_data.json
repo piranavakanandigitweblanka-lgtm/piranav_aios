@@ -78,7 +78,7 @@
     "enable_search_input": true,
     "free_shipping_progress_bar": true,
     "shipping_rate": "100",
-    "cart_countdown": true,
+    "cart_countdown": false,
     "cart_countdown_duration": 4,
     "cart_note": true,
     "cart_gift_wrap": true,
@@ -109,7 +109,7 @@
     "show_qv_product_collection": false,
     "show_qv_product_description": true,
     "show_qv_product_review": true,
-    "show_fake_order": true,
+    "show_fake_order": false,
     "fake_product": [
       "copy-of-apple-ipad-pro-m1-11-inch-2021-wi-fi-128gb-5",
       "copy-of-apple-ipad-pro-m1-11-inch-2021-wi-fi-128gb-3",
@@ -311,7 +311,7 @@
         ],
         "settings": {
           "container": "full-width",
-          "show_announcement": true,
+          "show_announcement": false,
           "homepage_only": false,
           "show_close": true,
           "show_mobile": false,
