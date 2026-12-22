@@ -124,7 +124,7 @@ On theme 214393061713, fix the "I agree with Terms & Conditions" checkbox shown 
 > On theme 214393061713, extend the Umino `main-collection-product` section so the products-per-row option goes up to **6** (schema range max 4 → 6). Also accept `column=5|6` in the URL query parsing, and add **5- and 6-column buttons** to `snippets/collection-toolbar.liquid`. The existing `collection.min.js` switcher already sets `data-view-mode` and `grid-columns-N`, so it needs no JS change.
 >
 > Add a new asset `assets/homin-collection-grid.css`, loaded by the section, containing:
-> - **Responsive column steps**, so 5–6 columns never get cramped: <768 px = 2; 768–1023 = 3; 1024–1279 = max 4; 1280–1535 = max 5; ≥1536 = the chosen value. The 5/6 toolbar buttons are hidden on screens too small for them.
+> - **Responsive column steps**, so 5–6 columns never get cramped: <768 px = 2; 768–1023 = 3; 1024–1279 = max 4; 1280–1399 = max 5; ≥1400 = the chosen value. The 5/6 toolbar buttons are hidden on screens too small for them.
 > - **Consistent spacing**: a new section setting "Grid spacing" (px, default 24, half on mobile) drives both the horizontal and the vertical gap.
 > - **A modern 2026/27 product-card hover**, behind a new section setting "Modern card hover effect" (default on):
 >   - 14 px radius;

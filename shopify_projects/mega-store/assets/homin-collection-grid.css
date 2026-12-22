@@ -48,7 +48,7 @@
   }
 }
 
-@media (min-width: 1536px) {
+@media (min-width: 1400px) {
   #bls__product-grid.grid[data-view-mode='6'] > * {
     width: 16.666667%;
   }
@@ -61,7 +61,7 @@
   }
 }
 
-@media (max-width: 1535px) {
+@media (max-width: 1399px) {
   .grid-mode-show-type-products .grid-mode-6 {
     display: none !important;
   }
