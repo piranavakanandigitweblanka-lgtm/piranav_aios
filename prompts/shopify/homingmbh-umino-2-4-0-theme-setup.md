@@ -78,3 +78,22 @@ On the Homingmbh store's unpublished Umino 2.4.0 theme (ID 214393061713), transl
 - Commit, then `shopify theme push --only config/settings_data.json`, then verify the checksum.
 
 **Follow-up for the merchant:** real GDPR/TTDSG consent needs Shopify's own cookie banner (Settings → Customer privacy) or a consent app. Once that is on, switch the theme bar off (Theme settings → EU Cookie Bar GDPR) so only one banner shows.
+
+## Terms & Conditions tick box: link to AGB (2026-12-22)
+
+**Prompt (professional form):**
+On theme 214393061713, fix the "I agree with Terms & Conditions" checkbox shown in the cart, mini-cart, product page and quick view.
+
+**How it works now:**
+- The text comes from the theme setting `content_terms_conditions`.
+- `theme.min.js` intercepts clicks on `.bls__terms-conditions a` (`preventDefault`) and opens the `#popup-terms-conditions` dialog.
+- `snippets/content-bottom.liquid` fills that dialog from `pages[settings.page_terms_conditions]`, which is the page `term-condition`. That page does not exist.
+
+**Fix:**
+- In `snippets/content-bottom.liquid`, fall back to `shop.terms_of_service.body` when the page setting is blank or the page does not exist.
+- Set `page_terms_conditions` to "".
+- Set `content_terms_conditions` to German: "Ich habe die AGB gelesen und akzeptiere sie", with the link pointing to `/policies/terms-of-service`. That link keeps working if JS fails.
+
+**Constraints:**
+- Pull a fresh `settings_data.json` first and edit it as text.
+- Run theme check, commit, push only the two files, then verify.

@@ -81,13 +81,22 @@
     show_less: `{{ 'general.show_less' | t }}`
   }
 </script>
-{%- if th_st.page_terms_conditions != blank -%}
+{%- liquid
+  # Terms popup: use the chosen page; fall back to Shopify's Terms of Service policy (AGB)
+  assign terms_popup_content = blank
+  if th_st.page_terms_conditions != blank and pages[th_st.page_terms_conditions].content != blank
+    assign terms_popup_content = pages[th_st.page_terms_conditions].content
+  elsif shop.terms_of_service.body != blank
+    assign terms_popup_content = shop.terms_of_service.body
+  endif
+-%}
+{%- if terms_popup_content != blank -%}
   <div
     id="popup-terms-conditions"
     class="d-none"
     data-text="{{ 'general.cart.terms_conditions_text' | t }}">
     <div class="terms-conditions-content bls_popup-content p-5">
-      {{ pages[th_st.page_terms_conditions].content }}
+      {{ terms_popup_content }}
     </div>
   </div>
 {%- endif -%}
