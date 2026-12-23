@@ -1,0 +1,330 @@
+{%- comment -%}
+  Homin — Seasonal banners (date-scheduled). 2026-12-23
+  Each "Season" block: start/end date + 1 main banner + up to 3 sub banners (desktop + mobile images, links).
+  Dates: MM-DD = every year (wrap-around allowed, e.g. 12-31 → 01-06) · YYYY-MM-DD = one-off.
+  First matching season in block order wins. "Default" block shows when nothing matches.
+  Liquid pre-selects (no flash); JS re-checks with today's date in Europe/Berlin so cached pages never show a stale season.
+  Inactive seasons sit in <template> → their images are not downloaded.
+{%- endcomment -%}
+{%- liquid
+  assign st = section.settings
+  assign today_md = 'now' | date: '%m-%d'
+  assign today_ymd = 'now' | date: '%Y-%m-%d'
+  assign chosen = nil
+  assign fallback = nil
+  assign design_preview = nil
+
+  for b in section.blocks
+    if b.type == 'default'
+      if fallback == nil
+        assign fallback = b
+      endif
+      continue
+    endif
+    if request.design_mode and b.settings.preview and design_preview == nil
+      assign design_preview = b
+    endif
+    if chosen != nil
+      continue
+    endif
+    assign a = b.settings.start | strip
+    assign z = b.settings.end | strip
+    if a == blank or z == blank
+      continue
+    endif
+    assign hit = false
+    if a.size == 5 and z.size == 5
+      if a <= z
+        if today_md >= a and today_md <= z
+          assign hit = true
+        endif
+      else
+        if today_md >= a or today_md <= z
+          assign hit = true
+        endif
+      endif
+    elsif a.size == 10 and z.size == 10
+      if today_ymd >= a and today_ymd <= z
+        assign hit = true
+      endif
+    endif
+    if hit
+      assign chosen = b
+    endif
+  endfor
+
+  if design_preview != nil
+    assign chosen = design_preview
+  endif
+  if chosen == nil
+    assign chosen = fallback
+  endif
+
+  assign eager = false
+  if section.index <= 2
+    assign eager = true
+  endif
+-%}
+{%- if section.blocks.size > 0 -%}
+  <div
+    class="homin-sb section-{{ section.id }}"
+    data-homin-sb
+    data-section-id="{{ section.id }}"
+    data-chosen="{{ chosen.id }}"
+    {% if design_preview != nil %}data-design-preview{% endif %}
+    style="--homin-sb-gap: {{ st.gap }}px; --homin-sb-radius: {{ st.radius }}px; --homin-sb-pt: {{ st.padding_top }}px; --homin-sb-pb: {{ st.padding_bottom }}px; --homin-sb-pt-mb: {{ st.padding_top | times: 0.5 | round }}px; --homin-sb-pb-mb: {{ st.padding_bottom | times: 0.5 | round }}px;"
+  >
+    <div class="{{ st.container }}">
+      <div class="homin-sb__stage" data-homin-sb-stage>
+        {%- if chosen != nil -%}
+          <div class="homin-sb__season" data-season="{{ chosen.id }}" {{ chosen.shopify_attributes }}>
+            {%- render 'homin-seasonal-banner-content', b: chosen, eager: eager, layout: st.layout -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} All seasons as inert templates (images not loaded until used) {%- endcomment -%}
+    {%- for b in section.blocks -%}
+      <template
+        data-season-template="{{ b.id }}"
+        data-type="{{ b.type }}"
+        data-start="{{ b.settings.start | strip | escape }}"
+        data-end="{{ b.settings.end | strip | escape }}"
+      >
+        <div class="homin-sb__season" data-season="{{ b.id }}" {{ b.shopify_attributes }}>
+          {%- render 'homin-seasonal-banner-content', b: b, eager: false, layout: st.layout -%}
+        </div>
+      </template>
+    {%- endfor -%}
+  </div>
+
+  <style>
+    .section-{{ section.id }}.homin-sb { padding-top: var(--homin-sb-pt-mb); padding-bottom: var(--homin-sb-pb-mb); }
+    @media (min-width: 750px) { .section-{{ section.id }}.homin-sb { padding-top: var(--homin-sb-pt); padding-bottom: var(--homin-sb-pb); } }
+    .homin-sb__grid { display: grid; gap: var(--homin-sb-gap); grid-template-columns: 1fr; }
+    .homin-sb__subs { display: grid; gap: var(--homin-sb-gap); grid-template-columns: repeat(2, 1fr); }
+    .homin-sb__grid--subs-1 .homin-sb__subs, .homin-sb__grid--subs-3 .homin-sb__subs > :first-child { grid-column: 1 / -1; }
+    .homin-sb__grid--subs-1 .homin-sb__subs { grid-template-columns: 1fr; }
+    @media (min-width: 990px) {
+      .homin-sb__grid--side.homin-sb__grid--subs-1,
+      .homin-sb__grid--side.homin-sb__grid--subs-2,
+      .homin-sb__grid--side.homin-sb__grid--subs-3 { grid-template-columns: 2fr 1fr; align-items: stretch; }
+      .homin-sb__grid--side .homin-sb__subs { grid-template-columns: 1fr; grid-auto-rows: 1fr; }
+      .homin-sb__grid--side .homin-sb__subs > :first-child { grid-column: auto; }
+      .homin-sb__grid--stack .homin-sb__subs { grid-template-columns: repeat(var(--homin-sb-cols, 3), 1fr); }
+      .homin-sb__grid--stack.homin-sb__grid--subs-1 .homin-sb__subs { --homin-sb-cols: 1; }
+      .homin-sb__grid--stack.homin-sb__grid--subs-2 .homin-sb__subs { --homin-sb-cols: 2; }
+      .homin-sb__grid--stack.homin-sb__grid--subs-3 .homin-sb__subs > :first-child { grid-column: auto; }
+    }
+    .homin-sb__main, .homin-sb__sub { position: relative; overflow: hidden; border-radius: var(--homin-sb-radius); isolation: isolate; }
+    .homin-sb__link { display: block; height: 100%; color: inherit; text-decoration: none; }
+    .homin-sb__picture, .homin-sb__placeholder { display: block; height: 100%; }
+    .homin-sb__img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22,.61,.36,1); }
+    .homin-sb__placeholder { aspect-ratio: 16 / 7; background: #f2f2f2; }
+    .homin-sb__sub .homin-sb__picture { aspect-ratio: auto; }
+    @media (hover: hover) { a.homin-sb__link:hover .homin-sb__img { transform: scale(1.03); } }
+    a.homin-sb__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .homin-sb__overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; padding: 6%; color: var(--homin-sb-text); pointer-events: none; }
+    .homin-sb__overlay--left { align-items: flex-start; text-align: left; }
+    .homin-sb__overlay--center { align-items: center; text-align: center; }
+    .homin-sb__overlay--right { align-items: flex-end; text-align: right; }
+    .homin-sb__heading { margin: 0; color: inherit; font-size: clamp(2.4rem, 4vw, 5.2rem); line-height: 1.1; }
+    .homin-sb__text { font-size: clamp(1.4rem, 1.4vw, 1.8rem); max-width: 48ch; }
+    .homin-sb__text p { margin: 0; }
+    .homin-sb__button { display: inline-block; padding: 1.2rem 2.8rem; border-radius: 999px; background: var(--homin-sb-text); color: #111; font-weight: 600; }
+    @media (prefers-reduced-motion: reduce) { .homin-sb__img { transition: none; } a.homin-sb__link:hover .homin-sb__img { transform: none; } }
+  </style>
+
+  <script>
+    (function () {
+      var root = document.querySelector('.section-{{ section.id }}[data-homin-sb]');
+      if (!root || root.dataset.hominSbInit) return;
+      root.dataset.hominSbInit = '1';
+      var stage = root.querySelector('[data-homin-sb-stage]');
+
+      function berlinDate() {
+        try {
+          var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+          var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+          return { ymd: o.year + '-' + o.month + '-' + o.day, md: o.month + '-' + o.day };
+        } catch (e) {
+          var d = new Date(), m = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2);
+          return { ymd: d.getFullYear() + '-' + m + '-' + dd, md: m + '-' + dd };
+        }
+      }
+      function matches(a, z, t) {
+        if (!a || !z) return false;
+        if (a.length === 5 && z.length === 5) return a <= z ? (t.md >= a && t.md <= z) : (t.md >= a || t.md <= z);
+        if (a.length === 10 && z.length === 10) return t.ymd >= a && t.ymd <= z;
+        return false;
+      }
+      function show(id) {
+        if (!id || root.dataset.chosen === id) return;
+        var tpl = root.querySelector('template[data-season-template="' + id + '"]');
+        if (!tpl) return;
+        stage.innerHTML = '';
+        stage.appendChild(tpl.content.cloneNode(true));
+        root.dataset.chosen = id;
+      }
+      function pick() {
+        var t = berlinDate(), hit = null, fallback = null;
+        root.querySelectorAll('template[data-season-template]').forEach(function (tpl) {
+          if (tpl.dataset.type === 'default') { if (!fallback) fallback = tpl.dataset.seasonTemplate; return; }
+          if (!hit && matches(tpl.dataset.start, tpl.dataset.end, t)) hit = tpl.dataset.seasonTemplate;
+        });
+        return hit || fallback;
+      }
+
+      if (!root.hasAttribute('data-design-preview')) show(pick());
+
+      /* Theme editor: clicking a season shows it */
+      document.addEventListener('shopify:block:select', function (e) {
+        if (e.detail && e.detail.sectionId === '{{ section.id }}') show(e.detail.blockId);
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Seasonal banners",
+  "tag": "section",
+  "class": "homin-seasonal-banners-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Add one Season block per campaign (New Year, Spring, Summer, Autumn, Halloween, Black Friday, Christmas, Boxing Day…). Dates: MM-DD repeats every year (e.g. 12-24 → 12-26). YYYY-MM-DD is a one-off date (e.g. 2026-11-27). If dates overlap, the season placed HIGHER in the list wins. The Default block shows when no season matches. Time zone: Germany (Europe/Berlin)."
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "default": "side",
+      "options": [
+        { "value": "side", "label": "Main banner left, sub banners right" },
+        { "value": "stack", "label": "Main banner on top, sub banners below" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Width",
+      "default": "container-fluid",
+      "options": [
+        { "value": "container", "label": "Boxed" },
+        { "value": "container-fluid", "label": "Wide" }
+      ]
+    },
+    { "type": "range", "id": "gap", "label": "Gap between banners", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "radius", "label": "Corner radius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 20 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 20 }
+  ],
+  "blocks": [
+    {
+      "type": "campaign",
+      "name": "Season",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Season name (internal)", "default": "Neujahr" },
+        { "type": "text", "id": "start", "label": "Start date", "info": "MM-DD (every year) or YYYY-MM-DD (one-off)", "default": "12-31" },
+        { "type": "text", "id": "end", "label": "End date", "info": "Same format as the start date. Wrap-around allowed (12-31 → 01-06).", "default": "01-06" },
+        { "type": "checkbox", "id": "preview", "label": "Preview this season in the theme editor", "default": false },
+        { "type": "header", "content": "Main banner" },
+        { "type": "image_picker", "id": "main_image", "label": "Desktop image", "info": "Recommended 1920 × 840 px (side layout: 1280 × 840 px)" },
+        { "type": "image_picker", "id": "main_image_mobile", "label": "Mobile image", "info": "Recommended 750 × 900 px. Falls back to the desktop image." },
+        { "type": "url", "id": "main_link", "label": "Link" },
+        { "type": "text", "id": "main_alt", "label": "Image description (alt text)" },
+        { "type": "text", "id": "main_heading", "label": "Heading (optional)" },
+        { "type": "richtext", "id": "main_text", "label": "Text (optional)" },
+        { "type": "text", "id": "main_button", "label": "Button label (optional)" },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Text position",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ]
+        },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+        { "type": "header", "content": "Sub banner 1" },
+        { "type": "image_picker", "id": "sub1_image", "label": "Desktop image" },
+        { "type": "image_picker", "id": "sub1_image_mobile", "label": "Mobile image" },
+        { "type": "url", "id": "sub1_link", "label": "Link" },
+        { "type": "text", "id": "sub1_alt", "label": "Image description (alt text)" },
+        { "type": "header", "content": "Sub banner 2" },
+        { "type": "image_picker", "id": "sub2_image", "label": "Desktop image" },
+        { "type": "image_picker", "id": "sub2_image_mobile", "label": "Mobile image" },
+        { "type": "url", "id": "sub2_link", "label": "Link" },
+        { "type": "text", "id": "sub2_alt", "label": "Image description (alt text)" },
+        { "type": "header", "content": "Sub banner 3" },
+        { "type": "image_picker", "id": "sub3_image", "label": "Desktop image" },
+        { "type": "image_picker", "id": "sub3_image_mobile", "label": "Mobile image" },
+        { "type": "url", "id": "sub3_link", "label": "Link" },
+        { "type": "text", "id": "sub3_alt", "label": "Image description (alt text)" }
+      ]
+    },
+    {
+      "type": "default",
+      "name": "Default (no season)",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Shown on days when no season matches." },
+        { "type": "header", "content": "Main banner" },
+        { "type": "image_picker", "id": "main_image", "label": "Desktop image" },
+        { "type": "image_picker", "id": "main_image_mobile", "label": "Mobile image" },
+        { "type": "url", "id": "main_link", "label": "Link" },
+        { "type": "text", "id": "main_alt", "label": "Image description (alt text)" },
+        { "type": "text", "id": "main_heading", "label": "Heading (optional)" },
+        { "type": "richtext", "id": "main_text", "label": "Text (optional)" },
+        { "type": "text", "id": "main_button", "label": "Button label (optional)" },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Text position",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ]
+        },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+        { "type": "header", "content": "Sub banner 1" },
+        { "type": "image_picker", "id": "sub1_image", "label": "Desktop image" },
+        { "type": "image_picker", "id": "sub1_image_mobile", "label": "Mobile image" },
+        { "type": "url", "id": "sub1_link", "label": "Link" },
+        { "type": "text", "id": "sub1_alt", "label": "Image description (alt text)" },
+        { "type": "header", "content": "Sub banner 2" },
+        { "type": "image_picker", "id": "sub2_image", "label": "Desktop image" },
+        { "type": "image_picker", "id": "sub2_image_mobile", "label": "Mobile image" },
+        { "type": "url", "id": "sub2_link", "label": "Link" },
+        { "type": "text", "id": "sub2_alt", "label": "Image description (alt text)" },
+        { "type": "header", "content": "Sub banner 3" },
+        { "type": "image_picker", "id": "sub3_image", "label": "Desktop image" },
+        { "type": "image_picker", "id": "sub3_image_mobile", "label": "Mobile image" },
+        { "type": "url", "id": "sub3_link", "label": "Link" },
+        { "type": "text", "id": "sub3_alt", "label": "Image description (alt text)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Seasonal banners",
+      "blocks": [
+        { "type": "campaign", "settings": { "title": "Neujahr", "start": "12-31", "end": "01-06" } },
+        { "type": "campaign", "settings": { "title": "Frühling", "start": "03-20", "end": "05-31" } },
+        { "type": "campaign", "settings": { "title": "Sommer", "start": "06-01", "end": "08-31" } },
+        { "type": "campaign", "settings": { "title": "Halloween", "start": "10-24", "end": "10-31" } },
+        { "type": "campaign", "settings": { "title": "Herbst", "start": "09-01", "end": "11-20" } },
+        { "type": "campaign", "settings": { "title": "Black Friday 2026", "start": "2026-11-23", "end": "2026-11-30" } },
+        { "type": "campaign", "settings": { "title": "Weihnachten", "start": "12-01", "end": "12-26" } },
+        { "type": "default" }
+      ]
+    }
+  ]
+}
+{% endschema %}

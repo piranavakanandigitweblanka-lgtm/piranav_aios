@@ -168,6 +168,80 @@
         "reset_spacing": true
       }
     },
+    "collection_list_D8AnCE": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_item_BnnQm3": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "aussenleuchten"
+          }
+        },
+        "collection_item_rNid6j": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "lampenfassungen",
+            "image": "shopify://shop_images/e27-lampenfassung-mit-gebogenem-arm-vintage-lampensockel.jpg"
+          }
+        },
+        "collection_item_zk3gpz": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "wandleuchten"
+          }
+        },
+        "collection_item_mctxzH": {
+          "type": "collection_item",
+          "settings": {
+            "title_collection": "",
+            "collection": "rohr-und-steampunk-leuchten",
+            "image": "shopify://shop_images/wasserrohr-lampe-industrial-pendelleuchte-metallrohr-deckenlampe-3.webp"
+          }
+        }
+      },
+      "block_order": [
+        "collection_item_BnnQm3",
+        "collection_item_rNid6j",
+        "collection_item_zk3gpz",
+        "collection_item_mctxzH"
+      ],
+      "name": "Collection list",
+      "settings": {
+        "heading_logo_svg": "",
+        "heading": "",
+        "description": "",
+        "text_alignment": "text-center",
+        "container": "container",
+        "color_scheme": "",
+        "design_layout": "grid",
+        "design_collection": "design-2",
+        "hover_effect": "none",
+        "show_count_product": false,
+        "custom_width_images": false,
+        "width_image": 100,
+        "images_style": false,
+        "image_ratio": "1/1",
+        "custom_ratio": "21:9",
+        "custom_column": 4,
+        "column_gap": 10,
+        "collection_font_size": 16,
+        "collection_font_weight": 500,
+        "collection_spacing": 0,
+        "count_font_size": 14,
+        "count_font_weight": 400,
+        "autoplay": false,
+        "loop": false,
+        "show_arrow": false,
+        "carousel_pagination": "carousel_none",
+        "reveal_on_scroll": false,
+        "padding_top": 20,
+        "padding_bottom": 0,
+        "reset_spacing": false
+      }
+    },
     "c1fdb0ad-db54-433c-b92b-3c7ffe1b276b": {
       "type": "products-carousel",
       "settings": {
@@ -622,6 +696,7 @@
         "template--18508174426409__a33b07e7-4bfe-49be-b75c-f5ca36b7975d-168083976278c0a293-2",
         "9725192a-3b8b-4716-b494-2cdedb2128da"
       ],
+      "disabled": true,
       "settings": {
         "heading_logo_svg": "",
         "heading": "",
@@ -655,12 +730,98 @@
         "padding_bottom": 0,
         "reset_spacing": true
       }
+    },
+    "homin_seasonal_banners": {
+      "type": "homin-seasonal-banners",
+      "disabled": true,
+      "blocks": {
+        "season_neujahr": {
+          "type": "campaign",
+          "settings": {
+            "title": "Neujahr",
+            "start": "12-31",
+            "end": "01-06"
+          }
+        },
+        "season_fruehling": {
+          "type": "campaign",
+          "settings": {
+            "title": "Frühling",
+            "start": "03-20",
+            "end": "05-31"
+          }
+        },
+        "season_sommer": {
+          "type": "campaign",
+          "settings": {
+            "title": "Sommer",
+            "start": "06-01",
+            "end": "08-31"
+          }
+        },
+        "season_halloween": {
+          "type": "campaign",
+          "settings": {
+            "title": "Halloween",
+            "start": "10-24",
+            "end": "10-31"
+          }
+        },
+        "season_herbst": {
+          "type": "campaign",
+          "settings": {
+            "title": "Herbst",
+            "start": "09-01",
+            "end": "11-20"
+          }
+        },
+        "season_blackfriday": {
+          "type": "campaign",
+          "settings": {
+            "title": "Black Friday 2026",
+            "start": "2026-11-23",
+            "end": "2026-11-30"
+          }
+        },
+        "season_weihnachten": {
+          "type": "campaign",
+          "settings": {
+            "title": "Weihnachten",
+            "start": "12-01",
+            "end": "12-26"
+          }
+        },
+        "season_default": {
+          "type": "default",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "season_neujahr",
+        "season_fruehling",
+        "season_sommer",
+        "season_halloween",
+        "season_herbst",
+        "season_blackfriday",
+        "season_weihnachten",
+        "season_default"
+      ],
+      "settings": {
+        "layout": "side",
+        "container": "container-fluid",
+        "gap": 16,
+        "radius": 12,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
     }
   },
   "order": [
     "2e2f1ef1-d950-4daf-8521-a65f25d0e351",
+    "homin_seasonal_banners",
     "0c521c75-5d82-4dd6-aecc-f519d8907411",
     "1cd2b5f2-fadd-4ff0-acc8-c70a1d64767f",
+    "collection_list_D8AnCE",
     "c1fdb0ad-db54-433c-b92b-3c7ffe1b276b",
     "57df02ca-a514-4383-8303-8f4c626d889c",
     "collection_packery_WBVazc",

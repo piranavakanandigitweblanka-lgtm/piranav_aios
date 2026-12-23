@@ -1,0 +1,100 @@
+{%- comment -%}
+  Homin seasonal banners — markup for ONE season (main + up to 3 sub banners).
+  Params: b (block), eager (boolean, first section on page), layout ('side' | 'stack')
+{%- endcomment -%}
+{%- liquid
+  assign s = b.settings
+  assign subs = 0
+  if s.sub1_image != blank or s.sub1_image_mobile != blank
+    assign subs = subs | plus: 1
+  endif
+  if s.sub2_image != blank or s.sub2_image_mobile != blank
+    assign subs = subs | plus: 1
+  endif
+  if s.sub3_image != blank or s.sub3_image_mobile != blank
+    assign subs = subs | plus: 1
+  endif
+  if eager
+    assign main_loading = 'eager'
+  else
+    assign main_loading = 'lazy'
+  endif
+  if layout == 'side' and subs > 0
+    assign main_sizes = '(min-width: 990px) 66vw, 100vw'
+  else
+    assign main_sizes = '100vw'
+  endif
+-%}
+<div class="homin-sb__grid homin-sb__grid--{{ layout }} homin-sb__grid--subs-{{ subs }}">
+  {%- comment -%} Main banner {%- endcomment -%}
+  <div class="homin-sb__main">
+    {%- if s.main_link != blank -%}
+      <a class="homin-sb__link" href="{{ s.main_link }}"{% if s.main_alt != blank %} aria-label="{{ s.main_alt | escape }}"{% endif %}>
+    {%- else -%}
+      <div class="homin-sb__link">
+    {%- endif -%}
+    {%- if s.main_image != blank or s.main_image_mobile != blank -%}
+      {%- assign desk = s.main_image | default: s.main_image_mobile -%}
+      <picture class="homin-sb__picture">
+        {%- if s.main_image_mobile != blank -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ s.main_image_mobile | image_url: width: 750 }} 750w, {{ s.main_image_mobile | image_url: width: 1100 }} 1100w"
+            width="{{ s.main_image_mobile.width }}"
+            height="{{ s.main_image_mobile.height }}"
+          >
+        {%- endif -%}
+        {%- if eager -%}
+          {{- desk | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1920, 2400', sizes: main_sizes, loading: 'eager', fetchpriority: 'high', alt: s.main_alt, class: 'homin-sb__img' -}}
+        {%- else -%}
+          {{- desk | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1920, 2400', sizes: main_sizes, loading: main_loading, alt: s.main_alt, class: 'homin-sb__img' -}}
+        {%- endif -%}
+      </picture>
+    {%- else -%}
+      <div class="homin-sb__placeholder">{{ 'lifestyle-1' | placeholder_svg_tag: 'homin-sb__img' }}</div>
+    {%- endif -%}
+    {%- if s.main_heading != blank or s.main_text != blank or s.main_button != blank -%}
+      <div class="homin-sb__overlay homin-sb__overlay--{{ s.text_position | default: 'left' }}" style="--homin-sb-text: {{ s.text_color | default: '#ffffff' }};">
+        {%- if s.main_heading != blank -%}<h2 class="homin-sb__heading">{{ s.main_heading | escape }}</h2>{%- endif -%}
+        {%- if s.main_text != blank -%}<div class="homin-sb__text">{{ s.main_text }}</div>{%- endif -%}
+        {%- if s.main_button != blank -%}<span class="homin-sb__button">{{ s.main_button | escape }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if s.main_link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+  </div>
+
+  {%- comment -%} Sub banners {%- endcomment -%}
+  {%- if subs > 0 -%}
+    <div class="homin-sb__subs">
+      {%- for i in (1..3) -%}
+        {%- liquid
+          assign k_img = 'sub' | append: i | append: '_image'
+          assign k_mob = 'sub' | append: i | append: '_image_mobile'
+          assign k_link = 'sub' | append: i | append: '_link'
+          assign k_alt = 'sub' | append: i | append: '_alt'
+          assign img = s[k_img]
+          assign mob = s[k_mob]
+          assign link = s[k_link]
+          assign alt = s[k_alt]
+        -%}
+        {%- if img != blank or mob != blank -%}
+          {%- assign desk = img | default: mob -%}
+          <div class="homin-sb__sub">
+            {%- if link != blank -%}
+              <a class="homin-sb__link" href="{{ link }}"{% if alt != blank %} aria-label="{{ alt | escape }}"{% endif %}>
+            {%- else -%}
+              <div class="homin-sb__link">
+            {%- endif -%}
+            <picture class="homin-sb__picture">
+              {%- if mob != blank -%}
+                <source media="(max-width: 749px)" srcset="{{ mob | image_url: width: 750 }} 750w" width="{{ mob.width }}" height="{{ mob.height }}">
+              {%- endif -%}
+              {{- desk | image_url: width: 1200 | image_tag: widths: '400, 600, 900, 1200', sizes: '(min-width: 990px) 33vw, 100vw', loading: 'lazy', alt: alt, class: 'homin-sb__img' -}}
+            </picture>
+            {%- if link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>

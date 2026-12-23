@@ -177,3 +177,32 @@ On theme 214393061713, fix the "I agree with Terms & Conditions" checkbox shown 
 > - Use absolute URLs (`request.origin`), the `| json` filter and consecutive positions.
 >
 > Pull fresh first. Then theme check, commit, push `--only`, verify.
+
+## Seasonal banner section (date-scheduled main + sub banners) — added 2026-12-23
+
+> On theme 214393061713, build a new reusable section `sections/homin-seasonal-banners.liquid`.
+>
+> **Layout:**
+> - **1 main banner + up to 3 sub banners per season.**
+> - Each banner has a desktop image, a mobile image, a link and alt text.
+> - The main banner can also have an optional heading, text and button.
+> - Layouts: "Main left + subs right" or "Main on top + subs below". There are settings for gap, corner radius, container and padding.
+>
+> **Blocks:**
+> - `campaign` (season): name, start date, end date, "preview in editor" checkbox, plus all the image/link fields.
+>   - `MM-DD` means recurring every year, wrap-around allowed (e.g. 12-31 → 01-06).
+>   - `YYYY-MM-DD` means a one-off date.
+> - `default` (fallback, max 1): shown when no season matches.
+> - If seasons overlap, the first matching block in the editor order wins.
+>
+> **Scheduling:**
+> - **Liquid** pre-selects with `'now'` so there is no flash.
+> - **JS** re-checks with the current date in `Europe/Berlin`, so Shopify page caching never shows a stale season.
+> - Inactive seasons are rendered inside `<template>`, so their images are not downloaded.
+> - Theme editor: the block marked as preview shows; `shopify:block:select` shows the selected season.
+>
+> **Images and accessibility:**
+> - Responsive `<picture>` with a mobile source; eager loading for the first section.
+> - Accessible links; reduced-motion safe.
+>
+> Add it to `templates/index.json` **disabled**, until the merchant uploads images. Then: theme check, commit, push `--only`, verify.
