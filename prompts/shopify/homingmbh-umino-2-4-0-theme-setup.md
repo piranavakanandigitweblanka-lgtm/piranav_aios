@@ -138,3 +138,17 @@ On theme 214393061713, fix the "I agree with Terms & Conditions" checkbox shown 
 > Scope the CSS to `#bls__product-grid`, so carousels elsewhere are untouched.
 >
 > Then: set the collection template to 6 per row; run theme check; commit; push `--only` the changed files; verify; screenshot a collection at desktop size.
+
+## Feature-gap audit: live theme vs Umino 2.4.0 — added 2026-12-23
+
+> **Read-only.** Compare the live Homingmbh theme `homingmbh staging` (207642034513, Dawn-based custom) with the Umino 2.4.0 working theme (214393061713). List every storefront element, feature, app embed, template, page, setting or custom code that exists on live but is **missing or weaker** in Umino.
+>
+> **Method:**
+> - Pull the full live theme into the scratchpad with `shopify theme pull`. Never push to the live theme.
+> - Diff the templates and their sections, `config/settings_data.json` (including app embeds), custom snippets and assets, the header/footer groups, custom metafield usage, and structured data.
+> - Cross-check pages and menus via Admin GraphQL.
+>
+> **Output:**
+> - A prioritised gap list (Must / Should / Nice).
+> - For each gap: where it lives in live, the Umino equivalent (if any), and the effort to port.
+> - Save it as a report in `reports/` if it is large.
