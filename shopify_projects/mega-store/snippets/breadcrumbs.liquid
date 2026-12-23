@@ -1,5 +1,22 @@
 {%- unless template == 'index' or template == 'list-collections' or template == '404' -%}
   {%- assign t = template | split: '.' | first -%}
+  {%- liquid
+    # Homin: product reached without /collections/x/ in the URL -> use its most specific collection
+    assign crumb_collection = collection
+    if t == 'product' and collection.url == blank
+      assign crumb_collection = nil
+      assign best_count = 999999
+      for c in product.collections
+        if c.handle == 'frontpage' or c.handle == 'all'
+          continue
+        endif
+        if c.all_products_count < best_count
+          assign best_count = c.all_products_count
+          assign crumb_collection = c
+        endif
+      endfor
+    endif
+  -%}
   <nav
     class="breadcrumbs{% if t == 'product' and next_prev %} d-flex flex-nowrap gap-10 space-between align-center{% endif %}"
     role="navigation"
@@ -16,9 +33,9 @@
             <span class="bls__breadcrumb-link" aria-current="page">{{ page.title }}</span>
           </li>
         {%- when 'product' -%}
-          {%- if collection.url -%}
+          {%- if crumb_collection.url -%}
             <li class="bls__breadcrumb-item d-inline">
-              {{ collection.title | link_to: collection.url }}
+              {{ crumb_collection.title | link_to: crumb_collection.url }}
               <span aria-hidden="true" class="bls__breadcrumb-separator pr-4">/</span>
             </li>
           {%- endif -%}
@@ -179,6 +196,53 @@
       </div>
     {%- endif -%}
   </nav>
+  {%- comment -%} Homin: BreadcrumbList JSON-LD mirroring the visible trail {%- endcomment -%}
+  {%- liquid
+    assign bc_names = 'general.breadcrumb.home' | t
+    assign bc_urls = request.origin | append: routes.root_url
+    case t
+      when 'page'
+        assign bc_names = bc_names | append: '|||' | append: page.title
+        assign bc_urls = bc_urls | append: '|||' | append: request.origin | append: page.url
+      when 'product'
+        if crumb_collection.url
+          assign bc_names = bc_names | append: '|||' | append: crumb_collection.title
+          assign bc_urls = bc_urls | append: '|||' | append: request.origin | append: crumb_collection.url
+        endif
+        assign bc_names = bc_names | append: '|||' | append: product.title
+        assign bc_urls = bc_urls | append: '|||' | append: request.origin | append: product.url
+      when 'collection'
+        assign bc_names = bc_names | append: '|||' | append: collection.title
+        assign bc_urls = bc_urls | append: '|||' | append: request.origin | append: collection.url
+      when 'blog'
+        assign bc_names = bc_names | append: '|||' | append: blog.title
+        assign bc_urls = bc_urls | append: '|||' | append: request.origin | append: blog.url
+      when 'article'
+        assign bc_names = bc_names | append: '|||' | append: blog.title | append: '|||' | append: article.title
+        assign bc_urls = bc_urls | append: '|||' | append: request.origin | append: blog.url | append: '|||' | append: request.origin | append: article.url
+    endcase
+    assign bc_name_list = bc_names | split: '|||'
+    assign bc_url_list = bc_urls | split: '|||'
+  -%}
+  {%- if bc_name_list.size > 1 -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {%- for n in bc_name_list -%}
+            {%- assign i = forloop.index0 -%}
+            {
+              "@type": "ListItem",
+              "position": {{ forloop.index }},
+              "name": {{ n | strip_html | strip | json }},
+              "item": {{ bc_url_list[i] | json }}
+            }{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
 {%- endunless -%}
 {% comment %}
 

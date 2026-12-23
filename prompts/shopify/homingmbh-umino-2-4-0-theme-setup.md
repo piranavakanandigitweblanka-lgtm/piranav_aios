@@ -168,3 +168,12 @@ On theme 214393061713, fix the "I agree with Terms & Conditions" checkbox shown 
 > - Add that section to `templates/product.json`, `product.layout-2.json` and `collection.json`, below the main content.
 >
 > Pull fresh first. Never touch the live theme 207642034513. Then theme check, commit, push `--only`, verify, screenshot a product that has FAQ data.
+
+## Gap fix M4: breadcrumb JSON-LD + category fallback — added 2026-12-23
+
+> On theme 214393061713, edit `snippets/breadcrumbs.liquid`:
+> - **Product pages reached without a collection in the URL:** pick the product's most specific collection, meaning the one with the fewest products. Skip `frontpage`/`all`. Show it in the visible trail.
+> - **Output `BreadcrumbList` JSON-LD** that mirrors the visible trail for page, product, collection, blog and article.
+> - Use absolute URLs (`request.origin`), the `| json` filter and consecutive positions.
+>
+> Pull fresh first. Then theme check, commit, push `--only`, verify.
