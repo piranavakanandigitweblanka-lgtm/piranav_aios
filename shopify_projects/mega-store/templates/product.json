@@ -343,6 +343,14 @@
     "loox-product-reviews-app-section": {
       "type": "apps",
       "settings": {}
+    },
+    "homin-faq": {
+      "type": "homin-faq",
+      "settings": {
+        "heading": "Häufig gestellte Fragen",
+        "padding_top": 40,
+        "padding_bottom": 48
+      }
     }
   },
   "order": [
@@ -350,6 +358,7 @@
     "main",
     "product-sidebar",
     "information-tabs",
+    "homin-faq",
     "b85c568e-3b8d-48c8-ac89-c45b5bb72dc6",
     "product-recommendations",
     "loox-product-reviews-app-section"

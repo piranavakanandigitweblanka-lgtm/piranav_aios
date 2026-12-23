@@ -1,0 +1,120 @@
+{%- comment -%}
+  Homin FAQ — ported from the live theme's snippets/product-faq-ui.liquid (2026-12-23).
+  Source: metafield custom.faq_schema (multi-line text holding a <script type="application/ld+json"> FAQPage block),
+  looked up product → collection → page. The JSON-LD is output as-is (Google FAQ rich results) and an
+  accordion is built from it. Renders nothing when no FAQ data exists.
+{%- endcomment -%}
+{%- liquid
+  assign faq_source = blank
+  if product.metafields.custom.faq_schema != blank
+    assign faq_source = product.metafields.custom.faq_schema
+  elsif collection.metafields.custom.faq_schema != blank
+    assign faq_source = collection.metafields.custom.faq_schema
+  elsif page.metafields.custom.faq_schema != blank
+    assign faq_source = page.metafields.custom.faq_schema
+  endif
+-%}
+{%- if faq_source != blank -%}
+  <div
+    class="homin-faq section-{{ section.id }}"
+    data-homin-faq
+    style="--homin-faq-pt: {{ section.settings.padding_top }}px; --homin-faq-pb: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="container">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="homin-faq__heading bls__section-heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <div class="homin-faq__list" data-homin-faq-list></div>
+    </div>
+    <div class="homin-faq__schema" hidden>{{ faq_source }}</div>
+  </div>
+
+  <style>
+    .homin-faq { padding-top: var(--homin-faq-pt); padding-bottom: var(--homin-faq-pb); }
+    .homin-faq__heading { text-align: center; margin-bottom: 2.4rem; }
+    .homin-faq__list { max-width: 900px; margin: 0 auto; }
+    .homin-faq__item { border: 1px solid rgba(17, 24, 39, .1); border-radius: 12px; margin-bottom: 1rem; background: #fff; transition: box-shadow .25s ease; }
+    .homin-faq__item[open] { box-shadow: 0 8px 24px -12px rgba(17, 24, 39, .18); }
+    .homin-faq__q { display: flex; justify-content: space-between; align-items: center; gap: 1.6rem; padding: 1.6rem 2rem; font-weight: 600; cursor: pointer; list-style: none; }
+    .homin-faq__q::-webkit-details-marker { display: none; }
+    .homin-faq__q::after { content: '+'; font-size: 2rem; line-height: 1; flex-shrink: 0; transition: transform .25s ease; }
+    .homin-faq__item[open] .homin-faq__q::after { transform: rotate(45deg); }
+    .homin-faq__q:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 12px; }
+    .homin-faq__a { padding: 0 2rem 1.8rem; line-height: 1.6; }
+    .homin-faq__a ul { padding-left: 2rem; margin: .8rem 0 0; }
+    @media (prefers-reduced-motion: reduce) { .homin-faq__item, .homin-faq__q::after { transition: none; } }
+  </style>
+
+  <script>
+    (function () {
+      var root = document.currentScript && document.currentScript.parentElement.querySelector('[data-homin-faq]');
+      if (!root) root = document.querySelector('.section-{{ section.id }}[data-homin-faq]');
+      if (!root) return;
+      var list = root.querySelector('[data-homin-faq-list]');
+      var items = [];
+      root.querySelectorAll('script[type="application/ld+json"]').forEach(function (s) {
+        try {
+          var json = JSON.parse(s.textContent);
+          if (json['@type'] === 'FAQPage' && Array.isArray(json.mainEntity)) items = json.mainEntity;
+        } catch (e) {}
+      });
+      if (!items.length) { root.hidden = true; return; }
+      items.forEach(function (q) {
+        if (q['@type'] !== 'Question' || !q.acceptedAnswer) return;
+        var d = document.createElement('details');
+        d.className = 'homin-faq__item';
+        var s = document.createElement('summary');
+        s.className = 'homin-faq__q';
+        s.textContent = q.name;
+        var a = document.createElement('div');
+        a.className = 'homin-faq__a rte';
+        a.innerHTML = q.acceptedAnswer.text; /* merchant-authored answer HTML (e.g. <ul>) */
+        d.appendChild(s);
+        d.appendChild(a);
+        list.appendChild(d);
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ (product metafield)",
+  "class": "homin-faq-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows the FAQ stored in the metafield custom.faq_schema (product, then collection, then page). Hidden when there is no FAQ."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Häufig gestellte Fragen"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    { "name": "FAQ (product metafield)" }
+  ]
+}
+{% endschema %}

@@ -152,3 +152,19 @@ On theme 214393061713, fix the "I agree with Terms & Conditions" checkbox shown 
 > - A prioritised gap list (Must / Should / Nice).
 > - For each gap: where it lives in live, the Umino equivalent (if any), and the effort to port.
 > - Save it as a report in `reports/` if it is large.
+
+## Gap fixes M1 + M2: FAQ block port + missing wishlist/recently-viewed pages — added 2026-12-23
+
+> **M2 (Shopify admin, additive):** the Umino 2.4.0 theme (214393061713) hard-codes `/pages/wishlist` and `/pages/recently-viewed-products`. Create these two pages with `pageCreate`:
+> - "Wunschliste", template suffix `wishlist`
+> - "Zuletzt angesehen", template suffix `recently-viewed-products`
+>
+> Publish both. Translate the page-heading text in `templates/page.recently-viewed-products.json` to German.
+>
+> **M1 (theme):** port the live theme's `snippets/product-faq-ui.liquid` into Umino, unchanged in logic:
+> - It reads the metafield `custom.faq_schema` (product → collection → page).
+> - It outputs the FAQPage JSON-LD and builds an accordion.
+> - Wrap it in a new section `sections/homin-faq.liquid`.
+> - Add that section to `templates/product.json`, `product.layout-2.json` and `collection.json`, below the main content.
+>
+> Pull fresh first. Never touch the live theme 207642034513. Then theme check, commit, push `--only`, verify, screenshot a product that has FAQ data.
