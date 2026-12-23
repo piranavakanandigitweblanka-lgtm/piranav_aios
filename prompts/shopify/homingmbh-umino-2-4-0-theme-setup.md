@@ -206,3 +206,11 @@ On theme 214393061713, fix the "I agree with Terms & Conditions" checkbox shown 
 > - Accessible links; reduced-motion safe.
 >
 > Add it to `templates/index.json` **disabled**, until the merchant uploads images. Then: theme check, commit, push `--only`, verify.
+
+## Reuse: seasonal banners for LEDSone UK (local files only) — added 2026-12-23
+
+> Copy the seasonal banner section and snippet into `shopify_projects/ledsone-uk-theme/`:
+> - Name them `sections/ledsone-seasonal-banners.liquid` and `snippets/ledsone-seasonal-banner-content.liquid`.
+> - Use English labels and UK seasons: New Year, Boxing Day, Christmas, Black Friday, Halloween, Spring, Summer, Autumn.
+> - Switch seasons at midnight UK time (`Europe/London`).
+> - Do NOT modify any other theme file, do NOT push. Piranav copies the code into the theme manually.
