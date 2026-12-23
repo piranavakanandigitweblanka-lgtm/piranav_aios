@@ -49,6 +49,7 @@
   }
 </script>
 {%- if request.page_type == 'index' -%}
+  {%- capture search_tpl -%}{{ request.origin }}{{ routes.search_url }}?q={search_term_string}&type=product{%- endcapture -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -62,7 +63,7 @@
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": {{ request.origin | append: routes.search_url | append: '?q={search_term_string}&type=product' | json }}
+          "urlTemplate": {{ search_tpl | json }}
         },
         "query-input": "required name=search_term_string"
       }
