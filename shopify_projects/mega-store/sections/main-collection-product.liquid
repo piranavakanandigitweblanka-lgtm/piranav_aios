@@ -192,6 +192,7 @@
                 {%- endif -%}
               </div>
             {%- endif -%}
+          {%- render 'homin-collection-schema', products: collection.products, paginate: paginate -%}
           {%- endpaginate -%}
         </div>
       </div>

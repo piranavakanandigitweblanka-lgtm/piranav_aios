@@ -223,3 +223,28 @@ On theme 214393061713, fix the "I agree with Terms & Conditions" checkbox shown 
 > - Pull fresh first. Then theme check, commit, push `--only`, verify.
 >
 > **2. Footer link.** Add "Widerrufsbelehrung" (SHOP_POLICY, refund policy) to the additive menu `footer-rechtliches` with `menuUpdate`, keeping its existing items. Never edit `main-menu`, `footer` or `hauptnavigation`.
+
+## AI-search / structured data upgrade — added 2026-12-23
+
+> On theme 214393061713, upgrade the JSON-LD so Google, AI Overviews, ChatGPT and Perplexity can read the shop correctly. Pull fresh first. Then theme check, commit, push `--only`, verify.
+>
+> **1. New `snippets/homin-schema-site.liquid`**, replacing the Organization block in `header.liquid`:
+> - **Organization**, with:
+>   - URL = `routes.root_url`, plus the logo from `logo_image_desktop`.
+>   - `PostalAddress` from `shop.address`, plus `shop.phone` / `shop.email` as `contactPoint`.
+>   - `sameAs` listing only the non-blank social links.
+> - **WebSite** with a `SearchAction` (homepage only).
+>
+> **2. New `snippets/homin-product-schema.liquid`**, replacing the inline Product JSON-LD in `main-product` and `main-product-layout-2`:
+> - Product fields: all images (max 10), sku/mpn, gtin from the barcode when present, brand, `productGroupID`.
+> - Per-offer fields:
+>   - `itemCondition` NewCondition, seller Organization.
+>   - `shippingDetails` for DE: €4.99 below €30, free from €30; handling 0–1 days, transit 1–3 days.
+>   - `hasMerchantReturnPolicy`: DE, 14-day finite window, by mail.
+> - Rates and days are constants at the top of the snippet.
+>
+> **3. New `snippets/homin-collection-schema.liquid`**, rendered from `main-collection-product`: `CollectionPage` + `ItemList` of the products on the current page.
+>
+> **4. Small fixes:**
+> - `meta-tags`: `og:image` to https only.
+> - `main-article` / `main-article-portfolio`: `mainEntityOfPage` uses `article.url`.

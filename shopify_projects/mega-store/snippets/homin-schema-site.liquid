@@ -1,0 +1,71 @@
+{%- comment -%}
+  Homin — site-wide structured data (Organization on every page, WebSite + SearchAction on the homepage). 2026-12-23
+  Replaces Umino's Organization block (which output empty sameAs values and a page-dependent URL).
+{%- endcomment -%}
+{%- liquid
+  assign org_url = request.origin | append: routes.root_url
+  assign org_id = org_url | append: '#organization'
+  assign social_keys = 'social_facebook_link,social_instagram_link,social_pinterest_link,social_youtube_link,social_tiktok_link,social_twitter_link,social_tumblr_link,social_snapchat_link,social_vimeo_link' | split: ','
+  assign same_as = ''
+  for k in social_keys
+    if settings[k] != blank
+      assign same_as = same_as | append: settings[k] | append: '|||'
+    endif
+  endfor
+  assign same_as = same_as | split: '|||'
+  assign logo = settings.logo_image_desktop | default: settings.logo
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": {{ org_id | json }},
+    "name": {{ shop.name | json }},
+    "url": {{ org_url | json }}
+    {%- if logo != blank -%},
+      "logo": {{ logo | image_url: width: 600 | prepend: 'https:' | json }}
+    {%- endif -%}
+    {%- if shop.address.city != blank -%},
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ shop.address.address1 | json }},
+        "postalCode": {{ shop.address.zip | json }},
+        "addressLocality": {{ shop.address.city | json }},
+        "addressCountry": {{ shop.address.country_code | json }}
+      }
+    {%- endif -%}
+    {%- if shop.phone != blank or shop.email != blank -%},
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        {%- if shop.phone != blank -%}"telephone": {{ shop.phone | json }},{%- endif -%}
+        {%- if shop.email != blank -%}"email": {{ shop.email | json }},{%- endif -%}
+        "availableLanguage": ["de", "en"]
+      }
+    {%- endif -%}
+    {%- if same_as.size > 0 -%},
+      "sameAs": {{ same_as | json }}
+    {%- endif %}
+  }
+</script>
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": {{ org_url | append: '#website' | json }},
+      "name": {{ shop.name | json }},
+      "url": {{ org_url | json }},
+      "inLanguage": {{ request.locale.iso_code | json }},
+      "publisher": { "@id": {{ org_id | json }} },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": {{ request.origin | append: routes.search_url | append: '?q={search_term_string}&type=product' | json }}
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
+{%- endif -%}

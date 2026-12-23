@@ -1,0 +1,106 @@
+{%- comment -%}
+  Homin — Product structured data (Google rich results, Merchant listings, AI search). 2026-12-23
+  Replaces Umino's inline Product JSON-LD in main-product / main-product-layout-2.
+  Shipping + returns values below must match the store's shipping settings and refund policy — update them here if those change.
+{%- endcomment -%}
+{%- liquid
+  # --- Shop rules (keep in sync with Settings → Shipping and the refund policy) ---
+  assign ship_country = 'DE'
+  assign ship_cost = '4.99'
+  assign free_ship_from_cents = 3000
+  assign handling_min = 0
+  assign handling_max = 1
+  assign transit_min = 1
+  assign transit_max = 3
+  assign return_days = 14
+
+  assign org_id = request.origin | append: routes.root_url | append: '#organization'
+  assign currency = cart.currency.iso_code
+  assign desc = product.description | strip_html | strip_newlines | strip
+  if desc == blank
+    assign desc = product.title
+  endif
+  assign brand_name = product.vendor | default: shop.name
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": {{ request.origin | append: product.url | append: '#product' | json }},
+    "name": {{ product.title | json }},
+    "url": {{ request.origin | append: product.url | json }},
+    "description": {{ desc | json }},
+    {%- assign imgs = product.media | where: 'media_type', 'image' -%}
+    {%- if imgs.size > 0 -%}
+      "image": [
+        {%- for m in imgs limit: 10 -%}
+          {{ m | image_url: width: 1200 | prepend: 'https:' | json }}{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ],
+    {%- endif -%}
+    {%- assign fv = product.selected_or_first_available_variant -%}
+    {%- if fv.sku != blank -%}
+      "sku": {{ fv.sku | json }},
+      "mpn": {{ fv.sku | json }},
+    {%- endif -%}
+    {%- if product.type != blank -%}
+      "category": {{ product.type | json }},
+    {%- endif -%}
+    "brand": { "@type": "Brand", "name": {{ brand_name | json }} },
+    "offers": [
+      {%- for variant in product.variants limit: 100 -%}
+        {%- liquid
+          assign bc = variant.barcode | remove: ' '
+          assign gtin_ok = false
+          if bc.size == 8 or bc.size == 12 or bc.size == 13 or bc.size == 14
+            assign gtin_ok = true
+          endif
+          if variant.price >= free_ship_from_cents
+            assign rate = '0'
+          else
+            assign rate = ship_cost
+          endif
+        -%}
+        {
+          "@type": "Offer",
+          {%- if variant.sku != blank -%}
+            "sku": {{ variant.sku | json }},
+            "mpn": {{ variant.sku | json }},
+          {%- endif -%}
+          {%- if gtin_ok -%}
+            "gtin": {{ bc | json }},
+          {%- endif -%}
+          {%- if product.variants.size > 1 -%}
+            "name": {{ product.title | append: ' – ' | append: variant.title | json }},
+          {%- endif -%}
+          "url": {{ request.origin | append: variant.url | json }},
+          "price": {{ variant.price | divided_by: 100.00 | json }},
+          "priceCurrency": {{ currency | json }},
+          "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+          "itemCondition": "https://schema.org/NewCondition",
+          "seller": { "@id": {{ org_id | json }} }
+          {%- if currency == 'EUR' -%},
+            "shippingDetails": {
+              "@type": "OfferShippingDetails",
+              "shippingRate": { "@type": "MonetaryAmount", "value": {{ rate }}, "currency": "EUR" },
+              "shippingDestination": { "@type": "DefinedRegion", "addressCountry": {{ ship_country | json }} },
+              "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": { "@type": "QuantitativeValue", "minValue": {{ handling_min }}, "maxValue": {{ handling_max }}, "unitCode": "DAY" },
+                "transitTime": { "@type": "QuantitativeValue", "minValue": {{ transit_min }}, "maxValue": {{ transit_max }}, "unitCode": "DAY" }
+              }
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": {{ ship_country | json }},
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": {{ return_days }},
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/FreeReturn"
+            }
+          {%- endif %}
+        }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  }
+</script>
