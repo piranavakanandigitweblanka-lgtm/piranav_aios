@@ -6033,3 +6033,32 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 **Observation (not changed):** the `origin/piranv-work` branch of `ledsone-tech/Piranav-work` contains a full dm-dashboard code copy (about 5,000 commits). This conflicts with the memory rule that dm-dashboard is pushed only to `websitetecteam-arch/dm-dashboard`. Piranav to review.
 
 **Status:** PASS (log written and committed locally)
+
+---
+
+## Session: 2026-12-23 — Homingmbh: live vs Umino gap audit + fixes M1/M2
+
+**Requirement ID:** HOMING-UMINO240-2026-12-23
+
+**Tasks:**
+1. Read-only feature-gap audit of the live theme 207642034513 vs Umino 214393061713.
+2. Fix M2: pages `wishlist` (Page/178372673873) and `recently-viewed-products` (Page/178372706641) created and published (additive).
+3. Fix M1: the live FAQ (`custom.faq_schema` metafield: JSON-LD + accordion) ported as `sections/homin-faq.liquid`. It was added to product, product layout-2 and collection templates. The recently-viewed page title is now German.
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | `prompts/shopify/homingmbh-umino-2-4-0-theme-setup.md` (2 sections appended before the work) | DONE |
+| 2 | Evidence | This entry, plus commits 0cbe3c9, 54d288e, plus the push pull-back verify (5/5 VERIFIED) | DONE |
+| 3 | Capability | N/A | N/A |
+| 5 | PROMPT_REGISTER | Existing row covers it | N/A |
+| 6 | Validation | Theme check: homin-faq has 0 offences. Pull-back: 5/5 files identical. Screenshot of the FAQ product: see below. | DONE |
+| 7 | Source-map | N/A (existing theme) | N/A |
+| 10 | Reports | `reports/homingmbh/homingmbh-live-vs-umino-gap-2026-12-23.md` | DONE |
+| 11 | Duplicate-risk | N/A | N/A |
+
+**Open from the gap report:**
+- M3: switch on Clarity (consent-dependent).
+- M4: breadcrumb JSON-LD.
+- S-items, as listed in the report.
+
+**Status:** PASS (M1 and M2 done). M3/M4 open.
