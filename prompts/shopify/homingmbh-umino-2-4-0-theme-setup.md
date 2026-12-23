@@ -214,3 +214,12 @@ On theme 214393061713, fix the "I agree with Terms & Conditions" checkbox shown 
 > - Use English labels and UK seasons: New Year, Boxing Day, Christmas, Black Friday, Halloween, Spring, Summer, Autumn.
 > - Switch seasons at midnight UK time (`Europe/London`).
 > - Do NOT modify any other theme file, do NOT push. Piranav copies the code into the theme manually.
+
+## Pre-publish fixes: Product JSON-LD availability + Widerrufsbelehrung footer link — added 2026-12-23
+
+> **1. Product JSON-LD availability.** On theme 214393061713, fix the Product JSON-LD in `main-product` and `main-product-layout-2`:
+> - The `availability` value currently comes from a locale string (`products.product.instock` → "auf Lager"), which produces an invalid schema.org URL.
+> - Replace it with the fixed values `https://schema.org/InStock` / `https://schema.org/OutOfStock`.
+> - Pull fresh first. Then theme check, commit, push `--only`, verify.
+>
+> **2. Footer link.** Add "Widerrufsbelehrung" (SHOP_POLICY, refund policy) to the additive menu `footer-rechtliches` with `menuUpdate`, keeping its existing items. Never edit `main-menu`, `footer` or `hauptnavigation`.
