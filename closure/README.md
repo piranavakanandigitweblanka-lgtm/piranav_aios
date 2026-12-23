@@ -6062,3 +6062,52 @@ READ-ONLY Shopify access. No product writes. No production deployment. No git pu
 - S-items, as listed in the report.
 
 **Status:** PASS (M1 and M2 done). M3/M4 open.
+
+---
+
+## Session: 2026-12-23 (part 2) — Homingmbh: M4 breadcrumb, seasonal banners, go-live audit, pre-publish fixes, AI-search schema
+
+**Requirement ID:** HOMING-UMINO240-2026-12-23-B
+
+**Tasks:**
+1. M4: product breadcrumb falls back to the most specific collection, plus BreadcrumbList JSON-LD (f9fb1f2).
+2. FAQ inventory, read-only: 15 active products have `custom.faq_schema`; no collections.
+3. Seasonal banners section, date-scheduled (main + 3 subs, desktop/mobile). Added to the homepage disabled (577719f).
+4. LEDSone UK copy of the seasonal banners, local files only, for manual paste (60d3930).
+5. Go-live audit. Verdict: NOT READY.
+6. Pre-publish fixes: Product availability enum (6ac103f), plus a Widerrufsbelehrung item added to the `footer-rechtliches` menu.
+7. AI-search structured data: Organization, WebSite/SearchAction, Product shipping/returns/condition/images, CollectionPage ItemList, og:image https, article @id (e0e0257, 3a1aee6).
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | `prompts/shopify/homingmbh-umino-2-4-0-theme-setup.md`: 5 sections appended, each before its task | DONE |
+| 2 | Evidence | `evidence/piranav/homingmbh-umino-2-4-0-go-live-hardening-2026-12-23.md` | DONE |
+| 3 | Capability | `capability/2026/12/2026-12-23/shopify-seasonal-banners-and-ai-schema.md` + INDEX row | DONE |
+| 4 | Closure | This entry | DONE |
+| 5 | PROMPT_REGISTER | Existing `homingmbh-umino-2-4-0-theme-setup` row updated | DONE |
+| 6 | Validation | `validation/piranav/homingmbh-umino-2-4-0-go-live-hardening-2026-12-23.md` (11 PASS / 1 FAIL fixed / 3 PENDING) | DONE |
+| 7 | Source-map | N/A: both theme folders are already mapped (mega-store, ledsone-uk-theme) | N/A |
+| 8 | Docs | N/A: the capability file covers reuse | N/A |
+| 9 | Handover | N/A: no other person takes over | N/A |
+| 10 | Reports | N/A: the audit verdict is recorded in evidence; the gap report already exists | N/A |
+| 11 | Duplicate-risk | DR-012: two per-store copies of the seasonal banner code | DONE |
+
+**GitHub:** f9fb1f2, 577719f, 60d3930, 6ac103f, e0e0257, 3a1aee6, plus this closure commit. Not pushed; waiting for Piranav's "push".
+**Queryability:** YES
+
+**Incident:** INC-2026-12-23-01. A multi-file push rejected one new snippet, so the test theme referenced a missing snippet for about 1 minute. Fixed. The live theme was unaffected.
+
+**Blockers (merchant):**
+- The Umino licence for Homingmbh is empty.
+- Top bar says 30 days, the refund policy says 14 days: decision needed.
+- No Impressum; add it to `footer-rechtliches` once it exists.
+- Real-browser check and test order.
+
+**Next step:**
+- Run the Rich Results Test after publishing.
+- Upload the seasonal banner images and enable the section.
+- Check the mobile "Sortieren nach" list on a real phone.
+- Clarity and Judge.me checks.
+- Piranav decides on publishing.
+
+**Status:** PASS (tasks done and verified). Go-live itself is OPEN.
