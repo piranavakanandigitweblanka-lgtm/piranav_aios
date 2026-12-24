@@ -6133,3 +6133,37 @@ The logs were checked for secrets before committing: none found.
 
 **GitHub:** Piranav-work 495fe137 (`ledsone-tech/Piranav-work`). Not pushed; waiting for Piranav's "push".
 **Status:** PASS
+
+---
+
+## Session: 2026-12-24 — LEDSone UK Shopify listings: created when, and by whom
+
+**Requirement ID:** SHOP-LISTING-OWNER-2026-12-24-001
+
+**Task:** Find when two LEDSone UK Shopify listings were created and who listed or transferred them:
+- Shower Curtain, product 15467938414978
+- Digital Bathroom Scale with LCD Display, product 15467936973186
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | `prompts/discovery/shopify-listing-created-when-and-by-whom.md` | DONE |
+| 2 | Evidence | `evidence/shopify/ledsone-uk-listing-creator-lookup-2026-12-24.md` | DONE |
+| 3 | Capability | N/A: lookup only, no new system capability | N/A |
+| 4 | Closure | this entry | DONE |
+| 5 | PROMPT_REGISTER | row added | DONE |
+| 6 | Validation | `validation/piranav/ledsone-uk-listing-creator-lookup-2026-12-24-validation.md` | DONE |
+| 7–11 | Source-map / Docs / Handover / Reports / Duplicate-risk | N/A: no new source, no handover, not a report, no duplicate | N/A |
+
+**Result:**
+- Both listings were created 2026-12-23: the scale at 11:53:51, the curtain at 12:00:32.
+- All their SKUs are owned by mathumathy (Thuwaraga Team).
+- The scale SKUs match a BesBet listing from 2026-09-22, so the UK listing was likely copied from it.
+
+**Queryability:** YES for when the listings were created. NO for who created them: the LMS stores no creator column.
+**Blockers:** The Shopify admin product timeline was not checked. The connector needed re-authentication and Piranav said to leave it.
+**Next step (optional):**
+- Confirm the person in the ledsone.co.uk product timeline.
+- Optionally ask the LMS owner to add `created_by` to listings.
+
+**GitHub:** see commit for this entry. Not pushed.
+**Status:** PASS (the creator is an inference, stated as such)
