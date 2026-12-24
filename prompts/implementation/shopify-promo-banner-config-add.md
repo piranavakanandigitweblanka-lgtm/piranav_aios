@@ -73,6 +73,32 @@ Do not change:
 
 ---
 
+## Variant — Threshold Different From the Snippet Default (added 2026-12-24)
+
+Use when the Shopify discount's "Minimum purchase of N items" is NOT the snippet's hard-coded unlock quantity (FR `pk-discount-banner.liquid` hard-codes 2).
+
+```
+The discount [CODE] requires a minimum of [N] items, but the snippet unlocks at a hard-coded 2.
+
+Step A — ALWAYS compare the Shopify discount rule (Admin → Discounts → minimum quantity) with the snippet threshold before adding. A mismatch shows the code to customers who cannot use it at checkout.
+
+Step B — Add an optional per-entry `min` field to CONFIG:
+  'handle': { label: '[N] ...', code: '[CODE]', min: [N] }
+Entries without `min` keep the default of 2 (existing behaviour unchanged).
+
+Step C — Minimal logic change, nothing else:
+  - var minQty = matched.min || 2;
+  - checkQuantity(): compare qty >= minQty (not >= 2)
+  - lock message: give the span an id and set its text from minQty
+    ("🔒 Indiquez une quantité de [N] ou plus pour débloquer votre code de réduction.")
+
+Step D — Pull the LIVE snippet first (team edits in theme editor). Edit the fresh copy, push with `--only snippets/pk-discount-banner.liquid`, then pull back and diff to verify.
+
+Step E — Verify on a product in the new collection: qty 1..N-1 = locked, qty N = code shown; and on an existing collection product: qty 2 still unlocks.
+```
+
+---
+
 ## Expected Claude Output
 - Existing CONFIG entries table
 - Duplicate check result

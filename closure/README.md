@@ -6167,3 +6167,37 @@ The logs were checked for secrets before committing: none found.
 
 **GitHub:** see commit for this entry. Not pushed.
 **Status:** PASS (the creator is an inference, stated as such)
+
+---
+
+## Session: 2026-12-24 — LEDSone FR: PK discount banner, add `plafonniers` (PLAFOND10, min 3)
+
+**Requirement ID:** FR-PROMO-PLAFOND-2026-12-24-001
+
+**Task:** Add the `plafonniers` collection to the FR `snippets/pk-discount-banner.liquid`. The PLAFOND10 discount needs 3 items, so the snippet now supports a per-collection `min` (default 2; the 4 existing entries are unchanged).
+
+| # | Asset | Path | Status |
+|---|---|---|---|
+| 1 | Prompt | `prompts/implementation/shopify-promo-banner-config-add.md` (threshold variant appended before the edit) | DONE |
+| 2 | Evidence | `evidence/fixes/promo-banner-config-plafonniers-2026-12-24.md` | DONE |
+| 3 | Capability | N/A: extends the existing promo-banner pattern | N/A |
+| 4 | Closure | This entry | DONE |
+| 5 | PROMPT_REGISTER | `promo-banner-config-add-collection` row updated | DONE |
+| 6 | Validation | `validation/piranav/promo-banner-config-plafonniers-validation-2026-12-24.md` (7 PASS / 3 PENDING) | DONE |
+| 7 | Source-map | N/A this session. Gap noted: `shopify_projects/ledsone-fr-theme/` has no source-map row; add it when the live pull is done | N/A |
+| 8 | Docs | N/A | N/A |
+| 9 | Handover | N/A: Piranav continues | N/A |
+| 10 | Reports | N/A | N/A |
+| 11 | Duplicate-risk | N/A: the FR and UK `pk-discount-banner` copies are already separate per store | N/A |
+
+**Code:** local change to `shopify_projects/ledsone-fr-theme/snippets/pk-discount-banner.liquid` (+9/−3). It is NOT committed with the AIOS docs and NOT pushed to Shopify, because it was made on a stale Sept copy and must be redone on the live pull.
+**Queryability:** YES
+
+**Blocker:** Shopify CLI has no access to the FR store (`jedsz8-km` / `ledsone-fra`).
+
+**Next step:**
+1. Piranav re-logs in to the CLI with the FR account, or pastes the live snippet.
+2. Pull live → reapply → diff → Piranav "go" → push `--only` → pull-back verify.
+3. Browser test on a plafonniers product and an abat-jour product.
+
+**Status:** OPEN
